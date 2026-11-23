@@ -84,6 +84,27 @@ const PARTNERS = [
   { name: "Vatn Systems", logo: asset("/logos/vatn.png"), href: "https://www.vatn.com/" },
 ];
 
+// Sponsors. Added 2026-11-22 with the Metropolitan Water District.
+//
+// These get their own row under the marquee instead of a slot in it. The
+// marquee knocks every logo to a white silhouette at 44px tall, and a
+// full-colour seal put through that comes out as a plain white disc. A
+// sponsor's mark is shown as supplied and is never filtered.
+//
+// The name is set in type beside the seal because the lettering around a
+// seal stops being readable well above the 80px it is drawn at here.
+// `name` is one entry per line, so the break falls where the name itself
+// breaks rather than wherever the box happens to wrap.
+//
+// A second sponsor is one more entry in this list. The row wraps by itself.
+const SPONSORS = [
+  {
+    name: ["The Metropolitan Water District", "of Southern California"],
+    seal: asset("/logos/mwd-seal.webp"),
+    href: "https://www.mwdh2o.com/",
+  },
+];
+
 // The design teams moved to src/data/teams.js on 2026-08-29, so this
 // accordion, the About page's results list and the per-team subpages at
 // /teams/<slug> all read one definition instead of three.
@@ -454,6 +475,29 @@ function Connections() {
           ))}
         </div>
       </div>
+      <div className="sponsors">
+        <div className="label">SPONSORED BY</div>
+        <div className="sponsor-row">
+          {SPONSORS.map(({ name, seal, href }) => (
+            <a
+              key={href}
+              className="sponsor-card"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name.join(" ")} (opens in a new tab)`}
+            >
+              {/* alt is empty on purpose: the name sits right beside the
+                  seal in text, and a screen reader would say it twice. */}
+              <img className="sponsor-seal" src={seal} alt="" width="80" height="80" loading="lazy" decoding="async" />
+              <span className="sponsor-name">
+                {name.map((line) => <span key={line}>{line} </span>)}
+              </span>
+              <span className="sponsor-go" aria-hidden="true"><ArrowOutIcon /></span>
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -476,6 +520,15 @@ function PartnerLogo({ name, logo, solid }) {
       alt={name}
       onError={() => setFailed(true)}
     />
+  );
+}
+
+// The "this link leaves the site" arrow on a sponsor card.
+function ArrowOutIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 

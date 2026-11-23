@@ -557,6 +557,51 @@
 .logo-box img.is-solid { filter: grayscale(1) brightness(1.05) opacity(.55); }
 .logo-box:hover img.is-solid { filter: none; }
 
+/* ---------- SPONSORS (inside .connections, under the marquee) ----------
+   A static row, deliberately not .logo-box: those rules silhouette the
+   image and cap it at 44px, which is right for a partner wordmark and
+   wrong for a sponsor's full-colour seal. See SPONSORS in Home.jsx.
+   The 56px above matches the gap between the first label and the
+   marquee, so the two rows read as one block with two tiers. */
+.sponsors { margin-top: 56px; padding: 0 24px; }
+.sponsor-row { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.sponsor-card {
+  display: flex; align-items: center; gap: 22px;
+  padding: 18px 22px 18px 18px;
+  border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.015);
+  color: var(--white); text-decoration: none; text-align: left;
+  transition: border-color .25s, transform .25s;
+}
+.sponsor-card:hover { border-color: rgba(255,255,255,.45); transform: translateY(-3px); }
+.sponsor-card:focus-visible { outline: 2px solid var(--aee-accent); outline-offset: 4px; border-color: rgba(255,255,255,.45); }
+.sponsor-seal { flex: 0 0 auto; width: 80px; height: 80px; }
+.sponsor-name { font-size: 17px; font-weight: 600; line-height: 1.3; }
+/* Each line of the name is its own block and balances its own wrap. Where
+   the card is too narrow for a full line, that line breaks evenly ("The
+   Metropolitan / Water District") instead of leaving one word behind. */
+.sponsor-name span { display: block; text-wrap: balance; }
+.sponsor-go {
+  flex: 0 0 auto; margin-left: 10px; width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.8);
+  transition: border-color .25s, color .25s;
+}
+.sponsor-card:hover .sponsor-go { border-color: rgba(255,255,255,.45); color: var(--white); }
+@media (max-width: 700px) {
+  /* On a phone the card fills the column and everything steps down a size. */
+  .sponsor-card { width: 100%; max-width: 420px; gap: 14px; padding: 14px 16px 14px 14px; }
+  .sponsor-seal { width: 64px; height: 64px; }
+  .sponsor-name { flex: 1 1 auto; min-width: 0; font-size: 15.5px; }
+  .sponsor-go { margin-left: 0; }
+}
+/* Below 375px the name needs the arrow's width to keep "of Southern
+   California" on one line. The whole card is the link either way. */
+@media (max-width: 374px) { .sponsor-go { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-card, .sponsor-go { transition: none; }
+  .sponsor-card:hover { transform: none; }
+}
+
 /* ---------- DESIGN TEAMS ---------- */
 .teams { padding: 72px 0 130px; text-align: center; }
 .dt-grid { margin: 48px 0 0; display: flex; gap: 18px; height: 580px; width: 100%; padding: 0 24px; }
