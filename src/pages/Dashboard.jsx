@@ -20,6 +20,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getCurrentUser, logout, getNewsletterArchive, deleteNewsletterSends } from '../lib/api';
 import { useConfirm } from '../components/ConfirmDialog';
+import TaskOverview from '../components/TaskOverview';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -99,6 +100,9 @@ export default function Dashboard() {
           </button>
         </p>
       </div>
+
+      {/* Team-wide task overview + digest controls, added 2026-12-01. */}
+      <TaskOverview />
     </div>
   );
 }
