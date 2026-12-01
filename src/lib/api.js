@@ -605,3 +605,30 @@ export function getAllTasks() {
 export function deleteAnyTask(id) {
   return apiRequest(`/portal/admin/tasks/${id}`, { method: 'DELETE' });
 }
+
+// --- Admin: task overview + digests (TaskOverview.jsx on the Dashboard) ---
+//
+// Added 2026-12-01 alongside the backend's twice-weekly task digests
+// (aee-backend digests.js). All admin-only, checked server-side.
+//
+// getTaskOverview returns every open task bucketed by urgency (overdue,
+// due in the next 7 days, later, no date) with its assignee, recently
+// finished tasks, per-person counts, and the digest schedule's state.
+export function getTaskOverview() {
+  return apiRequest('/digests/admin/overview', { method: 'GET' });
+}
+
+// { subject, html } exactly as the email would be sent. Pass a member id,
+// or null for the president's roll-up.
+export function previewDigest(userId) {
+  const qs = userId ? `userId=${encodeURIComponent(userId)}` : 'rollup=1';
+  return apiRequest(`/digests/admin/preview?${qs}`, { method: 'GET' });
+}
+
+// Sends that digest to the logged-in admin's own inbox only.
+export function sendTestDigest(userId) {
+  return apiRequest('/digests/admin/send-test', {
+    method: 'POST',
+    body: JSON.stringify(userId ? { userId } : { rollup: true }),
+  });
+}
