@@ -111,3 +111,46 @@ select option {
   background-color: #1F3160;
   color: #FFFFFF;
 }
+/* ---------------------------------------------------------------------
+   2026-12-13 responsive QA pass
+   --------------------------------------------------------------------- */
+
+/* Member-area headers (Portal, Profile, Members, Org Chart, Calendar,
+   Tasks, Newsletter, Manage Accounts). Each page has its own copy of the
+   same header CSS with 40px side padding and no phone breakpoint, so on
+   phones "AEE at USC" wrapped onto two or three lines next to the back
+   link. Fixed once here for all of them. */
+.portal-logo, .members-logo, .orgchart-logo, .calendar-logo, .tasks-logo,
+.newsletter-logo, .admin-users-logo { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 600px) {
+  /* "body" prefix: each page's own stylesheet loads after this file and
+     sets padding: 20px 40px at the same specificity, which would win. */
+  body .portal-header, body .members-header, body .orgchart-header, body .calendar-header,
+  body .tasks-header, body .newsletter-header, body .admin-users-header { padding: 16px 20px; gap: 12px; }
+  /* Profile has a "Profile" label, a back link and an Edit button in one
+     row; the label repeats the tab right below it, so it goes first. */
+  .portal-header:has(.profile-back-link) .portal-title { display: none; }
+}
+/* Narrow phones: not enough room for the wordmark AND "Back to Member
+   Portal", so pages with a back link keep just the atom mark. Profile
+   also has an Edit button in the row, so it needs this sooner. */
+@media (max-width: 440px) {
+  .portal-header:has(.profile-back-link) .portal-logo span { display: none; }
+}
+@media (max-width: 340px) {
+  .members-header .members-logo span, .orgchart-header .orgchart-logo span,
+  .calendar-header .calendar-logo span, .tasks-header .tasks-logo span,
+  .newsletter-header .newsletter-logo span, .admin-users-header .admin-users-logo span { display: none; }
+}
+
+/* iPhone Safari zooms the whole page in when you tap a field whose text
+   is under 16px, and doesn't zoom back out. Every form on the site was
+   14-15.5px. 16px on touch screens only, so desktop keeps its sizes. */
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
+}
+/* 320px phones: the Profile header's Edit button touched the screen edge. */
+@media (max-width: 360px) {
+  body .portal-header .profile-back-link { margin-left: 0; }
+  body .portal-header .profile-edit-btn { padding: 8px 12px; }
+}

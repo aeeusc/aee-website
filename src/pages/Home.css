@@ -227,7 +227,7 @@
 }
 
 /* ---------- HERO ---------- */
-.hero { position: relative; height: 100vh; min-height: 720px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 150px 24px 56px; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 720px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 150px 24px 56px; }
 .hero-bg { position: absolute; inset: 0; z-index: 0; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; animation: kenburns 26s ease-in-out infinite alternate; }
 @keyframes kenburns { from { transform: scale(1) translateY(0); } to { transform: scale(1.09) translateY(-1.5%); } }
@@ -243,6 +243,21 @@
 .pill.lg { padding: 15px 30px; font-size: 15px; }
 .ghost { border: 1px solid rgba(255,255,255,.38); color: var(--white); border-radius: 999px; padding: 15px 30px; font-size: 15px; font-weight: 600; text-decoration: none; transition: border-color .2s, background .2s; display: inline-block; background: transparent; cursor: pointer; font-family: inherit; }
 .ghost:hover { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.06); }
+/* 100svh (2026-12-13 QA pass): on iPhone Safari 100vh is the height with
+   the toolbar hidden, so on first load the bottom of the hero, which is
+   where the two buttons sit, was under the toolbar. svh is the height
+   with the toolbar showing; browsers without it keep the 100vh line.
+   Tall portrait tablets (iPad portrait is 1180 tall) also left a big empty
+   band between the subtitle and the buttons, so the hero is capped there. */
+@media (orientation: portrait) and (min-width: 700px) {
+  .hero { height: min(100svh, 940px); }
+}
+/* Smallest phones (320px): "Get Involved" broke onto two lines inside
+   its pill. Slightly tighter padding keeps both buttons on one line. */
+@media (max-width: 360px) {
+  .cta-row .pill.lg, .cta-row .ghost { padding: 14px 22px; white-space: nowrap; }
+}
+
 /* The SCROLL cue was removed 2026-08-26. The hero already ends with two
    buttons and the page continues below them; a label telling people to
    do the thing they were about to do anyway is noise, and on a phone it
@@ -554,7 +569,11 @@
    knocking PG&E's blue rectangle to white just produces a white
    rectangle. Greyscale and dim gives the same "quiet until you look at
    it" reading, and hover resolves to full colour exactly like the rest. */
-.logo-box img.is-solid { filter: grayscale(1) brightness(1.05) opacity(.55); }
+/* 2026-12-13 QA pass: at grayscale + .55 opacity, PG&E's mid-blue
+   rectangle went to a mid-grey that almost vanished on the navy, the one
+   logo in the row you could barely see. Kept in its own colour instead,
+   slightly muted so it doesn't shout over the white wordmarks. */
+.logo-box img.is-solid { filter: saturate(.9) opacity(.92); }
 .logo-box:hover img.is-solid { filter: none; }
 
 /* ---------- SPONSORS (inside .connections, under the marquee) ----------
@@ -869,4 +888,9 @@ footer { overflow-x: clip; }
   .affil-text a { font-size: 17px; }
   .affil-school { padding-left: 0; border-left: none; }
   .affil-school img { height: 46px; }
+  /* Footer links were 21px tall on phones, under the ~44px Apple and
+     Google recommend for a fingertip. Padding enlarges the tap area
+     without moving the text much. */
+  .fcol a { padding: 7px 0; margin-bottom: 2px; }
+  .legal .legal-links a { padding: 10px 0; display: inline-block; }
 }

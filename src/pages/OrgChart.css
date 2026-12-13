@@ -225,3 +225,13 @@
 }
 
 
+
+/* 2026-12-13 QA pass: on phones the tree is wider than the screen and
+   scrolls sideways (intended). OrgChart.jsx now starts that scroll
+   centred on the president rather than at the far left, and the tiers
+   sit a little closer together. Card width is left alone: at 172px a
+   long name like "Alexandra Bartolomei-Somodi" needed three lines in a
+   two-line slot and ran into the title under it. */
+@media (max-width: 600px) {
+  .orgchart-tier { gap: 16px; }
+}

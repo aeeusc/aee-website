@@ -310,6 +310,11 @@ select.portal-input { cursor: pointer; }
     padding: 16px 20px;
   }
   .portal-rail-item { width: auto; }
+  /* 2026-12-13 QA pass: wrapped into a row, the rail jumbled on phones and
+     tablets ("ADMIN" labels floating mid-row, items split across lines).
+     The tiles right below it hold exactly the same links, so on narrow
+     screens the tiles are the navigation and the rail is hidden. */
+  .portal-rail { display: none; }
   .portal-main { padding: 24px 20px; }
   /* Two across on a phone. calc rather than a fixed width so the pair
      always fills the row exactly, whatever the device is: 50% of the

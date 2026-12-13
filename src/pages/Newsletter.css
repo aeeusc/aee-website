@@ -558,6 +558,11 @@
      of a title that is already being truncated. Drop it and pull the
      second band in to where it was. */
   .nl-book-mark { display: none; }
+  /* 2026-12-13 QA pass: the stack ran to the page edge, so the books'
+     3D side faces were cut off, and an opened book slid out past the
+     left edge. Shallower depth and pull on phones, and room on the right
+     for the side face. */
+  .nl-shelf { --depth: 16px; --pull: 18px; margin-right: 18px; margin-left: 18px; }
   .nl-book-face {
     padding-left: 22px;
     padding-right: 14px;

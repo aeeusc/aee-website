@@ -191,6 +191,16 @@ export default function OrgChart() {
 
   useOrgChartConnectors(populatedTiers);
 
+  // On a phone the tree is wider than the screen and scrolls sideways.
+  // Start that scroll centred, so the president is on screen, instead of
+  // at the far left edge of the bottom tier (2026-12-13 QA pass).
+  useEffect(() => {
+    const scroller = document.querySelector('.orgchart-scroll');
+    if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+      scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+    }
+  }, [populatedTiers]);
+
   if (authCheck === 'checking') {
     return <div className="orgchart-page" />;
   }
