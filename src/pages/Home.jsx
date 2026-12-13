@@ -1174,7 +1174,7 @@ export function Footer({ showNewsletterSignup = true }) {
                   and the destination had drifted apart. Real invite as
                   of 2026-08-24. Shared invite links do expire; if this
                   stops working, generate a new one in Slack. */}
-              <a href="https://join.slack.com/t/associationof-rh49850/shared_invite/zt-47vae5ny9-DuwEqV7oZ46IqdruX5QbuA" target="_blank" rel="noopener noreferrer">Slack</a>
+              <a href="https://join.slack.com/t/associationof-rh49850/shared_invite/zt-4kd6pbso5-7jhNFRQi_fmyR_iu7UIniQ" target="_blank" rel="noopener noreferrer">Slack</a>
               {/* Same fix as the subscribe form above (see Footer's
                   handleSubscribe) — this used to point at the old
                   standalone Google Form. Now scrolls to the real
