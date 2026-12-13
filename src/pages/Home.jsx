@@ -1129,10 +1129,8 @@ export function Footer({ showNewsletterSignup = true }) {
         {/* Affiliation band, same idea as innovatelosangeles.com's "A Program
             of" strip. Sits between the newsletter row and the link columns
             (moved 2026-12-13), the same order innovatelosangeles.com uses.
-            The logo is the USC Viterbi SVG from the Innovate LA repo with "USC"
-            and "School of Engineering" in USC Gold (#FFCC00) and "Viterbi" in
-            white; swap in the official file from identity.usc.edu if one
-            exists in this color combination. */}
+            The logo is the all-white USC Viterbi SVG from the Innovate LA repo.
+            */}
         <div className="affil">
           <div className="affil-inner">
             <div className="affil-text">
@@ -1144,7 +1142,7 @@ export function Footer({ showNewsletterSignup = true }) {
             <div className="affil-school">
               <span className="affil-at">at</span>
               <a href="https://viterbischool.usc.edu/" target="_blank" rel="noopener noreferrer">
-                <img src={asset("/usc-viterbi-logo-gold.svg")} alt="USC Viterbi School of Engineering" />
+                <img src={asset("/usc-viterbi-logo-white.svg")} alt="USC Viterbi School of Engineering" />
               </a>
             </div>
           </div>

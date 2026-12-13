@@ -571,10 +571,9 @@
    it" reading, and hover resolves to full colour exactly like the rest. */
 /* 2026-12-13 QA pass: at grayscale + .55 opacity, PG&E's mid-blue
    rectangle went to a mid-grey that almost vanished on the navy, the one
-   logo in the row you could barely see. Kept in its own colour instead,
-   slightly muted so it doesn't shout over the white wordmarks. */
-.logo-box img.is-solid { filter: saturate(.9) opacity(.92); }
-.logo-box:hover img.is-solid { filter: none; }
+   logo in the row you could barely see. Now shown in its own colours
+   at full colour all the time, hovered or not (Kev's call, 2026-12-13). */
+.logo-box img.is-solid, .logo-box:hover img.is-solid { filter: none; }
 
 /* ---------- SPONSORS (inside .connections, under the marquee) ----------
    A static row, deliberately not .logo-box: those rules silhouette the
@@ -845,13 +844,16 @@
 footer { overflow-x: clip; }
 .affil { margin: 0 calc(50% - 50vw); padding: 0 calc(50vw - 50%); background: var(--aee-nearblack); border-top: 1px solid rgba(198,228,255,.08); border-bottom: 1px solid rgba(198,228,255,.08); }
 .affil-inner { padding: 36px 0; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-.affil-k { font-size: 10.5px; font-weight: 600; letter-spacing: .26em; color: var(--aee-tint); }
-.affil-text a { display: inline-block; margin-top: 8px; font-family: 'League Spartan', 'Libre Franklin', system-ui, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--white); text-decoration: none; }
+/* Kicker and "at" use the site's own label style (.label: Libre Franklin
+   SemiBold, wide tracking). The department name uses Archivo Bold, the
+   face innovatelosangeles.com sets it in, so the two sites match. */
+.affil-k { font-size: 12px; font-weight: 600; letter-spacing: .34em; color: var(--slate); }
+.affil-text a { display: inline-block; margin-top: 10px; font-family: 'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -.015em; line-height: 1.2; color: var(--white); text-decoration: none; }
 .affil-text a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .affil-school { display: flex; align-items: center; gap: 18px; flex-shrink: 0; padding-left: 32px; border-left: 1px solid rgba(198,228,255,.25); }
 .affil-school a { display: block; transition: opacity .2s; }
 .affil-school a:hover { opacity: .85; }
-.affil-at { font-size: 13px; font-style: italic; color: rgba(255,255,255,.8); }
+.affil-at { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--slate); }
 .affil-school img { display: block; height: 54px; width: auto; }
 
 /* Nav switches to the hamburger menu at a wider breakpoint (1100px) than
