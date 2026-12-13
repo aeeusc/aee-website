@@ -1128,10 +1128,10 @@ export function Footer({ showNewsletterSignup = true }) {
 
         <div className="foot-main">
           <div className="foot-brand">
-            <div className="fb-logo">
+            <Link to="/" className="fb-logo">
               <img src={asset("/logo.svg")} alt="" />
               <span>AEE at USC</span>
-            </div>
+            </Link>
             <p>USC's hub for all things energy and sustainability.</p>
             <div className="based">Based at USC · Los Angeles, CA</div>
             <div className="socials">
@@ -1157,50 +1157,68 @@ export function Footer({ showNewsletterSignup = true }) {
             </div>
           </div>
 
-          <div className="foot-cols">
-            <div className="fcol">
-              <div className="fc-t">PAGES</div>
-              {/* Same fix as NAV_LINKS above: "About" is a real route, and
-                  Footer is shared across Home *and* About (and eventually
-                  other pages), so these links can't assume "the current
-                  page" the way a bare "#teams" href would. */}
-              <Link to="/about">About</Link>
-              <a href={`${import.meta.env.BASE_URL}#teams`}>Design Teams</a>
-              <a href={`${import.meta.env.BASE_URL}#board`}>Board</a>
-            </div>
-            <div className="fcol">
-              <div className="fc-t">CONNECT</div>
-              {/* Was pointing at a Google Form, not at Slack — the label
-                  and the destination had drifted apart. Real invite as
-                  of 2026-08-24. Shared invite links do expire; if this
-                  stops working, generate a new one in Slack. */}
-              <a href="https://join.slack.com/t/associationof-rh49850/shared_invite/zt-4kd6pbso5-7jhNFRQi_fmyR_iu7UIniQ" target="_blank" rel="noopener noreferrer">Slack</a>
-              {/* Same fix as the subscribe form above (see Footer's
-                  handleSubscribe) — this used to point at the old
-                  standalone Google Form. Now scrolls to the real
-                  subscribe form in this same footer (#newsletter, added
-                  to .news-row above) instead of opening a form that
-                  doesn't feed the actual subscriber database. */}
-              {/* Points at the members' archive, not the subscribe form
-                  further up this same footer. A logged-out visitor gets
-                  bounced through login and lands back here — see the
-                  redirect in Newsletter.jsx. */}
-              <Link to="/newsletter">Newsletter</Link>
-              <Link to="/contact">Contact</Link>
-              <Link to="/interest">Get Involved</Link>
-            </div>
-          </div>
+          {/* Four link columns on a grid beside the brand block (2026-12-12
+              rework). The old layout was brand on the far left and two
+              short columns pushed to the far right, which left a wide
+              empty band in the middle. The Design Teams column is built
+              from data/teams.js so a new team shows up here on its own. */}
+          <nav className="fcol" aria-label="Organization">
+            <div className="fc-t">ORGANIZATION</div>
+            <Link to="/about">About</Link>
+            <a href={`${import.meta.env.BASE_URL}#board`}>Board</a>
+            <Link to="/contact">Contact</Link>
+          </nav>
+          <nav className="fcol" aria-label="Design teams">
+            <div className="fc-t">DESIGN TEAMS</div>
+            {TEAM_DATA.map((t) => (
+              <Link key={t.slug} to={`/teams/${t.slug}`}>{t.short}</Link>
+            ))}
+            <a className="fc-more" href={`${import.meta.env.BASE_URL}#teams`}>All teams</a>
+          </nav>
+          <nav className="fcol" aria-label="Get involved">
+            <div className="fc-t">GET INVOLVED</div>
+            <Link to="/interest">Join AEE</Link>
+            {/* Shared Slack invite links expire. If this stops working,
+                generate a new one in Slack and paste it here. */}
+            <a href="https://join.slack.com/t/associationof-rh49850/shared_invite/zt-4kd6pbso5-7jhNFRQi_fmyR_iu7UIniQ" target="_blank" rel="noopener noreferrer">Slack</a>
+            {/* The members' archive, not the subscribe form above. A
+                logged-out visitor is bounced through login and back. */}
+            <Link to="/newsletter">Newsletter</Link>
+          </nav>
+          <nav className="fcol" aria-label="Members">
+            <div className="fc-t">MEMBERS</div>
+            <Link to="/portal">Member Portal</Link>
+            <Link to="/login">Log In</Link>
+          </nav>
         </div>
 
         <div className="legal">
-          <div className="copy">© 2026 AEE at USC. All rights reserved.</div>
-          {/* .legal-links CSS already existed in Home.css from an earlier
-              pass but was never actually rendered here — added now
-              alongside the Privacy/Terms pages themselves (see
-              Legal.jsx / App.jsx). */}
+          <div className="copy">© {new Date().getFullYear()} AEE at USC. All rights reserved.</div>
           <div className="legal-links">
             <Link to="/privacy">Privacy Policy</Link>
             <Link to="/terms">Terms &amp; Conditions</Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Affiliation band, same idea as innovatelosangeles.com's "A Program
+          of" strip. Near-black with a USC Cardinal rule on top. The logo is
+          the USC Viterbi SVG from the Innovate LA repo with "USC" in
+          Cardinal; swap in the official file from identity.usc.edu if one
+          exists in this color combination. */}
+      <div className="affil">
+        <div className="affil-inner">
+          <div className="affil-text">
+            <div className="affil-k">A PROUD PROGRAM OF</div>
+            <a href="https://cee.usc.edu/" target="_blank" rel="noopener noreferrer">
+              Sonny Astani Department of Civil and Environmental Engineering
+            </a>
+          </div>
+          <div className="affil-school">
+            <span className="affil-at">at</span>
+            <a href="https://viterbischool.usc.edu/" target="_blank" rel="noopener noreferrer">
+              <img src={asset("/usc-viterbi-logo-cardinal.svg")} alt="USC Viterbi School of Engineering" />
+            </a>
           </div>
         </div>
       </div>
