@@ -320,7 +320,12 @@ export const TEAMS = [
       href: 'https://shade-la.com/',
       label: 'Competition run by',
     },
-    onHomepage: false,
+    // On the homepage as of 2026-12-13 (Kev's call), using ShadeLA's own
+    // cartoon artwork, `img` above, for the card.
+    onHomepage: true,
+    // The artwork is mostly white, so the homepage card darkens it further
+    // than the photographs to keep its title as readable as theirs.
+    cardLight: true,
     national: false,
     // Wording is the team's own (2026-11-02). The organiser's announcement
     // linked under Press calls the same result the Award for Excellence.

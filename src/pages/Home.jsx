@@ -20,7 +20,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { TEAMS as TEAM_DATA } from "../data/teams";
-import { subscribeToNewsletter, getCurrentUser } from "../lib/api";
+import { subscribeToNewsletter, getCurrentUser, wakeBackend } from "../lib/api";
 // No THREE.js/SVGLoader imports here — the interactive atom sphere and
 // the whole About section moved to their own page (About.jsx) when About
 // was split out into the /about route. Home.jsx doesn't render any of
@@ -76,7 +76,11 @@ const PARTNERS = [
   // plain white box. Those get greyscale-and-dim instead, and still come
   // up to full colour on hover like everything else.
   { name: "EPRI", logo: asset("/logos/epri.png"), href: "https://www.epri.com" },
-  { name: "PG&E", logo: asset("/logos/pge.png"), href: "https://www.pge.com", solid: true },
+  // `mono` (2026-12-13): PG&E's own one-colour version of the mark, made
+  // from pge.png by keeping every coloured pixel as white and dropping the
+  // white ones. Shown at rest like every other partner; the full-colour
+  // file fades in on hover/focus. Replaces the "always in colour" treatment.
+  { name: "PG&E", logo: asset("/logos/pge.png"), mono: asset("/logos/pge-mono.png"), href: "https://www.pge.com", solid: true },
   { name: "Graymatter Robotics", logo: asset("/logos/graymatterrobotics.png"), href: "https://factory.graymatter-robotics.com/" },
   { name: "KPFF", logo: asset("/logos/kpff.png"), href: "https://www.kpff.com" },
   { name: "NREL", logo: asset("/logos/nrel.png"), href: "https://www.nlr.gov" },
@@ -187,18 +191,18 @@ const PLACEHOLDER_AVATAR = asset("/eboard/placeholder-avatar.svg");
 // already; if you add someone, add their photo too or the card renders
 // with a broken image.
 const BOARD = [
-  { n: "Alex Bartolomei", r: "President", img: asset("/eboard/alexbartolomei.jpg"), li: "https://www.linkedin.com/in/alexbartolomei/", ig: "https://www.instagram.com/alexbartolomei/" },
-  { n: "David Moseley", r: "Vice President", img: asset("/eboard/davidmoseley.jpg"), li: "https://www.linkedin.com/in/davidmmoseley/", ig: "https://www.instagram.com/downtowndave004/" },
-  { n: "Alex Geschwill", r: "Executive Coordinator", img: asset("/eboard/alexgeschwill.jpg"), li: "https://www.linkedin.com/in/alexandra-geschwill/", ig: "https://www.instagram.com/alex_geschwill/" },
-  { n: "Jordyn Wetherbee", r: "Executive Project Director", img: asset("/eboard/jordynwetherbee.jpg"), li: "https://www.linkedin.com/in/jordyn-wetherbee/", ig: "https://www.instagram.com/wetherbee.09/" },
-   { n: "Aryan Gopalakrishnan", r: "Treasurer", img: asset("/eboard/AryanGopalakrishnam.jpg"), li: "https://www.linkedin.com/in/aryangopalakrishnan/", ig: "https://www.instagram.com/aryangopala/" },
-  { n: "Jainam Jain", r: "Director of Outreach", img: asset("/eboard/jainamjain.jpg"), li: "https://www.linkedin.com/in/jainam-jain-937a13214/", ig: "https://www.instagram.com/jainamtjain/" },
-  { n: "Sam Gold", r: "Director of Membership", img: asset("/eboard/samgold.jpg"), li: "https://www.linkedin.com/in/sam-j-gold/", ig: "https://www.instagram.com/s.am.gold/" },
-  { n: "Ellis Fertig", r: "Policy Consortium Director", img: asset("/eboard/ellisfertig.jpg"), li: "https://www.linkedin.com/in/ellis-fertig-4512b232b/", ig: "https://www.instagram.com/elllisperl/" },
-  { n: "Connor Warren", r: "Events and Logistics Director", img: asset("/eboard/ConnorWarren.jpg"), li: "https://www.linkedin.com/in/connor-warren-ba79983a3/", ig: "https://www.instagram.com/connor_b_warren06/" },
-  { n: "Daniela Lopez Escalante", r: "Director of Brand", img: asset("/eboard/daniela.jpg"), li: "https://www.linkedin.com/in/daniela-lopez-escalante-839a4038a/", ig: "https://www.instagram.com/monkeezlol/" },
-  { n: "Mitchell Kirby", r: "Founder & Advisor", img: asset("/eboard/mitchkirby.jpg"), li: "https://www.linkedin.com/in/mitchell-kirby/", ig: "https://www.instagram.com/mitchkirb/" },
-  { n: "Kelly Twomey Sanders", r: "Advisor", img: asset("/eboard/kellysanders.jpg"), li: "https://www.linkedin.com/in/kellytwomeysanders/" },
+  { n: "Alex Bartolomei", r: "President", img: asset("/eboard/alexbartolomei.webp"), li: "https://www.linkedin.com/in/alexbartolomei/", ig: "https://www.instagram.com/alexbartolomei/" },
+  { n: "David Moseley", r: "Vice President", img: asset("/eboard/davidmoseley.webp"), li: "https://www.linkedin.com/in/davidmmoseley/", ig: "https://www.instagram.com/downtowndave004/" },
+  { n: "Alex Geschwill", r: "Executive Coordinator", img: asset("/eboard/alexgeschwill.webp"), li: "https://www.linkedin.com/in/alexandra-geschwill/", ig: "https://www.instagram.com/alex_geschwill/" },
+  { n: "Jordyn Wetherbee", r: "Executive Project Director", img: asset("/eboard/jordynwetherbee.webp"), li: "https://www.linkedin.com/in/jordyn-wetherbee/", ig: "https://www.instagram.com/wetherbee.09/" },
+   { n: "Aryan Gopalakrishnan", r: "Treasurer", img: asset("/eboard/AryanGopalakrishnam.webp"), li: "https://www.linkedin.com/in/aryangopalakrishnan/", ig: "https://www.instagram.com/aryangopala/" },
+  { n: "Jainam Jain", r: "Director of Outreach", img: asset("/eboard/jainamjain.webp"), li: "https://www.linkedin.com/in/jainam-jain-937a13214/", ig: "https://www.instagram.com/jainamtjain/" },
+  { n: "Sam Gold", r: "Director of Membership", img: asset("/eboard/samgold.webp"), li: "https://www.linkedin.com/in/sam-j-gold/", ig: "https://www.instagram.com/s.am.gold/" },
+  { n: "Ellis Fertig", r: "Policy Consortium Director", img: asset("/eboard/ellisfertig.webp"), li: "https://www.linkedin.com/in/ellis-fertig-4512b232b/", ig: "https://www.instagram.com/elllisperl/" },
+  { n: "Connor Warren", r: "Events and Logistics Director", img: asset("/eboard/ConnorWarren.webp"), li: "https://www.linkedin.com/in/connor-warren-ba79983a3/", ig: "https://www.instagram.com/connor_b_warren06/" },
+  { n: "Daniela Lopez Escalante", r: "Director of Brand", img: asset("/eboard/daniela.webp"), li: "https://www.linkedin.com/in/daniela-lopez-escalante-839a4038a/", ig: "https://www.instagram.com/monkeezlol/" },
+  { n: "Mitchell Kirby", r: "Founder & Advisor", img: asset("/eboard/mitchkirby.webp"), li: "https://www.linkedin.com/in/mitchell-kirby/", ig: "https://www.instagram.com/mitchkirb/" },
+  { n: "Kelly Twomey Sanders", r: "Advisor", img: asset("/eboard/kellysanders.webp"), li: "https://www.linkedin.com/in/kellytwomeysanders/" },
 ];
 
 // ─── Nav + mobile menu ──────────────────────────────────────────────────────
@@ -468,9 +472,9 @@ function Connections() {
       <div className="label">OUR STUDENTS WORK WITH</div>
       <div className="marquee">
         <div className="track">
-          {items.map(({ name, logo, href, solid }, i) => (
+          {items.map(({ name, logo, mono, href, solid }, i) => (
             <a key={`${name}-${i}`} className="logo-box" href={href} target="_blank" rel="noopener noreferrer">
-              <PartnerLogo name={name} logo={logo} solid={solid} />
+              <PartnerLogo name={name} logo={logo} mono={mono} solid={solid} />
             </a>
           ))}
         </div>
@@ -510,9 +514,21 @@ function Connections() {
 // than the name in plain text and, unlike missing artwork, looks like
 // the site itself is broken. Now the list can be kept accurate and the
 // artwork can catch up.
-function PartnerLogo({ name, logo, solid }) {
+function PartnerLogo({ name, logo, mono, solid }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <span className="logo-fallback">{name}</span>;
+  // A filled-shape logo with a one-colour version: the white version at
+  // rest, the real colours stacked on top and faded in on hover. Two
+  // images rather than a CSS filter, because no filter turns PG&E's blue
+  // box into its knocked-out white mark.
+  if (solid && mono) {
+    return (
+      <span className="logo-swap">
+        <img className="logo-mono" src={mono} alt={name} onError={() => setFailed(true)} />
+        <img className="logo-color" src={logo} alt="" aria-hidden="true" />
+      </span>
+    );
+  }
   return (
     <img
       className={solid ? 'is-solid' : undefined}
@@ -551,12 +567,19 @@ function DesignTeams() {
           return (
             <div
               key={team.key}
-              className={`dt-card${isOpen ? " open" : ""}`}
+              className={`dt-card${isOpen ? " open" : ""}${team.cardLight ? " dt-light" : ""}`}
               onClick={() => toggle(team.key)}
             >
               <img className="bg" src={team.img} alt={team.title} />
               <div className="grad" />
-              <div className="tt"><span>{team.title}</span></div>
+              {/* Two labels, one shown at a time (see .tt-short in
+                  Home.css): seven cards in a row leave a closed card too
+                  narrow for words like COMPETITION below ~1366px, so
+                  there it shows the short name (MECC, CWC+, ShadeLA). */}
+              <div className="tt">
+                <span className="tt-full">{team.title}</span>
+                <span className="tt-short" aria-hidden="true">{team.short}</span>
+              </div>
               <div
                 className="dt-close"
                 onClick={(e) => { e.stopPropagation(); setOpenKey(null); }}
@@ -746,6 +769,28 @@ function Board() {
   //    The accumulator itself still works the same as before: it's NEVER
   //    blocked or reset while draining, so scrolling many times in a row
   //    doesn't lose any of that input — see onWheel below.
+  // Whether the whole card row is on screen. Added 2026-12-13 to stop the
+  // board grabbing the mouse wheel while you are scrolling PAST it: the
+  // wheel only drives the carousel once the stage is fully in view, so a
+  // visitor scrolling down the page with the cursor in the middle of the
+  // screen slides straight past it as the board enters and leaves. An
+  // IntersectionObserver rather than a getBoundingClientRect() per wheel
+  // event, for the forced-reflow reason given on zoneRef above.
+  const stageInViewRef = useRef(false);
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || typeof IntersectionObserver === "undefined") {
+      stageInViewRef.current = true;
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => { stageInViewRef.current = entry.intersectionRatio >= 0.98; },
+      { threshold: [0, 0.5, 0.98, 1] }
+    );
+    io.observe(stage);
+    return () => io.disconnect();
+  }, []);
+
   const wheelAccumRef = useRef(0); // running pixel total not yet converted to card-steps
   const drainingRef = useRef(false); // true while the queued steps are being walked through
   useEffect(() => {
@@ -758,7 +803,11 @@ function Board() {
     // threshold (feels like "one notch = one card"), while a fast flick's
     // large single-event delta can cross it several times over, queuing
     // several card-steps from one gesture.
-    const STEP_THRESHOLD = 120;
+    //
+    // 100 as of 2026-12-13 (was 120): one notch of an ordinary Windows
+    // mouse wheel reports 100, so at 120 a single notch did nothing and the
+    // second moved a card, which reads as lag.
+    const STEP_THRESHOLD = 100;
     // How often the drain loop is allowed to advance to the next card
     // while working through a backlog. Deliberately much shorter than
     // .cf-card's .55s CSS transition (see Home.css) — the goal isn't to
@@ -816,24 +865,64 @@ function Board() {
       step();
     }
 
+    // The most input allowed to queue up ahead of the cards, in wheel
+    // units: two cards. Added 2026-12-13. Uncapped, a hard flick queued
+    // ten or more steps that kept playing out for a second after the hand
+    // had stopped, which is what made the board feel laggy and sticky:
+    // the cards were still answering a scroll the visitor had finished.
+    const MAX_BACKLOG = STEP_THRESHOLD * 2;
+
+    // Which way the current wheel GESTURE is going: to the page or to
+    // the carousel. Added 2026-12-13; this is the main anti-trap rule.
+    //
+    // A gesture is a run of wheel events with no gap longer than
+    // GESTURE_GAP_MS. Its owner is decided by its FIRST event and kept
+    // for the whole run. So someone scrolling down the page keeps
+    // scrolling straight past the board even when the cards pass under
+    // the cursor; the board only takes the wheel when a scroll STARTS
+    // over it, i.e. when the visitor has stopped on it. Trackpad momentum
+    // is one long gesture, so it can't fling into the board either.
+    const GESTURE_GAP_MS = 250;
+    let gestureOwner = null; // 'page' | 'board'
+    let lastWheelAt = 0;
+
     function onWheel(e) {
+      if (e.ctrlKey) return; // pinch / ctrl+wheel zoom, never the carousel
+
+      const now = performance.now();
+      const continuing = now - lastWheelAt < GESTURE_GAP_MS;
+      lastWheelAt = now;
+      if (continuing && gestureOwner === 'page') return;
+      if (!continuing) gestureOwner = 'page'; // until proven otherwise below
+
       // Cached bounds, not a live measurement — see zoneRef above.
       const zone = zoneRef.current;
       if (e.clientX < zone.left || e.clientX > zone.right) {
         return; // cursor is over the sides — let the page scroll normally
       }
 
+      // A sideways trackpad swipe always means the carousel; nothing else
+      // on the page scrolls sideways. A vertical wheel only means it once
+      // the whole board is on screen (stageInViewRef), so it can't catch
+      // a visitor who is just scrolling past.
+      const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!horizontal && !stageInViewRef.current) return;
+
+      gestureOwner = 'board';
       e.preventDefault();
 
-      // Trackpads commonly send both a dominant vertical (deltaY) and a
-      // smaller horizontal (deltaX) component even for a "straight up"
-      // scroll gesture; picking whichever axis moved more avoids a
-      // horizontal trackpad swipe and a vertical mouse-wheel scroll being
-      // treated inconsistently.
-      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const delta = horizontal ? e.deltaX : e.deltaY;
       if (Math.abs(delta) < 4) return; // ignore near-zero noise events
 
-      wheelAccumRef.current += delta;
+      // Line- and page-mode wheels (Firefox, some Windows mice) report
+      // deltas in lines rather than pixels, which left one notch far
+      // short of a card step.
+      const px = e.deltaMode === 1 ? delta * 40 : e.deltaMode === 2 ? delta * 400 : delta;
+
+      // Reversing direction drops whatever was queued the other way, so
+      // the board turns around at once instead of finishing the old flick.
+      if (Math.sign(px) !== Math.sign(wheelAccumRef.current)) wheelAccumRef.current = 0;
+      wheelAccumRef.current = Math.max(-MAX_BACKLOG, Math.min(MAX_BACKLOG, wheelAccumRef.current + px));
       drain();
     }
 
@@ -906,7 +995,15 @@ function Board() {
         // Wait for real, deliberate movement before committing to an
         // axis — a barely-moved touch (basically a tap) shouldn't
         // prematurely decide the gesture is horizontal.
-        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        //
+        // 10px, raised from 6 on 2026-12-13 so a thumb that wobbles at
+        // the start of a page scroll isn't read as a swipe. The axis test
+        // stays a plain majority on purpose: .cf-stage is touch-action:
+        // pan-y, so the browser itself rail-locks a mostly-sideways drag
+        // and won't scroll the page for it. A stricter ratio here was
+        // tried and made a dead zone (a 1.2:1 diagonal did nothing at all,
+        // neither scrolled nor swiped), measured with synthetic touches.
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
         isHorizontal = Math.abs(dx) > Math.abs(dy);
         if (!isHorizontal) {
           // Vertical drag — this is a normal page-scroll gesture, not a
@@ -991,6 +1088,13 @@ function Board() {
             transform: `translateX(${o * 205}px) translateZ(${-ao * 150}px) rotateY(${o > 0 ? -16 : o < 0 ? 16 : 0}deg)`,
             opacity: ao > 3 ? 0 : 1,
             pointerEvents: ao > 3 ? "none" : "auto",
+            // Cards past the third on each side are invisible anyway;
+            // visibility lets the browser skip painting and compositing
+            // them, which is six of the twelve 3D layers at any moment.
+            // Visibility transitions discretely and stays visible until
+            // the end, so they still fade out rather than blink out.
+            visibility: ao > 3 ? "hidden" : "visible",
+            transitionProperty: "transform, opacity, visibility",
             zIndex: 20 - ao,
           };
           return (
@@ -1000,7 +1104,10 @@ function Board() {
               style={style}
               onClick={() => { if (j !== active) goTo(j); }}
             >
-              <img src={m.img} alt={m.n} />
+              {/* 580x800 WebP, exactly the card at 2x (2026-12-13; they
+                  were 667-1000px JPEGs). draggable={false} so a mouse
+                  drag across the cards doesn't pick up a ghost image. */}
+              <img src={m.img} alt={m.n} width="290" height="400" decoding="async" draggable={false} />
               <div className="cf-grad" />
               <div className="cf-name" style={{ opacity: o === 0 ? 0 : 1 }}>{m.n}</div>
               {/* The dimming of the off-center cards used to be
@@ -1083,18 +1190,29 @@ export function Footer({ showNewsletterSignup = true }) {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [feedback, setFeedback] = useState("");
 
+  // Wake the backend as soon as any page with this footer loads; see
+  // wakeBackend in api.js for the cold-start reason (2026-12-13).
+  useEffect(() => { if (showNewsletterSignup) wakeBackend(); }, [showNewsletterSignup]);
+
   async function handleSubscribe(e) {
     e.preventDefault();
     setStatus("submitting");
     setFeedback("");
+    // If the server was asleep, say so after a few seconds instead of
+    // leaving "Subscribing…" on screen with no explanation.
+    const slow = setTimeout(() => {
+      setFeedback("Still working: the server is waking up, which can take up to a minute.");
+    }, 4000);
     try {
       await subscribeToNewsletter(email);
       setStatus("success");
-      setFeedback("You're subscribed!");
+      setFeedback(`You're on the list. Updates will go to ${email.trim()}.`);
       setEmail("");
     } catch (err) {
       setStatus("error");
       setFeedback(err.message || "Something went wrong. Please try again.");
+    } finally {
+      clearTimeout(slow);
     }
   }
 
@@ -1106,8 +1224,9 @@ export function Footer({ showNewsletterSignup = true }) {
             <div>
               <div className="nr-t">JOIN THE COMMUNITY</div>
               <div className="nr-s">Get updates on events, competitions, and opportunities.</div>
-              {status !== "idle" && (
-                <div className={`nr-feedback ${status}`}>{feedback}</div>
+              {/* role="status" so a screen reader announces the result. */}
+              {status !== "idle" && feedback && (
+                <div className={`nr-feedback ${status}`} role="status">{feedback}</div>
               )}
             </div>
             <form className="news-form" onSubmit={handleSubscribe}>

@@ -21,8 +21,9 @@
 // see Signup.jsx for the shared design-token notes.
 
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { login, verifyLoginCode, resendLoginCode } from '../lib/api';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { login, verifyLoginCode, resendLoginCode, checkLoginPending } from '../lib/api';
+import { styles } from './authStyles';
 
 const CODE_LENGTH = 6;
 
@@ -34,6 +35,12 @@ export default function Login() {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+
+  // "Keep me signed in" (2026-12-13), default on: a 30-day session that
+  // renews every time the portal is used. Off gives a session that ends
+  // when the browser closes. Separate from "trust this device" below,
+  // which only decides whether the emailed code is asked for.
+  const [keepSignedIn, setKeepSignedIn] = useState(true);
 
   const [step, setStep] = useState('credentials'); // credentials | code
   const [code, setCode] = useState('');
@@ -51,6 +58,10 @@ export default function Login() {
   const [status, setStatus] = useState('idle'); // idle | submitting | error
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
+  // A message handed over by another page, e.g. "Password updated" from
+  // /reset-password.
+  const location = useLocation();
+  const arrivedWith = location.state && location.state.notice;
   const codeInputRef = useRef(null);
   const [searchParams] = useSearchParams();
 
@@ -97,9 +108,22 @@ export default function Login() {
     setNotice('');
 
     try {
-      const result = await login(identifier, password);
+      const result = await login(identifier, password, keepSignedIn);
 
       if (result && result.twoFactorRequired) {
+        // The code step only works if the browser kept the cookie the
+        // password step just set. Browsers that block cross-site cookies
+        // drop it silently, and the code then fails with "your login timed
+        // out". Check now and say what is actually wrong.
+        if (!(await checkLoginPending())) {
+          setStatus('error');
+          setErrorMessage(
+            'Your browser blocked the login cookie, so the next step would fail. '
+            + 'Safari (on iPhone and Mac) and private or incognito windows do this. '
+            + 'For now, please log in with Chrome or Firefox in a normal window.'
+          );
+          return;
+        }
         setSentTo(Array.isArray(result.sentTo) ? result.sentTo : []);
         setCooldown(result.resendAfterSeconds || 30);
         setCode('');
@@ -182,6 +206,9 @@ export default function Login() {
         {step === 'credentials' ? (
           <>
             <h1 style={styles.heading}>Log in</h1>
+            {arrivedWith && status !== 'error' && (
+              <p style={{ ...styles.notice, marginBottom: '18px' }} role="status">{arrivedWith}</p>
+            )}
 
             <form onSubmit={handleCredentials} style={styles.form}>
               <label style={styles.label}>
@@ -194,6 +221,12 @@ export default function Login() {
                   style={styles.input}
                   placeholder="your.username"
                   autoComplete="username"
+                  // Phones capitalise and autocorrect text fields by
+                  // default, which turned "kevinjack" into "Kevinjack".
+                  // The backend now ignores case too (2026-12-13).
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                 />
               </label>
 
@@ -234,8 +267,25 @@ export default function Login() {
                 </div>
               </label>
 
+              <div style={styles.optionsRow}>
+                <label style={{ ...styles.checkboxRow, alignItems: 'center' }}>
+                  <input
+                    type="checkbox"
+                    checked={keepSignedIn}
+                    // The code step's "trust this device" box starts
+                    // with the same answer; it can still be changed there.
+                    onChange={(e) => { setKeepSignedIn(e.target.checked); setRememberDevice(e.target.checked); }}
+                    style={{ ...styles.checkbox, marginTop: 0 }}
+                  />
+                  <span>Keep me signed in</span>
+                </label>
+                <Link to="/forgot-password" state={{ identifier }} style={styles.smallLink}>
+                  Forgot password?
+                </Link>
+              </div>
+
               {status === 'error' && (
-                <p style={styles.error}>{errorMessage}</p>
+                <p style={styles.error} role="alert">{errorMessage}</p>
               )}
 
               <button
@@ -303,8 +353,8 @@ export default function Login() {
                   style={styles.checkbox}
                 />
                 <span>
-                  Remember this device for 30 days
-                  <span style={styles.hint}>Skip the code next time on this browser. Leave off on a shared computer.</span>
+                  Trust this device for 30 days
+                  <span style={styles.hint}>Skip the emailed code next time on this browser. Leave off on a shared computer.</span>
                 </span>
               </label>
 
@@ -348,224 +398,3 @@ export default function Login() {
     </div>
   );
 }
-
-// Design tokens copied directly from aee_homepage_mock_3.html's :root
-// block — kept identical to Signup.jsx so the two pages feel like one
-// consistent flow.
-const colors = {
-  navy950: '#182032',
-  navy900: '#1F3160',
-  navy800: '#1C3F94',
-  slate: 'rgba(198,228,255,.70)',
-  slateLight: 'rgba(198,228,255,.92)',
-  ink: '#182032',
-  white: '#FFFFFF',
-  line: 'rgba(255,255,255,.16)',
-};
-
-const styles = {
-  page: {
-    minHeight: '100vh',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    background: colors.navy950,
-    padding: '24px',
-    position: 'relative',
-  },
-  backLink: {
-    position: 'absolute',
-    top: '32px',
-    left: '40px',
-    color: 'rgba(255,255,255,.85)',
-    textDecoration: 'none',
-    fontSize: '15px',
-    fontWeight: 500,
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-  },
-  card: {
-    width: '100%',
-    maxWidth: '420px',
-    border: `1px solid ${colors.line}`,
-    background: 'transparent',
-    borderRadius: '16px',
-    padding: '40px 32px',
-  },
-  heading: {
-    fontFamily: "'League Spartan', 'Libre Franklin', system-ui, sans-serif",
-    fontWeight: 700,
-    color: colors.white,
-    fontSize: '28px',
-    letterSpacing: '-.02em',
-    marginBottom: '24px',
-  },
-  subheading: {
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    color: colors.slate,
-    fontSize: '14px',
-    lineHeight: 1.6,
-    margin: '-16px 0 24px',
-  },
-  strong: {
-    color: colors.slateLight,
-    fontWeight: 600,
-  },
-  form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '18px',
-  },
-  label: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    color: colors.slate,
-    fontSize: '14px',
-  },
-  input: {
-    background: 'rgba(255,255,255,.05)',
-    border: `1px solid ${colors.line}`,
-    borderRadius: '10px',
-    padding: '12px 16px',
-    color: colors.white,
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    fontSize: '15px',
-    outline: 'none',
-  },
-  // Wide letter spacing and a monospaced face so six digits read as six
-  // discrete characters rather than a number — much easier to check
-  // against an email at a glance. paddingLeft matches the letter-spacing
-  // so the text stays optically centered (letter-spacing adds a trailing
-  // gap after the last character, which otherwise pulls it left).
-  codeInput: {
-    fontFamily: "ui-monospace, 'SFMono-Regular', 'Courier New', monospace",
-    fontSize: '26px',
-    letterSpacing: '12px',
-    textAlign: 'center',
-    paddingLeft: '12px',
-    fontWeight: 600,
-  },
-  checkboxRow: {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '10px',
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    color: colors.slateLight,
-    fontSize: '14px',
-    lineHeight: 1.5,
-    cursor: 'pointer',
-  },
-  checkbox: {
-    marginTop: '2px',
-    width: '16px',
-    height: '16px',
-    accentColor: colors.white,
-    cursor: 'pointer',
-    flexShrink: 0,
-  },
-  hint: {
-    display: 'block',
-    color: colors.slate,
-    fontSize: '12.5px',
-    marginTop: '2px',
-  },
-  passwordWrap: {
-    position: 'relative',
-    display: 'flex',
-    alignItems: 'center',
-  },
-  passwordInput: {
-    width: '100%',
-    paddingRight: '44px',
-    boxSizing: 'border-box',
-  },
-  eyeButton: {
-    position: 'absolute',
-    right: '10px',
-    top: '50%',
-    transform: 'translateY(-50%)',
-    background: 'none',
-    border: 'none',
-    padding: '4px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    color: colors.slate,
-    cursor: 'pointer',
-    lineHeight: 0,
-  },
-  pill: {
-    background: colors.white,
-    color: colors.navy950,
-    borderRadius: '999px',
-    padding: '13px 22px',
-    fontSize: '15px',
-    fontWeight: 600,
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    textDecoration: 'none',
-    display: 'inline-block',
-    textAlign: 'center',
-    border: 'none',
-    cursor: 'pointer',
-  },
-  pillButton: {
-    marginTop: '8px',
-    width: '100%',
-  },
-  pillDisabled: {
-    opacity: 0.5,
-    cursor: 'default',
-  },
-  codeFooter: {
-    marginTop: '20px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '8px',
-    flexWrap: 'wrap',
-  },
-  linkButton: {
-    background: 'none',
-    border: 'none',
-    padding: 0,
-    color: colors.slateLight,
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    fontSize: '13.5px',
-    textDecoration: 'underline',
-    cursor: 'pointer',
-  },
-  linkButtonDisabled: {
-    color: colors.slate,
-    textDecoration: 'none',
-    cursor: 'default',
-  },
-  dot: {
-    color: colors.slate,
-    fontSize: '13.5px',
-  },
-  error: {
-    color: '#F87171',
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    fontSize: '14px',
-    margin: 0,
-  },
-  notice: {
-    color: '#5E8DFF',
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    fontSize: '14px',
-    margin: 0,
-  },
-  footerText: {
-    marginTop: '24px',
-    fontFamily: "'Libre Franklin', -apple-system, sans-serif",
-    color: colors.slate,
-    fontSize: '14px',
-    textAlign: 'center',
-  },
-  inlineLink: {
-    color: colors.white,
-    textDecoration: 'underline',
-  },
-};

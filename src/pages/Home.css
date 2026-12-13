@@ -574,6 +574,17 @@
    logo in the row you could barely see. Now shown in its own colours
    at full colour all the time, hovered or not (Kev's call, 2026-12-13). */
 .logo-box img.is-solid, .logo-box:hover img.is-solid { filter: none; }
+/* 2026-12-13, later: Kev wants PG&E colourless until hovered, like the
+   rest. It now ships a one-colour white mark (pge-mono.png) that gets the
+   same silhouette treatment as every other logo, with the colour file
+   stacked on top at opacity 0 and faded in on hover or keyboard focus. */
+.logo-swap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.logo-swap .logo-color { position: absolute; inset: 0; margin: auto; opacity: 0; filter: none; transition: opacity .25s; }
+.logo-swap .logo-mono { transition: opacity .25s, filter .25s; }
+.logo-box:hover .logo-swap .logo-mono,
+.logo-box:focus-visible .logo-swap .logo-mono { opacity: 0; }
+.logo-box:hover .logo-swap .logo-color,
+.logo-box:focus-visible .logo-swap .logo-color { opacity: 1; }
 
 /* ---------- SPONSORS (inside .connections, under the marquee) ----------
    A static row, deliberately not .logo-box: those rules silhouette the
@@ -645,10 +656,21 @@
   .dt-card .tt { font-size: clamp(13px, 1.5vw, 18.5px); left: 16px; right: 16px; bottom: 20px; }
 }
 .dt-card:not(.open):hover .tt span { background: var(--white); color: var(--ink); }
+/* Seven cards as of 2026-12-13 (ShadeLA joined). Measured in Chromium:
+   the full titles' longest words (COMPETITION, REPURPOSING) overflow a
+   closed card at every width from 901 to 1280px and fit from 1366 up,
+   so in between the card shows the team's short name instead. */
+.dt-card .tt .tt-short { display: none; }
+@media (max-width: 1365px) and (min-width: 901px) {
+  .dt-card .tt .tt-full { display: none; }
+  .dt-card .tt .tt-short { display: inline; }
+}
 .dt-grid.has-open .dt-card:not(.open) { flex: .55; }
 .dt-grid.has-open .dt-card:not(.open) img.bg { filter: brightness(.28); }
 .dt-grid.has-open .dt-card:not(.open) .tt { opacity: 0; transition: opacity .18s ease; }
 .dt-card.open { flex: 3.4; }
+/* Light artwork (ShadeLA's cartoon) next to dark photographs. */
+.dt-card.dt-light:not(.open) img.bg { filter: brightness(.5); }
 .dt-card.open img.bg { filter: brightness(.34); }
 .dt-card.open .grad { background: linear-gradient(180deg, rgba(24,32,50,.15) 0%, rgba(24,32,50,.9) 82%); }
 .dt-card.open .tt { opacity: 0; transition: opacity .15s ease; }
@@ -695,7 +717,10 @@
    the page normally instead of getting captured by the carousel.
    pointer-events: none means it never intercepts clicks or wheel events
    itself — it's purely a geometry reference. */
-.cf-hitzone { position: absolute; top: 0; left: 50%; width: 900px; max-width: 90%; height: 100%; transform: translateX(-50%); pointer-events: none; }
+/* 2026-12-13: narrowed from 900px to the centre card plus its two
+   neighbours (290 + 2 x 205 ≈ 700px), the part that actually reads as
+   "the board". Wheeling over the outer, dimmed cards now scrolls the page. */
+.cf-hitzone { position: absolute; top: 0; left: 50%; width: 700px; max-width: 90%; height: 100%; transform: translateX(-50%); pointer-events: none; }
 .cf-card {
   position: absolute; top: 0; left: 50%; width: 290px; height: 400px; margin-left: -145px; border-radius: 18px;
   overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: #1F3160; cursor: pointer;
@@ -796,7 +821,8 @@
    (success or error) — see Footer's handleSubscribe in Home.jsx. Colors
    match the success/error tokens already used elsewhere in the app
    (Dashboard.jsx, NewsletterAdmin.jsx). */
-.nr-feedback { margin-top: 8px; font-size: 13px; }
+.nr-feedback { margin-top: 10px; font-size: 14px; font-weight: 500; max-width: 46ch; }
+.nr-feedback.submitting { color: var(--slate-light); font-weight: 400; }
 .nr-feedback.success { color: var(--aee-accent); }
 .nr-feedback.error { color: #F87171; }
 /* The joined input-and-button pair. Its 280px input plus the button's

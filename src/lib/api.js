@@ -5,7 +5,24 @@
 // file, so the backend URL and the "send cookies" behavior only need
 // to be configured in one place.
 
-const API_BASE_URL = 'https://aee-backend.onrender.com';
+// Overridable at build time with VITE_API_URL (added 2026-12-13), so the
+// site can move to a same-site API address such as https://api.aeeusc.com
+// without a code change: `VITE_API_URL=https://api.aeeusc.com npm run deploy`.
+// See the deploy notes for why that move matters for logging in on iPhones.
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://aee-backend.onrender.com').replace(/\/+$/, '');
+
+// Fire-and-forget request that wakes the backend. Render's free tier puts
+// the server to sleep after ~15 idle minutes and the first request after
+// that waits up to a minute, which is long enough that a visitor who
+// typed their email into "Join the community" assumes the button is
+// broken. Called when the homepage loads, so the server is usually awake
+// by the time anyone reaches the form. no-cors: the answer is never read.
+let woke = false;
+export function wakeBackend() {
+  if (woke) return;
+  woke = true;
+  fetch(`${API_BASE_URL}/`, { mode: 'no-cors', credentials: 'omit' }).catch(() => {});
+}
 
 // A thin wrapper around fetch() that always:
 //  - points at our backend
@@ -14,14 +31,30 @@ const API_BASE_URL = 'https://aee-backend.onrender.com';
 //  - throws a real Error with the backend's message on failure, so
 //    calling code can just try/catch instead of checking res.ok itself
 async function apiRequest(path, options = {}) {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    credentials: 'include', // send the session cookie cross-origin (GitHub Pages -> Render)
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-  });
+  // Optional `timeoutMs` (2026-12-13): give up instead of spinning forever,
+  // and say why. Only the public forms use it.
+  const { timeoutMs, ...fetchOptions } = options;
+  const controller = timeoutMs ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  let res;
+  try {
+    res = await fetch(`${API_BASE_URL}${path}`, {
+      ...fetchOptions,
+      signal: controller ? controller.signal : fetchOptions.signal,
+      credentials: 'include', // send the session cookie cross-origin (GitHub Pages -> Render)
+      headers: {
+        'Content-Type': 'application/json',
+        ...fetchOptions.headers,
+      },
+    });
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      throw new Error('The server is taking too long to answer. Please try again in a moment.');
+    }
+    throw new Error('Could not reach the server. Check your connection and try again.');
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 
   // Try to parse JSON either way (our backend's error responses are JSON too)
   let data = null;
@@ -55,10 +88,54 @@ async function apiRequest(path, options = {}) {
 //        -> already logged in; this browser is a remembered device
 //
 // Login.jsx branches on exactly that field.
-export function login(identifier, password) {
+// `remember` (2026-12-13) is the "Keep me signed in" box: true gives a
+// 30-day session that renews whenever the portal is used, false one that
+// ends when the browser closes.
+export function login(identifier, password, remember = true) {
   return apiRequest('/auth/login', {
     method: 'POST',
-    body: JSON.stringify({ identifier, password }),
+    body: JSON.stringify({ identifier: String(identifier).trim(), password, remember: Boolean(remember) }),
+    timeoutMs: 75000,
+  });
+}
+
+// Did the browser keep the cookie from the password step? False straight
+// after a successful password step means the browser is blocking the
+// API's cookies (Safari, iPhones, incognito). See GET /auth/login/pending.
+export async function checkLoginPending() {
+  try {
+    const data = await apiRequest('/auth/login/pending', { method: 'GET' });
+    return Boolean(data && data.pending);
+  } catch {
+    return true; // can't tell, so don't raise a false alarm
+  }
+}
+
+// Forgot-password flow (2026-12-13). See FORGOT PASSWORD in the backend's
+// routes/auth.js. requestPasswordReset answers the same way whether or not
+// the account exists.
+export function requestPasswordReset(identifier) {
+  return apiRequest('/auth/forgot-password', {
+    method: 'POST',
+    body: JSON.stringify({ identifier: String(identifier).trim() }),
+    timeoutMs: 75000,
+  });
+}
+
+export async function checkResetToken(token) {
+  const data = await apiRequest('/auth/reset-password/check', {
+    method: 'POST',
+    body: JSON.stringify({ token }),
+    timeoutMs: 75000,
+  });
+  return Boolean(data && data.valid);
+}
+
+export function resetPassword(token, newPassword) {
+  return apiRequest('/auth/reset-password', {
+    method: 'POST',
+    body: JSON.stringify({ token, newPassword }),
+    timeoutMs: 75000,
   });
 }
 
@@ -301,7 +378,8 @@ export function changePassword(currentPassword, newPassword) {
 export function subscribeToNewsletter(email) {
   return apiRequest('/newsletter/subscribe', {
     method: 'POST',
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ email: String(email).trim() }),
+    timeoutMs: 75000, // a cold Render start can take most of a minute
   });
 }
 
