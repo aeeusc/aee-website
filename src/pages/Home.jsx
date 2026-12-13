@@ -1126,6 +1126,30 @@ export function Footer({ showNewsletterSignup = true }) {
           </div>
         )}
 
+        {/* Affiliation band, same idea as innovatelosangeles.com's "A Program
+            of" strip. Sits between the newsletter row and the link columns
+            (moved 2026-12-13), the same order innovatelosangeles.com uses.
+            The logo is the USC Viterbi SVG from the Innovate LA repo with "USC"
+            and "School of Engineering" in USC Gold (#FFCC00) and "Viterbi" in
+            white; swap in the official file from identity.usc.edu if one
+            exists in this color combination. */}
+        <div className="affil">
+          <div className="affil-inner">
+            <div className="affil-text">
+              <div className="affil-k">A PROUD PROGRAM OF</div>
+              <a href="https://cee.usc.edu/" target="_blank" rel="noopener noreferrer">
+                Sonny Astani Department of Civil and Environmental Engineering
+              </a>
+            </div>
+            <div className="affil-school">
+              <span className="affil-at">at</span>
+              <a href="https://viterbischool.usc.edu/" target="_blank" rel="noopener noreferrer">
+                <img src={asset("/usc-viterbi-logo-gold.svg")} alt="USC Viterbi School of Engineering" />
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="foot-main">
           <div className="foot-brand">
             <Link to="/" className="fb-logo">
@@ -1201,27 +1225,6 @@ export function Footer({ showNewsletterSignup = true }) {
         </div>
       </div>
 
-      {/* Affiliation band, same idea as innovatelosangeles.com's "A Program
-          of" strip. Near-black with a USC Cardinal rule on top. The logo is
-          the USC Viterbi SVG from the Innovate LA repo with "USC" in
-          Cardinal; swap in the official file from identity.usc.edu if one
-          exists in this color combination. */}
-      <div className="affil">
-        <div className="affil-inner">
-          <div className="affil-text">
-            <div className="affil-k">A PROUD PROGRAM OF</div>
-            <a href="https://cee.usc.edu/" target="_blank" rel="noopener noreferrer">
-              Sonny Astani Department of Civil and Environmental Engineering
-            </a>
-          </div>
-          <div className="affil-school">
-            <span className="affil-at">at</span>
-            <a href="https://viterbischool.usc.edu/" target="_blank" rel="noopener noreferrer">
-              <img src={asset("/usc-viterbi-logo-cardinal.svg")} alt="USC Viterbi School of Engineering" />
-            </a>
-          </div>
-        </div>
-      </div>
     </footer>
   );
 }
