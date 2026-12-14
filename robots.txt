@@ -14,6 +14,8 @@
 
 User-agent: *
 Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
 Disallow: /create-user
 Disallow: /dashboard
 Disallow: /newsletter-admin
