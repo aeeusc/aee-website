@@ -139,7 +139,10 @@
   top: calc(100% + 8px);
   right: 0;
   z-index: 20;
-  background: #1F3160;
+  /* Neutral gray card, the same tone as the portal tiles (2026-12-17; was
+     royal blue #1F3160, which matched nothing else). Opaque, because the
+     card flips and the back face must hide the front. */
+  background: color-mix(in srgb, var(--aee-nearblack, #182032) 93%, #ffffff);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 14px;
