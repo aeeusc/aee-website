@@ -501,3 +501,6 @@
   .team-press-link { padding: 16px 18px; }
   .team-missing { padding: 140px 20px 90px; }
 }
+
+/* Placeholder for a competition logo, test builds only (2026-12-17). */
+.team-org-ph { margin-top: 26px; width: 240px; max-width: 100%; }

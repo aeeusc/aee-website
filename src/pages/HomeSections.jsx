@@ -10,6 +10,7 @@ import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_TEAMS } from '../data/policy';
 import { getInstagramPosts } from '../lib/api';
 import PressCard from '../components/PressCard';
 import InstagramPost from '../components/InstagramPost';
+import Placeholder, { SHOW_PLACEHOLDERS } from '../components/Placeholder';
 import './HomeSections.css';
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
@@ -17,6 +18,30 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 // ─── Policy Consortium ──────────────────────────────────────────────────────
 
 export function PolicyConsortium({ teams = POLICY_TEAMS, intro = POLICY_INTRO }) {
+  if ((!teams || teams.length === 0) && SHOW_PLACEHOLDERS) {
+    return (
+      <section className="hs-section policy" id="policy">
+        <div className="hs-inner">
+          <div className="label">POLICY CONSORTIUM</div>
+          <p className="hs-intro">{intro || "One line on what the Policy Consortium does goes here (src/data/policy.js)."}</p>
+          <div className="policy-grid">
+            {[1, 2, 3].map((n) => (
+              <article className="policy-card" key={n}>
+                <Placeholder label={`Policy team ${n} photo`} style={{ borderRadius: 0, border: 0 }} />
+                <div className="policy-body">
+                  <h3 className="policy-name">Policy team {n}</h3>
+                  <p className="policy-focus">Team name, one or two sentences on what it works on, and its lead.</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="hs-foot">
+            {POLICY_DIRECTOR.title}: <a href={`mailto:${POLICY_DIRECTOR.email}`}>{POLICY_DIRECTOR.name}</a>
+          </p>
+        </div>
+      </section>
+    );
+  }
   if (!teams || teams.length === 0) return null;
   return (
     <section className="hs-section policy" id="policy">
@@ -139,6 +164,19 @@ export function Press({ items = PRESS }) {
   );
 }
 
+// Sample posts for test builds only (see InstagramFeed).
+const A = (p) => `${import.meta.env.BASE_URL}${p}`;
+const SAMPLE_POSTS = [
+  { id: 's1', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-15T18:00:00Z', caption: 'Sample carousel post. Use the arrows (or swipe on a phone): slide 2 is a video.',
+    media: [{ type: 'image', src: A('images/hydro.jpg') }, { type: 'video', src: A('igtest/clip.mp4'), poster: A('images/marine.jpg') }, { type: 'image', src: A('images/solar.jpg') }] },
+  { id: 's2', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-12T18:00:00Z', caption: 'Sample video post. It plays muted; press the speaker for sound.',
+    media: [{ type: 'video', src: A('igtest/clip.mp4'), poster: A('images/marine.jpg') }] },
+  { id: 's3', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-10T18:00:00Z', caption: 'Sample photo post. The caption shows two lines, then the date and a link.', media: [{ type: 'image', src: A('images/wind.webp') }] },
+  { id: 's4', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-08T18:00:00Z', caption: 'Sample photo post.', media: [{ type: 'image', src: A('images/solar.jpg') }] },
+  { id: 's5', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-05T18:00:00Z', caption: 'Sample photo post.', media: [{ type: 'image', src: A('images/marine.jpg') }] },
+  { id: 's6', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-02T18:00:00Z', caption: 'Sample photo post.', media: [{ type: 'image', src: A('images/hydro.jpg') }] },
+];
+
 // ─── Instagram ──────────────────────────────────────────────────────────────
 
 // The latest posts from @aeeusc: the post itself (slides, video with a
@@ -155,10 +193,14 @@ export function InstagramFeed() {
     getInstagramPosts()
       .then((data) => { if (!cancelled) setPosts(Array.isArray(data?.posts) ? data.posts : []); })
       .catch(() => { if (!cancelled) setPosts([]); });
+    // Test builds show sample posts when there are none yet, so the
+    // layout, slides and sound button can be tried before Instagram is
+    // connected. Never on the real site.
     return () => { cancelled = true; };
   }, []);
 
-  if (!posts || posts.length === 0) return null;
+  const shown = posts && posts.length === 0 && SHOW_PLACEHOLDERS ? SAMPLE_POSTS : posts;
+  if (!shown || shown.length === 0) return null;
 
   return (
     <section className="hs-section insta" id="instagram">
@@ -167,8 +209,11 @@ export function InstagramFeed() {
           <div className="label">INSTAGRAM</div>
           <a className="insta-follow" href="https://www.instagram.com/aeeusc" target="_blank" rel="noopener noreferrer">@aeeusc</a>
         </div>
+        {shown === SAMPLE_POSTS && (
+          <p className="hs-intro">Sample posts, for the preview only: Instagram isn't connected yet.</p>
+        )}
         <div className="insta-grid">
-          {posts.slice(0, 6).map((p) => (
+          {shown.slice(0, 6).map((p) => (
             <InstagramPost key={p.id} post={p} />
           ))}
         </div>

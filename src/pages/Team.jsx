@@ -32,6 +32,7 @@ import { Nav, Footer } from './Home';
 import { TEAMS, teamBySlug } from '../data/teams';
 import { pressForTeam } from '../data/press';
 import PressCard from '../components/PressCard';
+import Placeholder, { SHOW_PLACEHOLDERS } from '../components/Placeholder';
 import './Home.css';
 import './Team.css';
 
@@ -129,6 +130,11 @@ export default function Team() {
               </span>
             </a>
           )}
+          {!team.org && team.national && (
+            <div className="team-org-ph">
+              <Placeholder label="Competition logo (e.g. the DOE program's logo, once permission is granted)" ratio="3 / 1" />
+            </div>
+          )}
         </div>
       </header>
 
@@ -202,6 +208,19 @@ export default function Team() {
 
       {/* Photos. Any number; the first is shown large. Hidden until a
           team has at least one, so there are never empty frames. */}
+      {SHOW_PLACEHOLDERS && !(team.photos && team.photos.length) && (
+        <section className="team-section team-gallery-section">
+          <div className="team-wide">
+            <div className="label">PHOTOS</div>
+            <div className="team-gallery count-5">
+              {['Team photo (shown large)', 'Build or testing photo', 'Competition photo', 'Team at work', 'Event photo'].map((l) => (
+                <div className="team-photo" key={l}><Placeholder label={l} ratio="auto" style={{ height: '100%' }} /></div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {team.photos && team.photos.length > 0 && (
         <section className="team-section team-gallery-section">
           <div className="team-wide">
@@ -221,6 +240,17 @@ export default function Team() {
       {/* Videos and articles about this team, newest first, from
           src/data/press.js (the same list the homepage Press section
           reads). */}
+      {SHOW_PLACEHOLDERS && press.length === 0 && (
+        <section className="team-section team-press-section">
+          <div className="team-wide">
+            <div className="label">IN THE NEWS</div>
+            <div className="team-press-grid">
+              <Placeholder label="Article or video about this team (added in src/data/press.js)" />
+            </div>
+          </div>
+        </section>
+      )}
+
       {press.length > 0 && (
         <section className="team-section team-press-section">
           <div className="team-wide">

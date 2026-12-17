@@ -940,3 +940,14 @@ footer { overflow-x: clip; }
   .fcol a { padding: 7px 0; margin-bottom: 2px; }
   .legal .legal-links a { padding: 10px 0; display: inline-block; }
 }
+
+/* About page, 2026-12-17: text cut down, photo slots added. A slot only
+   draws in a test build (see components/Placeholder.jsx) or once a real
+   photo replaces it, so these grids collapse to the text alone otherwise. */
+.about-origin-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 20px; }
+.about-origin-split:has(> :only-child) { grid-template-columns: 1fr; }
+.about-photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+.about-photo-row:empty { display: none; }
+@media (max-width: 760px) {
+  .about-origin-split, .about-photo-row { grid-template-columns: 1fr; }
+}

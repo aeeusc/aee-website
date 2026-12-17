@@ -20,13 +20,11 @@ import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { Link } from "react-router-dom";
 import { Nav, Footer } from "./Home";
+import Placeholder from "../components/Placeholder";
 import {
   TEAMS,
   NATIONAL_AWARD_COUNT,
   NATIONAL_TEAM_COUNT,
-  AWARDED_NATIONAL_TEAM_COUNT,
-  NEW_NATIONAL_TEAM_COUNT,
-  LOCAL_TEAM_COUNT,
 } from "../data/teams";
 
 // Small numbers read better as words in running prose ("seven teams",
@@ -92,9 +90,10 @@ const STATEMENT = "The Hub for Energy at USC.";
 // three things the org already measurably does (design teams, the policy
 // consortium, and industry access).
 const OFFERINGS = [
+  // Cut to one line each, 2026-12-17 ("less text").
   {
     title: "Open to every major",
-    body: "Built for engineers and non-engineers alike: anyone with a stake in how energy gets made, moved, governed, and paid for.",
+    body: "Engineers and non-engineers alike.",
   },
   {
     // Was "Three teams" while the stat tile directly above it said five.
@@ -102,15 +101,15 @@ const OFFERINGS = [
     // them from the data instead of typing them: all five national teams
     // compete in U.S. Department of Energy programs.
     title: "Design teams that build",
-    body: `${Numberword(TEAMS.length)} teams building real hardware against real deadlines, ${numberWord(NATIONAL_TEAM_COUNT)} of them in national Department of Energy competitions.`,
+    body: `${Numberword(TEAMS.length)} teams, ${numberWord(NATIONAL_TEAM_COUNT)} in national DOE competitions.`,
   },
   {
-    title: "Policy that ships",
-    body: "A consortium of nine organizations turning energy research into positions that reach the people who set the rules.",
+    title: "Policy Consortium",
+    body: "Students working on energy policy with nine partner organizations.",
   },
   {
-    title: "A launchpad, not a line item",
-    body: "Direct access to industry, founders, and competitions: the kind that turns a class project into a company.",
+    title: "Industry access",
+    body: "Speakers, sponsors and competitions that lead to internships and startups.",
   },
 ];
 
@@ -376,10 +375,7 @@ export default function About() {
       <section className="about">
         <div className="label">ABOUT</div>
         <StatementReveal text={STATEMENT} />
-        <p className="about-body">
-          We put student engineers at the center of the energy transition. Entirely
-          student-led, open to every major, and building in public.
-        </p>
+        <p className="about-body">Student-led. Open to every major.</p>
 
         <div className="stats">
           {STATS.map((s, i) => (
@@ -406,26 +402,16 @@ export default function About() {
           <div className="label">ORIGIN</div>
           <h2 className="about-h2">Founded in 2024.</h2>
 
-          <div className="about-origin-grid">
-            <p>
-              The Association of Energy Engineers at USC was founded in 2024. The original
-              vision, from founder <strong>Mitchell Kirby&nbsp;'26</strong>, was to build the
-              Hub for Energy at USC, a home for engineers and non-engineers alike with an
-              interest in the advancement of energy, its technologies and innovations, and
-              the policy surrounding its development and outcomes.
+          {/* Cut 2026-12-17 from two paragraphs and a pull quote that
+              repeated them, to one short paragraph and a photo. */}
+          <div className="about-origin-split">
+            <p className="about-lead">
+              Founded by <strong>Mitchell Kirby&nbsp;'26</strong> as the hub for energy at USC:
+              engineering, technology and policy, for every major. Part of USC Viterbi's Sonny
+              Astani Department of Civil and Environmental Engineering.
             </p>
-            <p>
-              Since then AEE has become a sandbox on the frontier of emerging technologies,
-              unconstrained by energy and engineering alone. It resides within the USC Viterbi
-              School of Engineering's Sonny Astani Department of Civil and Environmental
-              Engineering.
-            </p>
+            <Placeholder label="Club photo: a general meeting or the whole club" ratio="4 / 3" />
           </div>
-
-          <blockquote className="about-quote">
-            A sandbox on the frontier of emerging technologies, unconstrained by energy and
-            engineering alone.
-          </blockquote>
         </div>
       </section>
 
@@ -434,7 +420,6 @@ export default function About() {
       <section className="about-offer">
         <div className="about-inner">
           <div className="label">WHAT WE OFFER</div>
-          <h2 className="about-h2">Built to be used.</h2>
 
           <div className="about-offer-grid">
             {OFFERINGS.map((o) => (
@@ -458,11 +443,12 @@ export default function About() {
           <div className="label">SUCCESSES</div>
           <h2 className="about-h2">The first USC Olympic Week.</h2>
           <p className="about-lead">
-            The upcoming 2028 Los Angeles Summer Olympics found a home in AEE. Our team hosted
-            the LA28 organization and 25 corresponding speakers for the first-ever USC Olympic
-            Week: five days of panels and an innovation hackathon built around the real
-            challenges of the 2028 Games.
+            Five days of LA28 panels and a hackathon on the real challenges of the 2028 Games.
           </p>
+          <div className="about-photo-row">
+            <Placeholder label="Olympic Week photo: a panel" ratio="4 / 3" />
+            <Placeholder label="Olympic Week photo: the hackathon" ratio="4 / 3" />
+          </div>
 
           <div className="stats about-success-stats">
             {OLYMPIC_STATS.map((s, i) => (
@@ -474,9 +460,8 @@ export default function About() {
             <div className="about-outcome-tag">The winning team</div>
             <h3 className="about-outcome-name">Matterflow</h3>
             <p className="about-outcome-body">
-              Over 25 teams competed for the $1,000 grand prize. Matterflow took it with a
-              compact, low-cost, onsite recycling and sorting machine, then went on to win the
-              annual 2026 Innovate Los Angeles Startup Incubator Competition.
+              Won the $1,000 grand prize with a low-cost onsite recycling machine, then the 2026
+              Innovate Los Angeles Startup Incubator Competition.
             </p>
           </div>
         </div>
@@ -496,14 +481,7 @@ export default function About() {
           <div className="label">ON THE ROAD</div>
           <h2 className="about-h2">Where our teams placed.</h2>
           <p className="about-lead">
-            Of our {TEAMS.length} teams, {NATIONAL_TEAM_COUNT} compete nationally.
-            {" "}{Numberword(AWARDED_NATIONAL_TEAM_COUNT)} of them brought home {NATIONAL_AWARD_COUNT} national
-            awards last season, including a national championship
-            {NEW_NATIONAL_TEAM_COUNT > 0 && (
-              <>, and {numberWord(NEW_NATIONAL_TEAM_COUNT)} {NEW_NATIONAL_TEAM_COUNT === 1 ? "is" : "are"} competing for the first time this year</>
-            )}.
-            The other {numberWord(LOCAL_TEAM_COUNT)} build for this campus and for Los Angeles.
-            Every team has its own page.
+            {NATIONAL_AWARD_COUNT} national awards last season, including a national championship.
           </p>
 
           <ul className="about-results-list">
