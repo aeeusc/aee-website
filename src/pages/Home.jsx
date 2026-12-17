@@ -26,7 +26,7 @@ import { subscribeToNewsletter, getCurrentUser, wakeBackend } from "../lib/api";
 // was split out into the /about route. Home.jsx doesn't render any of
 // that anymore.
 import "./Home.css";
-import { PolicyConsortium, Press, InstagramFeed } from "./HomeSections";
+import { PolicyConsortium, Press, InstagramFeed, LatestStrip } from "./HomeSections";
 
 // vite.config.js sets `base: '/aee-website/'` (needed so GitHub Pages,
 // which serves this site from a /aee-website/ subpath, can resolve
@@ -58,6 +58,7 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 const NAV_LINKS = [
   { label: "About", route: "/about" },
   { label: "Design Teams", href: `${import.meta.env.BASE_URL}#teams`, caret: true },
+  { label: "News", href: `${import.meta.env.BASE_URL}#news` },
   { label: "Board", href: `${import.meta.env.BASE_URL}#board` },
 ];
 
@@ -1380,7 +1381,7 @@ export function Footer({ showNewsletterSignup = true }) {
             <div className="fc-t">ORGANIZATION</div>
             <Link to="/about">About</Link>
             <a href={`${import.meta.env.BASE_URL}#board`}>Board</a>
-            <a href={`${import.meta.env.BASE_URL}#press`}>Press</a>
+            <a href={`${import.meta.env.BASE_URL}#news`}>News</a>
             <Link to="/contact">Contact</Link>
           </nav>
           <nav className="fcol" aria-label="Design teams">
@@ -1428,6 +1429,7 @@ export default function Home() {
     <div className="home-page">
       <Nav />
       <Hero />
+      <LatestStrip />
       <Connections />
       <DesignTeams />
       <PolicyConsortium />

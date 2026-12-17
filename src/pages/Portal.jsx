@@ -73,23 +73,23 @@ import './Portal.css';
 // "Admin" divider below still renders correctly either way, since it
 // re-checks the immediately-preceding item on every entry rather than
 // assuming a single contiguous admin block.
+// 2026-12-17: regrouped. The earlier interleaved order put Dashboard
+// between member items, so the rail showed two "Admin" headings. Now two
+// explicit groups, each rendered as one block in the rail and the tiles.
 const SECTIONS = [
   { key: 'members', label: 'Members', Icon: MembersIcon, adminOnly: false, to: '/members' },
-  { key: 'calendar', label: 'Calendar', Icon: CalendarIcon, adminOnly: false, to: '/calendar' },
   { key: 'orgchart', label: 'Org Chart', Icon: OrgChartIcon, adminOnly: false, to: '/org-chart' },
-  { key: 'profile', label: 'Profile', Icon: ProfileIcon, adminOnly: false, to: '/profile' },
-  { key: 'dashboard', label: 'Dashboard', Icon: DashboardIcon, adminOnly: true, to: '/dashboard' },
-  { key: 'settings', label: 'Settings', Icon: SettingsIcon, adminOnly: false, to: '/profile?tab=settings' },
-  { key: 'newsletter', label: 'Newsletter', Icon: NewsletterIcon, adminOnly: false, to: '/newsletter' },
+  { key: 'calendar', label: 'Calendar', Icon: CalendarIcon, adminOnly: false, to: '/calendar' },
   { key: 'tasks', label: 'Tasks', Icon: TasksIcon, adminOnly: false, to: '/tasks' },
-  // Renamed from "Send Newsletter" 2026-08-23 — this tile is now the
-  // QUICK path (type a subject and some plain text, hit send), sitting
-  // alongside the full template builder below it. Kev's framing: "turn
-  // into quick news blast the current".
+  { key: 'newsletter', label: 'Newsletter', Icon: NewsletterIcon, adminOnly: false, to: '/newsletter' },
+  { key: 'profile', label: 'Profile', Icon: ProfileIcon, adminOnly: false, to: '/profile' },
+  { key: 'settings', label: 'Settings', Icon: SettingsIcon, adminOnly: false, to: '/profile?tab=settings' },
+  { key: 'dashboard', label: 'Dashboard', Icon: DashboardIcon, adminOnly: true, to: '/dashboard' },
+  // The quick path: a subject and some plain text, then send.
   { key: 'newsletter-send', label: 'Quick News Blast', Icon: SendIcon, adminOnly: true, to: '/newsletter-admin' },
-  // The template builder — block editor, saved templates, Canva image
-  // uploads, AI drafting. Added 2026-08-23.
-  { key: 'newsletter-build', label: 'Newsletter Builder', Icon: SendIcon, adminOnly: true, to: '/newsletter-builder' },
+  // The full template builder (blocks, saved templates, AI drafting).
+  { key: 'newsletter-build', label: 'Newsletter Builder', Icon: BuilderIcon, adminOnly: true, to: '/newsletter-builder' },
+  { key: 'accounts', label: 'Accounts', Icon: AccountsIcon, adminOnly: true, to: '/admin/users' },
 ];
 
 export default function Portal() {
@@ -125,7 +125,10 @@ export default function Portal() {
     );
   }
 
-  const visibleSections = SECTIONS.filter((s) => !s.adminOnly || user?.is_admin);
+  const groups = [
+    { key: 'member', title: null, items: SECTIONS.filter((s) => !s.adminOnly) },
+    ...(user?.is_admin ? [{ key: 'admin', title: 'Admin', items: SECTIONS.filter((s) => s.adminOnly) }] : []),
+  ];
 
   return (
     <div className="portal-page">
@@ -139,36 +142,31 @@ export default function Portal() {
       </header>
 
       <div className="portal-body">
-        <nav className="portal-rail">
-          {visibleSections.map((s, i) => {
-            // Visual divider between member sections and admin-only
-            // ones, matching the sketch's "these are admin" grouping —
-            // only rendered once, right before the first admin-only
-            // item, and only for admins (visibleSections already
-            // excludes admin items for non-admins, so this never shows
-            // for a regular member).
-            const prevWasNonAdmin = i > 0 && !visibleSections[i - 1].adminOnly;
-            const showDivider = s.adminOnly && prevWasNonAdmin;
-            return (
-              <div key={s.key}>
-                {showDivider && <div className="portal-rail-divider">Admin</div>}
-                <Link to={s.to} className="portal-rail-item">
-                  {s.label}
-                </Link>
-              </div>
-            );
-          })}
+        <nav className="portal-rail" aria-label="Member portal">
+          {groups.map((g) => (
+            <div className="portal-rail-group" key={g.key}>
+              {g.title && <div className="portal-rail-divider">{g.title}</div>}
+              {g.items.map((s) => (
+                <Link key={s.key} to={s.to} className="portal-rail-item">{s.label}</Link>
+              ))}
+            </div>
+          ))}
         </nav>
 
         <div className="portal-main">
-          <div className="portal-tiles">
-            {visibleSections.map((s) => (
-              <Link key={s.key} to={s.to} className="portal-tile">
-                <span className="portal-tile-icon" aria-hidden="true"><s.Icon /></span>
-                <span className="portal-tile-label">{s.label}</span>
-              </Link>
-            ))}
-          </div>
+          {groups.map((g) => (
+            <section className="portal-group" key={g.key}>
+              {g.title && <h2 className="portal-group-title">{g.title}</h2>}
+              <div className="portal-tiles">
+                {g.items.map((s) => (
+                  <Link key={s.key} to={s.to} className="portal-tile">
+                    <span className="portal-tile-icon" aria-hidden="true"><s.Icon /></span>
+                    <span className="portal-tile-label">{s.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       </div>
 
@@ -275,6 +273,25 @@ function DashboardIcon() {
       <rect x="12" y="2" width="8" height="5" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
       <rect x="12" y="9" width="8" height="9" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
       <rect x="2" y="12" width="8" height="6" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
+function BuilderIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="16" height="16" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M3 8h16M8 8v11" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
+function AccountsIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <circle cx="9" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M3.5 18c.7-3 3-4.6 5.5-4.6S13.8 15 14.5 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M17 7v6M14 10h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }

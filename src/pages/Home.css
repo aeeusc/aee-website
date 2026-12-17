@@ -230,6 +230,12 @@
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 720px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 150px 24px 56px; }
 .hero-bg { position: absolute; inset: 0; z-index: 0; }
 .hero-bg { background: var(--aee-nearblack, #182032); }
+/* Desktop (2026-12-17): the hero stops ~150px short of the screen so the
+   Latest news row under it is in view on first load, the way university
+   homepages lead with their news. Phones keep the full-height hero. */
+@media (min-width: 901px) and (orientation: landscape) {
+  .hero { height: calc(100svh - 150px); min-height: 600px; }
+}
 /* Slideshow (2026-12-17): the photos are stacked and cross-fade. No zoom. */
 .hero-slide, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-slide { opacity: 0; transition: opacity 1.4s ease; }
@@ -630,6 +636,14 @@
 /* Below 375px the name needs the arrow's width to keep "of Southern
    California" on one line. The whole card is the link either way. */
 @media (max-width: 374px) { .sponsor-go { display: none; } }
+/* iPhone gap (2026-12-17): Connections' 84px bottom plus Design Teams' 72px
+   top left ~156px of empty space between the sponsor card and the next
+   heading on phones. */
+@media (max-width: 700px) {
+  .connections { padding-bottom: 12px; }
+  .teams { padding-top: 24px; }
+  .teams .dt-grid { margin-top: 28px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .sponsor-card, .sponsor-go { transition: none; }
   .sponsor-card:hover { transform: none; }

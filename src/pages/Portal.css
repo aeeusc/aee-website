@@ -321,3 +321,39 @@ select.portal-input { cursor: pointer; }
      available space minus half the gap. */
   .portal-tiles { --portal-tile-size: calc(50% - 9px); max-width: none; }
 }
+
+/* ---------------------------------------------------------------------
+   2026-12-17 cleanup: two groups (members, then Admin), and compact
+   tiles. The old tiles were 261px squares holding a 13px label, which
+   read as empty boxes. Now a grid of short cards, icon beside label.
+   --------------------------------------------------------------------- */
+.portal-main { max-width: 900px; margin: 0 auto; width: 100%; }
+.portal-group + .portal-group { margin-top: 36px; }
+.portal-group-title {
+  margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--slate);
+}
+.portal-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  max-width: none;
+}
+.portal-tile {
+  flex: none; max-width: none; aspect-ratio: auto;
+  flex-direction: row; justify-content: flex-start; gap: 14px;
+  min-height: 72px; padding: 16px 18px; text-align: left;
+}
+.portal-tile-icon {
+  flex: 0 0 40px; height: 40px; border-radius: 10px; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.05); color: var(--slate-light);
+}
+.portal-tile:hover .portal-tile-icon { color: var(--white); }
+.portal-tile-label { font-size: 15px; }
+.portal-rail-group + .portal-rail-group { margin-top: 6px; }
+@media (max-width: 600px) {
+  .portal-tiles { --portal-tile-size: auto; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .portal-tile { padding: 12px; gap: 10px; min-height: 64px; }
+  .portal-tile-icon { flex-basis: 34px; height: 34px; }
+  .portal-tile-label { font-size: 14px; }
+}

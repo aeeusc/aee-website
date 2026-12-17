@@ -5,7 +5,7 @@
 // itself when it has nothing to show.
 import { useEffect, useState } from 'react';
 import { TEAMS } from '../data/teams';
-import { PRESS, pressNewestFirst, pressTeams } from '../data/press';
+import { PRESS, pressNewestFirst, pressTeams, formatPressDate } from '../data/press';
 import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_TEAMS } from '../data/policy';
 import { getInstagramPosts } from '../lib/api';
 import PressCard from '../components/PressCard';
@@ -58,7 +58,45 @@ export function PolicyConsortium({ teams = POLICY_TEAMS, intro = POLICY_INTRO })
   );
 }
 
-// ─── Press ──────────────────────────────────────────────────────────────────
+// ─── Latest (strip under the hero) ─────────────────────────────────────────
+
+// The three newest items from src/data/press.js, right under the hero, the
+// way university homepages lead with their latest news: small, one row,
+// with a link down to the full News section. Added 2026-12-17.
+export function LatestStrip({ items = PRESS, count = 3 }) {
+  const latest = pressNewestFirst(items).slice(0, count);
+  if (latest.length === 0) return null;
+  return (
+    <section className="latest" aria-label="Latest news">
+      <div className="hs-inner">
+        <div className="latest-head">
+          <div className="label">LATEST</div>
+          <a className="latest-all" href="#news">All news →</a>
+        </div>
+        <div className="latest-row">
+          {latest.map((p) => {
+            const img = p.youtube
+              ? `https://i.ytimg.com/vi/${encodeURIComponent(p.youtube)}/mqdefault.jpg`
+              : (p.img ? asset(p.img) : fallbackFor(p));
+            return (
+              <a className="latest-item" key={p.href} href={p.href} target="_blank" rel="noopener noreferrer">
+                <span className="latest-thumb">
+                  {img && <img src={img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
+                </span>
+                <span className="latest-text">
+                  <span className="latest-meta">{p.youtube ? 'Video' : p.outlet} · {formatPressDate(p.date)}</span>
+                  <span className="latest-title">{p.title}</span>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── News (was "Press") ──────────────────────────────────────────────────────────────────
 
 // The team photo stands in for an article with no picture of its own.
 function fallbackFor(item) {
@@ -80,9 +118,9 @@ export function Press({ items = PRESS }) {
   const shown = all ? rest : rest.slice(0, PRESS_SHOWN - 1);
 
   return (
-    <section className="hs-section press" id="press">
+    <section className="hs-section press" id="news">
       <div className="hs-inner">
-        <div className="label">PRESS</div>
+        <div className="label">NEWS</div>
         <div className="press-layout">
           <PressCard item={lead} fallbackImg={fallbackFor(lead)} large />
           <div className="press-side">
@@ -93,7 +131,7 @@ export function Press({ items = PRESS }) {
         </div>
         {rest.length > PRESS_SHOWN - 1 && (
           <button type="button" className="ghost hs-more" onClick={() => setAll((v) => !v)}>
-            {all ? 'Show less' : `All press (${sorted.length})`}
+            {all ? 'Show less' : `All news (${sorted.length})`}
           </button>
         )}
       </div>
