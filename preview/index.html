@@ -144,7 +144,21 @@
     </script>
     <script type="module" crossorigin src="/preview/assets/index-J_QtT0mQ.js"></script>
     <link rel="stylesheet" crossorigin href="/preview/assets/index-Bx1nxGBz.css">
-  </head>
+  <script>
+/* Preview build only: this copy routes on the #, so the menu's in-page
+   links (#news, #board, #teams) would be read as pages. Scroll instead. */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  var m = a.getAttribute('href').match(/^(?:\/preview\/)?#([a-z][\w-]*)$/i);
+  if (!m) return;
+  e.preventDefault();
+  var id = m[1];
+  var go = function () { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
+  if (location.hash && location.hash !== '#/' ) { location.hash = '#/'; setTimeout(go, 400); } else { go(); }
+}, true);
+</script>
+</head>
   <body>
     <div id="root"></div>
   </body>
