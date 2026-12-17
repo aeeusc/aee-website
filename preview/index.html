@@ -2,6 +2,28 @@
 <html lang="en">
   <head>
     <meta name="robots" content="noindex, nofollow">
+    <script>
+/* Preview build only: this copy routes on the #, so in-page links
+   (#news, #board, #teams) would be read as pages. Turn them into a
+   scroll on the homepage instead, however they arrive. */
+(function () {
+  function fix() {
+    var m = location.hash.match(/^#([A-Za-z][\w-]*)$/);
+    if (!m) return;
+    var id = m[1];
+    history.replaceState(null, '', location.pathname + '#/');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    var tries = 0;
+    (function scroll() {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      else if (tries++ < 20) setTimeout(scroll, 150);
+    })();
+  }
+  window.addEventListener('hashchange', fix);
+  fix();
+})();
+</script>
     <meta charset="UTF-8" />
     <!-- Favicons. Rebuilt 2026-08-29 because Google was showing the grey
          globe placeholder next to aeeusc.com instead of the logo, and
@@ -142,31 +164,9 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/preview/assets/index-J_QtT0mQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/preview/assets/index-Bx1nxGBz.css">
-  <script>
-/* Preview build only: this copy routes on the #, so in-page links
-   (#news, #board, #teams) would be read as pages. Turn them into a
-   scroll on the homepage instead, however they arrive. */
-(function () {
-  function fix() {
-    var m = location.hash.match(/^#([A-Za-z][\w-]*)$/);
-    if (!m) return;
-    var id = m[1];
-    history.replaceState(null, '', location.pathname + '#/');
-    window.dispatchEvent(new PopStateEvent('popstate'));
-    var tries = 0;
-    (function scroll() {
-      var el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-      else if (tries++ < 20) setTimeout(scroll, 150);
-    })();
-  }
-  window.addEventListener('hashchange', fix);
-  fix();
-})();
-</script>
-</head>
+    <script type="module" crossorigin src="/preview/assets/index-DrhtNyOw.js"></script>
+    <link rel="stylesheet" crossorigin href="/preview/assets/index-BahaOuy3.css">
+  </head>
   <body>
     <div id="root"></div>
   </body>
