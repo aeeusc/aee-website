@@ -25,14 +25,6 @@ export const PRESS = [
     team: 'trex',
   },
   {
-    date: '2026-10-07',
-    outlet: 'YouTube',
-    title: 'Calcarion: STEP Prize Phase 1 introduction',
-    href: 'https://www.youtube.com/watch?v=RqNzIfIsV9Y',
-    youtube: 'RqNzIfIsV9Y',
-    team: 'step',
-  },
-  {
     date: '2026-07-17',
     outlet: 'National Laboratory of the Rockies',
     title: 'Water power winners emerge as collegiate competitions surge',
@@ -68,6 +60,24 @@ export const PRESS = [
     team: 'shade',
   },
 ];
+
+// The STEP Phase 1 intro video (youtube RqNzIfIsV9Y) was taken off
+// 2026-12-17 until the team confirms it can be shown publicly. To put it
+// back: { date: '2026-10-07', outlet: 'YouTube', title: 'Calcarion: STEP
+// Prize Phase 1 introduction', href: 'https://www.youtube.com/watch?v=RqNzIfIsV9Y',
+// youtube: 'RqNzIfIsV9Y', team: 'step' }.
+
+// Test builds only (VITE_SHOW_PLACEHOLDERS=1): an example video slot, so
+// the preview shows where a team video would sit. Never on the real site.
+if (import.meta.env.VITE_SHOW_PLACEHOLDERS === '1') {
+  PRESS.push({
+    date: '2026-12-01',
+    outlet: 'Video',
+    title: 'Placeholder: a team video goes here',
+    placeholderVideo: true,
+    team: 'step',
+  });
+}
 
 function teamsOf(item) {
   if (!item.team) return [];

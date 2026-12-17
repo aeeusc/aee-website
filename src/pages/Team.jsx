@@ -257,7 +257,7 @@ export default function Team() {
             <div className="label">IN THE NEWS</div>
             <div className="team-press-grid">
               {press.map((p) => (
-                <PressCard key={p.href} item={p} />
+                <PressCard key={p.href || p.title} item={p} />
               ))}
             </div>
           </div>

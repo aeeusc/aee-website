@@ -103,8 +103,10 @@ export function LatestStrip({ items = PRESS, count = 3 }) {
             const img = p.youtube
               ? `https://i.ytimg.com/vi/${encodeURIComponent(p.youtube)}/mqdefault.jpg`
               : (p.img ? asset(p.img) : fallbackFor(p));
+            const Tag = p.href ? 'a' : 'div';
+            const linkProps = p.href ? { href: p.href, target: '_blank', rel: 'noopener noreferrer' } : {};
             return (
-              <a className="latest-item" key={p.href} href={p.href} target="_blank" rel="noopener noreferrer">
+              <Tag className="latest-item" key={p.href || p.title} {...linkProps}>
                 <span className="latest-thumb">
                   {img && <img src={img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
                 </span>
@@ -112,7 +114,7 @@ export function LatestStrip({ items = PRESS, count = 3 }) {
                   <span className="latest-meta">{p.youtube ? 'Video' : p.outlet} · {formatPressDate(p.date)}</span>
                   <span className="latest-title">{p.title}</span>
                 </span>
-              </a>
+              </Tag>
             );
           })}
         </div>
@@ -150,7 +152,7 @@ export function Press({ items = PRESS }) {
           <PressCard item={lead} fallbackImg={fallbackFor(lead)} large />
           <div className="press-side">
             {shown.map((p) => (
-              <PressCard key={p.href} item={p} fallbackImg={null} />
+              <PressCard key={p.href || p.title} item={p} fallbackImg={null} />
             ))}
           </div>
         </div>

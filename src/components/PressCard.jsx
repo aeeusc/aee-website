@@ -16,6 +16,22 @@ export default function PressCard({ item, fallbackImg, large = false }) {
   const img = item.img ? asset(item.img) : fallbackImg || null;
   const cls = `press-card${large ? ' is-large' : ''}${item.youtube ? ' is-video' : ''}`;
 
+  // Test builds: an example video slot with nothing to link to.
+  if (item.placeholderVideo) {
+    return (
+      <article className={cls + ' is-video'}>
+        <div className="press-media press-media-ph">
+          <span className="press-play-icon" aria-hidden="true" />
+          <span className="press-ph-tag">Placeholder video</span>
+        </div>
+        <div className="press-text">
+          <div className="press-meta">Video · {formatPressDate(item.date)}</div>
+          <div className="press-title">{item.title}</div>
+        </div>
+      </article>
+    );
+  }
+
   if (item.youtube) {
     return (
       <article className={cls}>
