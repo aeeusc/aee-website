@@ -9,6 +9,7 @@ import { PRESS, pressNewestFirst, pressTeams } from '../data/press';
 import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_TEAMS } from '../data/policy';
 import { getInstagramPosts } from '../lib/api';
 import PressCard from '../components/PressCard';
+import InstagramPost from '../components/InstagramPost';
 import './HomeSections.css';
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
@@ -102,8 +103,9 @@ export function Press({ items = PRESS }) {
 
 // ─── Instagram ──────────────────────────────────────────────────────────────
 
-// The latest posts from @aeeusc: picture, caption, date. No likes, no
-// comments, no Instagram chrome. The backend fetches them with the club's
+// The latest posts from @aeeusc: the post itself (slides, video with a
+// sound button), caption and date. No likes, no comments, no Instagram
+// chrome. See components/InstagramPost.jsx. The backend fetches them with the club's
 // own token and caches them (routes/social.js), so visitors' browsers
 // never talk to Instagram until they click through. Hidden if the backend
 // has no token or Instagram is down.
@@ -129,13 +131,7 @@ export function InstagramFeed() {
         </div>
         <div className="insta-grid">
           {posts.slice(0, 6).map((p) => (
-            <a className="insta-post" key={p.id} href={p.permalink} target="_blank" rel="noopener noreferrer">
-              <div className="insta-img">
-                <img src={p.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
-                {p.isVideo && <span className="insta-badge">Video</span>}
-              </div>
-              {p.caption && <p className="insta-caption">{p.caption}</p>}
-            </a>
+            <InstagramPost key={p.id} post={p} />
           ))}
         </div>
       </div>

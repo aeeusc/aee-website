@@ -1,0 +1,43 @@
+/* src/components/InstagramPost.css — one Instagram post, our styling only. */
+.igp { min-width: 0; display: flex; flex-direction: column; }
+.igp-media {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px;
+  background: rgba(255,255,255,.04); touch-action: pan-y;
+}
+.igp-track { display: flex; height: 100%; transition: transform .35s ease; }
+.igp-slide { flex: 0 0 100%; height: 100%; position: relative; }
+.igp-slide img, .igp-slide video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+@media (prefers-reduced-motion: reduce) { .igp-track { transition: none; } }
+
+.igp-arrow {
+  position: absolute; top: 50%; width: 34px; height: 34px; margin-top: -17px; padding: 0;
+  border-radius: 50%; border: 0; cursor: pointer; font-size: 22px; line-height: 32px;
+  background: rgba(255,255,255,.88); color: #12192A; opacity: 0; transition: opacity .2s;
+}
+.igp-arrow.is-prev { left: 10px; }
+.igp-arrow.is-next { right: 10px; }
+.igp-media:hover .igp-arrow, .igp-arrow:focus-visible { opacity: 1; }
+@media (hover: none) { .igp-arrow { opacity: .9; } }
+
+.igp-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 5px; }
+.igp-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.5); }
+.igp-dots span.is-on { background: #fff; }
+.igp-count {
+  position: absolute; top: 10px; right: 10px; padding: 3px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: rgba(12,16,28,.7); color: #fff;
+}
+
+.igp-sound {
+  position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; padding: 7px;
+  border-radius: 50%; border: 0; cursor: pointer; background: rgba(12,16,28,.72); z-index: 2;
+}
+.igp-sound svg { width: 100%; height: 100%; fill: #fff; stroke: #fff; }
+.igp-slide:has(.igp-sound) ~ .igp-dots { bottom: 10px; }
+
+.igp-text { padding-top: 10px; }
+.igp-caption {
+  margin: 0; font-size: 14px; line-height: 1.5; color: var(--slate-light, #C6E4FF);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.igp-link { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--slate, #8A96AD); text-decoration: none; }
+.igp-link:hover { color: var(--white, #fff); text-decoration: underline; }
