@@ -145,18 +145,26 @@
     <script type="module" crossorigin src="/preview/assets/index-J_QtT0mQ.js"></script>
     <link rel="stylesheet" crossorigin href="/preview/assets/index-Bx1nxGBz.css">
   <script>
-/* Preview build only: this copy routes on the #, so the menu's in-page
-   links (#news, #board, #teams) would be read as pages. Scroll instead. */
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href]');
-  if (!a) return;
-  var m = a.getAttribute('href').match(/^(?:\/preview\/)?#([a-z][\w-]*)$/i);
-  if (!m) return;
-  e.preventDefault();
-  var id = m[1];
-  var go = function () { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
-  if (location.hash && location.hash !== '#/' ) { location.hash = '#/'; setTimeout(go, 400); } else { go(); }
-}, true);
+/* Preview build only: this copy routes on the #, so in-page links
+   (#news, #board, #teams) would be read as pages. Turn them into a
+   scroll on the homepage instead, however they arrive. */
+(function () {
+  function fix() {
+    var m = location.hash.match(/^#([A-Za-z][\w-]*)$/);
+    if (!m) return;
+    var id = m[1];
+    history.replaceState(null, '', location.pathname + '#/');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    var tries = 0;
+    (function scroll() {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      else if (tries++ < 20) setTimeout(scroll, 150);
+    })();
+  }
+  window.addEventListener('hashchange', fix);
+  fix();
+})();
 </script>
 </head>
   <body>
