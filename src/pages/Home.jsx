@@ -433,23 +433,27 @@ export const NEXT_EVENT = null;
 // poster and as the fallback for visitors who prefer reduced motion.
 const HERO_SLIDES = [
   { src: "/hero-wave.jpg" },
-  { src: "/images/marine.jpg" },
   { src: "/images/wind.webp" },
   { src: "/images/hydro.jpg" },
   { src: "/images/solar.jpg" },
 ];
+// marine.jpg was dropped from the hero 2026-12-17: it is nearly the same
+// wave as hero-wave.jpg, so the first change looked like no change.
 const HERO_VIDEO = null;
 const HERO_INTERVAL_MS = 6000;
 
 function HeroBackground() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  // Reduced motion (2026-12-17): it used to stop the slideshow outright,
+  // which on Windows with "Animation effects" off meant no slideshow at
+  // all. Now it still advances, but switches without the fade, and the
+  // pause button below lets anyone stop it.
   const reduceMotion = typeof window !== "undefined"
     && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    if (HERO_VIDEO || reduceMotion || HERO_SLIDES.length < 2) return undefined;
-    // Pause while the tab is hidden, so a returning visitor does not see
-    // several slides flash past at once.
+    if (HERO_VIDEO || paused || HERO_SLIDES.length < 2) return undefined;
     let timer = null;
     const start = () => {
       clearInterval(timer);
@@ -459,7 +463,7 @@ function HeroBackground() {
     start();
     document.addEventListener("visibilitychange", onVis);
     return () => { clearInterval(timer); document.removeEventListener("visibilitychange", onVis); };
-  }, [reduceMotion]);
+  }, [paused, active]);
 
   if (HERO_VIDEO && !reduceMotion) {
     return (
@@ -479,20 +483,47 @@ function HeroBackground() {
   }
 
   return (
-    <div className="hero-bg" aria-hidden="true">
-      {HERO_SLIDES.map((slide, i) => (
-        <img
-          key={slide.src}
-          className={`hero-slide${i === active ? " is-active" : ""}`}
-          src={asset(slide.src)}
-          style={slide.pos ? { objectPosition: slide.pos } : undefined}
-          alt=""
-          // The first photo is what people see first; the rest can wait.
-          loading={i === 0 ? "eager" : "lazy"}
-          fetchPriority={i === 0 ? "high" : undefined}
-        />
-      ))}
-    </div>
+    <>
+      <div className="hero-bg" aria-hidden="true">
+        {HERO_SLIDES.map((slide, i) => (
+          <img
+            key={slide.src}
+            className={`hero-slide${i === active ? " is-active" : ""}${reduceMotion ? " no-fade" : ""}`}
+            src={asset(slide.src)}
+            style={slide.pos ? { objectPosition: slide.pos } : undefined}
+            alt=""
+            loading={i === 0 ? "eager" : "lazy"}
+            fetchPriority={i === 0 ? "high" : undefined}
+          />
+        ))}
+      </div>
+      {HERO_SLIDES.length > 1 && (
+        <div className="hero-dots">
+          {HERO_SLIDES.map((slide, i) => (
+            <button
+              key={slide.src}
+              type="button"
+              className={`hero-dot${i === active ? " is-active" : ""}`}
+              aria-label={`Photo ${i + 1} of ${HERO_SLIDES.length}`}
+              aria-current={i === active ? "true" : undefined}
+              onClick={() => setActive(i)}
+            />
+          ))}
+          <button
+            type="button"
+            className="hero-pause"
+            onClick={() => setPaused((v) => !v)}
+            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+          >
+            {paused ? (
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor" /></svg>
+            ) : (
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor" /></svg>
+            )}
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 

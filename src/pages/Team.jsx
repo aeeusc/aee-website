@@ -130,9 +130,18 @@ export default function Team() {
               </span>
             </a>
           )}
-          {!team.org && team.national && (
-            <div className="team-org-ph">
-              <Placeholder label="Competition logo (e.g. the DOE program's logo, once permission is granted)" ratio="3 / 1" />
+          {/* Test builds only: how a DOE national team would carry the
+              Department's logo. The real site shows nothing here until DOE
+              grants permission (energy.gov requires a request for any
+              non-federal use). The image file is added to the preview
+              build only; it is not in public/. */}
+          {SHOW_PLACEHOLDERS && !team.org && team.national && (
+            <div className="team-org team-org-preview">
+              <span className="team-org-label">Competition by</span>
+              <span className="team-org-plate" style={{ background: '#fff' }}>
+                <img src={asset('/preview-only/doe-logo.png')} alt="U.S. Department of Energy" />
+              </span>
+              <span className="team-org-note">Preview only · pending DOE permission</span>
             </div>
           )}
         </div>

@@ -240,7 +240,25 @@
 .hero-slide, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-slide { opacity: 0; transition: opacity 1.4s ease; }
 .hero-slide.is-active { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+.hero-slide.no-fade { transition: none; }
+/* Slide dots + pause (2026-12-17), bottom right of the hero. */
+.hero-dots {
+  position: absolute; right: 28px; bottom: 24px; z-index: 3;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 999px; background: rgba(12,16,28,.45);
+}
+.hero-dot {
+  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.45); transition: background .2s, transform .2s;
+}
+.hero-dot.is-active { background: #fff; transform: scale(1.25); }
+.hero-dot:focus-visible, .hero-pause:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hero-pause {
+  width: 22px; height: 22px; margin-left: 4px; padding: 5px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.15); color: #fff; cursor: pointer; display: flex;
+}
+.hero-pause svg { width: 100%; height: 100%; }
+@media (max-width: 600px) { .hero-dots { right: 50%; transform: translateX(50%); bottom: 14px; } }
 .hero-scrim {
   position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(180deg, rgba(24,32,50,.62) 0%, rgba(24,32,50,.28) 34%, rgba(24,32,50,.38) 62%, rgba(24,32,50,.94) 100%);
