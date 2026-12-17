@@ -798,7 +798,7 @@ export default function NewsletterBuilder() {
               <div className="nb-canvas">
                 {blocks.length === 0 && (
                   <p className="nb-empty">
-                    Empty template. Add a block from the left, or describe what you want and draft it with AI.
+                    Empty template. Add a block, or describe what you want and draft it with AI.
                   </p>
                 )}
                 {blocks.map((block, i) => (

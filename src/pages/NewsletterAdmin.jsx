@@ -246,7 +246,9 @@ const styles = {
   },
   // Fixed basis rather than width:100%, which would claim the whole row
   // and push the label and button onto lines of their own.
-  testInput: { flex: '0 0 240px', marginTop: 0 },
+  // min-width 0 + a 160px floor: on a 320px phone the fixed 240px basis
+  // pushed the box past the card's edge (phone QA, 2026-12-17).
+  testInput: { flex: '1 1 200px', minWidth: 0, maxWidth: '260px', marginTop: 0, boxSizing: 'border-box' },
   testButton: {
     background: 'transparent',
     color: '#FFFFFF',

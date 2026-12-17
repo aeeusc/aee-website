@@ -23,7 +23,7 @@
 .press-layout { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .press-side { display: grid; gap: 12px; }
 .press-side .press-card { flex-direction: row; }
-.press-side .press-media { flex: 0 0 38%; aspect-ratio: 16 / 10; }
+.press-side .press-media { flex: 0 0 38%; aspect-ratio: auto; min-height: 96px; }
 .press-side .press-text { padding: 14px 18px; }
 .press-side .press-title { font-size: 15px; }
 .press .hs-inner > .ghost { display: inline-block; }
@@ -48,7 +48,7 @@
   .insta-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
-  .hs-section { padding: 64px 20px; }
+  .hs-section { padding: 44px 20px; }
   .press-side .press-media { flex-basis: 34%; }
   .insta-grid { gap: 10px; }
 }

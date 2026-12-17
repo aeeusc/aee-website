@@ -830,7 +830,7 @@
 }
 
 /* ---------- FOOTER ---------- */
-.home-page footer { background: #12192A; border-top: 1px solid rgba(255,255,255,.06); padding: 0 40px; }
+.home-page footer, .portal-page footer { background: #12192A; border-top: 1px solid rgba(255,255,255,.06); padding: 0 40px; }
 .foot-inner { max-width: 1240px; margin: 0 auto; }
 .news-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 44px 0; flex-wrap: wrap; }
 .news-row .nr-t { font-size: 12px; font-weight: 600; letter-spacing: .26em; color: var(--white); }
@@ -950,4 +950,13 @@ footer { overflow-x: clip; }
 .about-photo-row:empty { display: none; }
 @media (max-width: 760px) {
   .about-origin-split, .about-photo-row { grid-template-columns: 1fr; }
+}
+
+/* Phone QA, 2026-12-17: the portal's footer had no side padding (the rule
+   above was scoped to .home-page only), and section gaps stacked to
+   ~240px on phones. */
+@media (max-width: 600px) {
+  .portal-page footer { padding: 0 20px; }
+  .teams { padding-bottom: 48px; }
+  .board { padding-top: 56px; padding-bottom: 72px; }
 }

@@ -36,7 +36,7 @@
 .to-stat span { font-size: 12px; color: rgba(198, 228, 255, .75); }
 .to-stat.to-overdue b { color: #F87171; }
 .to-stat.to-week b { color: #FBBF24; }
-.to-stat.to-done b { color: #4ADE80; }
+.to-stat.to-done b { color: var(--aee-accent, #6EA8FF); } /* was green, retired by the brand guide */
 
 .to-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px; }
 .to-col {
