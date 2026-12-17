@@ -66,6 +66,15 @@ async function apiRequest(path, options = {}) {
   }
 
   if (!res.ok) {
+    // A member still on a temporary password (2026-12-17): the backend
+    // refuses everything else until they choose one, so send them to the
+    // page that does that rather than showing a puzzling error.
+    if (res.status === 403 && data?.code === 'password_change_required') {
+      const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+      if (!window.location.pathname.endsWith('/set-password')) {
+        window.location.assign(`${base}/set-password`);
+      }
+    }
     const message = data?.error || `Request failed (${res.status})`;
     throw new Error(message);
   }
@@ -142,7 +151,7 @@ export function resetPassword(token, newPassword) {
 // Second half of the login flow. Which account this applies to lives in
 // the server-side session, so there's no user id to pass — just the code
 // the person typed, and whether to skip the code on this browser for the
-// next 30 days.
+// next 90 days.
 export function verifyLoginCode(code, rememberDevice) {
   return apiRequest('/auth/login/verify', {
     method: 'POST',
@@ -192,7 +201,15 @@ export function logout() {
 }
 
 export function getCurrentUser() {
-  return apiRequest('/auth/me', { method: 'GET' });
+  return apiRequest('/auth/me', { method: 'GET' }).then((data) => {
+    // Same redirect as in apiRequest, for pages whose first call is /me
+    // (which the backend allows, so it never sees the 403).
+    if (data?.user?.must_change_password && !window.location.pathname.endsWith('/set-password')) {
+      const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+      window.location.assign(`${base}/set-password`);
+    }
+    return data;
+  });
 }
 
 // --- Admin: account creation ---
@@ -228,11 +245,13 @@ export function getCurrentUser() {
 export function createUser({
   firstName, lastName, email, uscEmail, title, team,
   linkedinUrl, instagramUrl, websiteUrl, photoDataUrl, memberSince,
+  sendWelcomeEmail,
 } = {}) {
   return apiRequest('/auth/admin/create-user', {
     method: 'POST',
     body: JSON.stringify({
       firstName, lastName, email, uscEmail, title, team,
+      sendWelcomeEmail: sendWelcomeEmail === true,
       linkedinUrl: linkedinUrl || undefined,
       instagramUrl: instagramUrl || undefined,
       websiteUrl: websiteUrl || undefined,
@@ -709,4 +728,11 @@ export function sendTestDigest(userId) {
     method: 'POST',
     body: JSON.stringify(userId ? { userId } : { rollup: true }),
   });
+}
+
+// Latest @aeeusc Instagram posts for the homepage (2026-12-17). Public,
+// no session. The backend holds the token and caches the answer; see
+// routes/social.js there. Resolves to { posts: [] } when not set up.
+export function getInstagramPosts() {
+  return apiRequest('/social/instagram', { method: 'GET', timeoutMs: 20000 });
 }

@@ -47,6 +47,13 @@ function isUscEmail(value) {
   return USC_EMAIL_RE.test(String(value || '').trim());
 }
 
+// Who to email directly, shown under the form. Edit here when roles change.
+const DIRECT_CONTACTS = [
+  { name: 'Sam Gold', role: 'Director of Membership', email: 'samgold@usc.edu' },
+  { name: 'Alex Bartolomei', role: 'President', email: 'ajbartol@usc.edu' },
+  { name: 'AEE at USC', role: 'General inbox', email: 'aeeusc@gmail.com' },
+];
+
 const YEARS = ['Freshman', 'Sophomore', 'Junior', 'Senior', 'Graduate student', 'Other'];
 
 const SOURCES = [
@@ -247,13 +254,20 @@ export default function Interest() {
           </form>
         )}
 
-        {/* What to do when the form itself doesn't work. Worth saying on
-            any page whose whole purpose is to send a message. */}
-        <p className="pf-fallback">
-          Would rather just email us? Write to{' '}
-          <a href="mailto:aeeusc@gmail.com">aeeusc@gmail.com</a> or reach our president
-          directly at <a href="mailto:ajbartol@usc.edu">ajbartol@usc.edu</a>.
-        </p>
+        {/* Direct contacts (2026-12-17). Sam Gold is also copied on every
+            form submission (FORM_CC_EMAILS on the backend). */}
+        <div className="pf-direct">
+          <p className="pf-direct-title">If you would like to email someone directly:</p>
+          <ul className="pf-direct-list">
+            {DIRECT_CONTACTS.map((c) => (
+              <li key={c.email}>
+                <span className="pf-direct-name">{c.name}</span>
+                <span className="pf-direct-role">{c.role}</span>
+                <a href={`mailto:${c.email}`}>{c.email}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <Footer showNewsletterSignup={false} />

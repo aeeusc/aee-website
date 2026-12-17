@@ -98,7 +98,10 @@ export default function CreateUser() {
   const photoInputRef = useRef(null);
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [errorMessage, setErrorMessage] = useState('');
-  const [result, setResult] = useState(null); // { username, generatedPassword }
+  const [result, setResult] = useState(null); // { username, generatedPassword, welcomeEmailSent, days }
+  // Email the new member their login details (2026-12-17). On by default:
+  // the password is temporary and must be changed at first login.
+  const [sendWelcomeEmail, setSendWelcomeEmail] = useState(true);
 
   useEffect(() => {
     getCurrentUser()
@@ -121,9 +124,16 @@ export default function CreateUser() {
       const data = await createUser({
         firstName, lastName, email, uscEmail, title, team,
         linkedinUrl, instagramUrl, websiteUrl, photoDataUrl, memberSince,
+        sendWelcomeEmail,
       });
       setStatus('success');
-      setResult({ username: data.username, generatedPassword: data.generatedPassword });
+      setResult({
+        username: data.username,
+        generatedPassword: data.generatedPassword,
+        welcomeEmailSent: data.welcomeEmailSent,
+        emailRequested: sendWelcomeEmail,
+        days: data.tempPasswordDays || 14,
+      });
       setFirstName('');
       setLastName('');
       setEmail('');
@@ -180,9 +190,14 @@ export default function CreateUser() {
           <>
             <h1 style={styles.heading}>Account created</h1>
             <p style={styles.body}>
-              Give these to the new member. This password is shown only
-              once and isn't stored anywhere in readable form, so save it
-              now if you need to relay it later.
+              {result.welcomeEmailSent
+                ? 'We emailed these to the new member. '
+                : result.emailRequested
+                  ? "The email didn't send, so pass these on yourself. "
+                  : 'Give these to the new member. '}
+              The password is temporary: it works for {result.days} days and
+              they choose their own the first time they log in. It is shown
+              only once.
             </p>
 
             <div style={styles.credBox}>
@@ -191,7 +206,7 @@ export default function CreateUser() {
                 <span style={styles.credValue}>{result.username}</span>
               </div>
               <div style={styles.credRow}>
-                <span style={styles.credLabel}>Password</span>
+                <span style={styles.credLabel}>Temporary password</span>
                 <span style={styles.credValue}>{result.generatedPassword}</span>
               </div>
             </div>
@@ -381,6 +396,22 @@ export default function CreateUser() {
                   When they joined AEE. Leave blank and their card will show
                   today's date instead, which is usually not what you want for
                   somebody who has been around a while.
+                </span>
+              </label>
+
+              <label style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '14px', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={sendWelcomeEmail}
+                  onChange={(e) => setSendWelcomeEmail(e.target.checked)}
+                  style={{ marginTop: '3px', width: '16px', height: '16px', flexShrink: 0 }}
+                />
+                <span>
+                  Email them their login details
+                  <span style={{ ...styles.hint, display: 'block' }}>
+                    Sent to their USC address (and Gmail, if given) with the
+                    username and temporary password.
+                  </span>
                 </span>
               </label>
 

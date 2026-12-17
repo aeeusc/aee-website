@@ -134,6 +134,10 @@ export default function Login() {
 
       // No code needed — this browser is a remembered device, so the
       // backend already established the session.
+      if (result && result.mustChangePassword) {
+        navigate('/set-password', { replace: true, state: { next: nextPath } });
+        return;
+      }
       navigate(nextPath);
     } catch (err) {
       setStatus('error');
@@ -148,7 +152,11 @@ export default function Login() {
     setNotice('');
 
     try {
-      await verifyLoginCode(code, rememberDevice);
+      const verified = await verifyLoginCode(code, rememberDevice);
+      if (verified && verified.mustChangePassword) {
+        navigate('/set-password', { replace: true, state: { next: nextPath } });
+        return;
+      }
       navigate(nextPath);
     } catch (err) {
       setStatus('error');
@@ -353,7 +361,7 @@ export default function Login() {
                   style={styles.checkbox}
                 />
                 <span>
-                  Trust this device for 30 days
+                  Trust this device for 90 days
                   <span style={styles.hint}>Skip the emailed code next time on this browser. Leave off on a shared computer.</span>
                 </span>
               </label>

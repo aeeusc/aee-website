@@ -363,8 +363,9 @@ function toDateInput(value) {
         {resetResult && (
           <div className="admin-users-reset-banner">
             <div>
-              Password reset for <strong>{resetResult.username}</strong>. Give this to them now,
-              it won't be shown again:
+              Password reset for <strong>{resetResult.username}</strong>. Give this temporary password
+              to them now; it won't be shown again, works for 14 days, and they choose their own
+              at their next login:
               <div className="admin-users-reset-password">{resetResult.generatedPassword}</div>
             </div>
             <button type="button" className="admin-users-dismiss" onClick={() => setResetResult(null)}>

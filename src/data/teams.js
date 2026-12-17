@@ -67,9 +67,13 @@
 //                what lets the About page count "five of seven" honestly
 //                rather than calling a campus build a national team
 //   awards       what they came away with, strongest first
-//   press        outside write-ups: [{ outlet, label, href }]. A club
-//                page saying it won something is a claim; the
-//                organiser's own announcement saying so is evidence.
+//   photos       team photos for the page's gallery (added 2026-12-17):
+//                [{ src: '/teams/step/1.jpg', alt: 'what it shows' }].
+//                As many as you like; the first is shown large. Put the
+//                files in public/teams/<slug>/, landscape, ~1600px wide.
+//   (press)      moved to src/data/press.js 2026-12-17, so the same
+//                article shows on the team page and in the homepage
+//                Press section. Tag it there with this team's `key`.
 //   facts        optional stat tiles for the subpage
 //   detail       optional extra paragraphs, for a team whose story does
 //                not fit in one description
@@ -107,18 +111,6 @@ export const TEAMS = [
     awards: [
       { name: 'First place overall', note: 'National champions' },
       { name: 'Best Quick Pitch' },
-    ],
-    press: [
-      {
-        outlet: 'U.S. Department of Energy',
-        label: 'DOE announces the winners of the 2026 Marine Energy Collegiate Competition',
-        href: 'https://www.energy.gov/cmei/water/articles/does-hydropower-and-hydrokinetic-office-announces-winners-2026-marine-energy',
-      },
-      {
-        outlet: 'National Laboratory of the Rockies',
-        label: 'Water power winners emerge as collegiate competitions surge',
-        href: 'https://www.nlr.gov/news/detail/program/2026/water-power-winners-emerge-as-collegiate-competitions-surge',
-      },
     ],
   },
   {
@@ -172,18 +164,6 @@ export const TEAMS = [
     awards: [
       { name: 'Best Quick Pitch' },
       { name: 'Best Poster' },
-    ],
-    press: [
-      {
-        outlet: 'U.S. Department of Energy',
-        label: 'DOE announces the winners of the 2026 Hydropower Collegiate Competition',
-        href: 'https://www.energy.gov/cmei/water/articles/does-hydropower-and-hydrokinetic-office-announces-winners-2026-hydropower',
-      },
-      {
-        outlet: 'National Laboratory of the Rockies',
-        label: 'Water power winners emerge as collegiate competitions surge',
-        href: 'https://www.nlr.gov/news/detail/program/2026/water-power-winners-emerge-as-collegiate-competitions-surge',
-      },
     ],
   },
   {
@@ -277,11 +257,14 @@ export const TEAMS = [
     blurb: 'We are working on finding ways to recycle old wind turbine blades. Our plan is to investigate shredding the blades into fiberglass shards while reducing the amount of dust and other byproducts released from the shredding process.',
     desc: 'Instead of looking at new energy sources and devices, our goal is to figure out what to do when old energy technology needs to be retired. Currently, most wind turbine blades go straight to landfills, but a lot of the material is still in good condition to be reused, so we are looking at how to make the recycling process cheap enough that the industry will favor recycling over landfills. We will be achieving this goal primarily by looking into research papers already written to make sure our concept is feasible and by reaching out to energy companies for consultation to make sure our solution is actually meeting industry needs.',
     working: 'We are working on finding ways to recycle old wind turbine blades. Our plan is to investigate shredding the blades into fiberglass shards while reducing the amount of dust and other byproducts released from the shredding process. Then, the fiberglass shards can be used to improve the mechanical properties of concrete. Our priority is to make the process efficient and cheap.',
-    competition: 'Competing for the first time in 2026-27',
+    competition: 'First season · Phase 1 submitted December 2026',
+    // Phase 1 was submitted December 3, 2026. NLR announced Phase 2
+    // selections on December 15; whether USC advanced is not on the site
+    // yet. If it did, this is the next date. If not, replace or remove.
     next: {
-      name: 'T-ReX Phase 1 submission',
-      where: 'Virtual',
-      when: 'December 3, 2026',
+      name: 'T-ReX midyear event (Phase 2)',
+      where: 'NLR Flatirons Campus, Colorado',
+      when: 'January 6-7, 2027',
     },
     onHomepage: true,
     national: true,
@@ -342,18 +325,6 @@ export const TEAMS = [
       { value: '100+', label: 'Teams registered' },
       { value: '50', label: 'Teams that submitted a design' },
       { value: '12', label: 'Colleges represented in the final field' },
-    ],
-    press: [
-      {
-        outlet: 'USC Today',
-        label: 'USC and LA Metro announce winners of the inaugural Shade Zone Design Competition',
-        href: 'https://today.usc.edu/usc-and-l-a-metro-announce-winners-of-the-inaugural-shade-zone-design-competition/',
-      },
-      {
-        outlet: 'Bustler',
-        label: 'ShadeLA design contest winners envision a cooler Los Angeles',
-        href: 'https://bustler.net/news/10841/shadela-design-contest-winners-envision-a-cooler-los-angeles-literally',
-      },
     ],
   },
 ];

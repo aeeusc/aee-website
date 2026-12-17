@@ -30,6 +30,8 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Nav, Footer } from './Home';
 import { TEAMS, teamBySlug } from '../data/teams';
+import { pressForTeam } from '../data/press';
+import PressCard from '../components/PressCard';
 import './Home.css';
 import './Team.css';
 
@@ -80,6 +82,7 @@ export default function Team() {
   }
 
   const others = TEAMS.filter((t) => t.key !== team.key);
+  const press = pressForTeam(team.key);
 
   return (
     <div className="home-page">
@@ -101,8 +104,8 @@ export default function Team() {
           <Link className="team-back" to="/about">Back to About</Link>
           <div className="team-meta">{team.meta}</div>
           <h1 className="team-title">{team.title}</h1>
-          {team.competition && (
-            <div className="team-where">{team.competition}</div>
+          {team.tagline && team.tagline !== team.title && (
+            <div className="team-where">{team.tagline}</div>
           )}
 
           {/* The mark of whoever ran the competition, when it was not us.
@@ -129,41 +132,62 @@ export default function Team() {
         </div>
       </header>
 
-      {/* The team in its own words. */}
-      <section className="team-section">
-        <div className="about-inner">
-          <div className="label">THE TEAM</div>
-          <p className="team-desc">{team.desc}</p>
-          {team.detail && team.detail.map((paragraph) => (
-            <p className="team-detail" key={paragraph.slice(0, 40)}>{paragraph}</p>
-          ))}
+      {/* Overview (reworked 2026-12-17, "less text, more photos"): one
+          short paragraph beside a facts panel. The short version is the
+          team's own `blurb` where there is one; the longer `desc`,
+          `detail` and `working` stay in teams.js but are not shown. */}
+      <section className="team-section team-overview">
+        <div className="team-wide">
+          <div className="team-overview-text">
+            <div className="label">THE TEAM</div>
+            <p className="team-desc">{team.blurb || team.desc}</p>
+          </div>
+
+          <dl className="team-facts-panel">
+            <div>
+              <dt>Level</dt>
+              <dd>{team.national ? 'National competition' : 'Campus and local'}</dd>
+            </div>
+            {team.competition && (
+              <div>
+                <dt>Status</dt>
+                <dd>{team.competition}</dd>
+              </div>
+            )}
+            {team.next && (
+              <div>
+                <dt>Next</dt>
+                <dd>
+                  {team.next.name}
+                  <span className="team-fact-sub">
+                    {[team.next.where, team.next.when].filter(Boolean).join(' · ')}
+                  </span>
+                </dd>
+              </div>
+            )}
+            {team.awards && team.awards.length > 0 && (
+              <div>
+                <dt>Results</dt>
+                <dd>
+                  <ul className="team-awards-compact">
+                    {team.awards.map((a) => (
+                      <li key={a.name}>
+                        {a.name}
+                        {a.note && <span className="team-fact-sub">{a.note}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+          </dl>
         </div>
       </section>
 
-      {/* What they are building right now. Kept apart from the
-          description above because it is the part that goes stale: the
-          description says what the team is for, this says what is on
-          the bench this year, and a reader deciding whether to join
-          wants both. Teams fill this in each autumn on the form. */}
-      {team.working && (
-        <section className="team-section team-working-section">
-          <div className="about-inner">
-            <div className="label">THIS SEASON</div>
-            <h2 className="about-h2">What we are working on.</h2>
-            <p className="team-working">{team.working}</p>
-          </div>
-        </section>
-      )}
-
-      {/* Stat tiles, for a team that has numbers worth leading with.
-          Only CHARGED does today. These are plain figures rather than a
-          chart on purpose: three standalone facts have no trend and no
-          part-to-whole relationship, and drawing them as bars would
-          invent a comparison that is not in the data. */}
+      {/* Numbers, for a team that has some (CHARGED). */}
       {team.facts && (
         <section className="team-section team-facts-section">
-          <div className="about-inner">
-            <div className="label">BY THE NUMBERS</div>
+          <div className="team-wide">
             <div className="team-facts">
               {team.facts.map((f) => (
                 <div className="team-fact" key={f.label}>
@@ -176,87 +200,36 @@ export default function Team() {
         </section>
       )}
 
-      {/* What they won. Specific placings rather than a sentence about a
-          strong showing: someone deciding whether to join is trying to
-          find out whether this team actually competes, and "first place
-          overall" answers that in a way no adjective can. */}
-      {team.awards && team.awards.length > 0 && (
-        <section className="team-section team-awards-section">
-          <div className="about-inner">
-            <div className="label">
-              {team.national ? 'NATIONAL RESULTS' : 'RECOGNITION'}
-            </div>
-            <h2 className="about-h2">
-              {team.awards.length === 1
-                ? 'What this team came away with.'
-                : `${team.awards.length} awards, most recent season.`}
-            </h2>
-            <ul className="team-awards">
-              {team.awards.map((a) => (
-                <li className="team-award" key={a.name}>
-                  <span className="team-award-name">{a.name}</span>
-                  {a.note && <span className="team-award-note">{a.note}</span>}
-                </li>
+      {/* Photos. Any number; the first is shown large. Hidden until a
+          team has at least one, so there are never empty frames. */}
+      {team.photos && team.photos.length > 0 && (
+        <section className="team-section team-gallery-section">
+          <div className="team-wide">
+            <div className="label">PHOTOS</div>
+            <div className={`team-gallery count-${Math.min(team.photos.length, 5)}`}>
+              {team.photos.map((ph) => (
+                <figure className="team-photo" key={ph.src}>
+                  <img src={asset(ph.src)} alt={ph.alt || ''} loading="lazy" />
+                  {ph.caption && <figcaption>{ph.caption}</figcaption>}
+                </figure>
               ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {/* The next date on the calendar. One name, one place, one time,
-          because that is the whole question ("when do they compete?")
-          and a paragraph would bury it. `where` and `note` are
-          optional: HCC's organisers have not announced a venue yet, and
-          saying so plainly beats leaving the line out and looking like
-          the team has nothing coming. */}
-      {team.next && (
-        <section className="team-section team-upcoming-section">
-          <div className="about-inner">
-            <div className="label">NEXT COMPETITION</div>
-            <h2 className="about-h2">{team.next.name}</h2>
-            <div className="team-upcoming">
-              {team.next.where && (
-                <span className="team-upcoming-where">{team.next.where}</span>
-              )}
-              {team.next.where && team.next.when && (
-                <span className="team-upcoming-sep" aria-hidden="true">·</span>
-              )}
-              {team.next.when && (
-                <span className="team-upcoming-when">{team.next.when}</span>
-              )}
             </div>
-            {team.next.note && (
-              <p className="team-upcoming-note">{team.next.note}</p>
-            )}
           </div>
         </section>
       )}
 
-      {/* Somebody else's write-up. A club page saying it won something is
-          a claim; the organiser's own announcement saying so is evidence.
-          Hidden entirely when a team has none rather than showing an
-          empty heading: a "Press" section with nothing under it reads as
-          "nobody has written about us". */}
-      {team.press && team.press.length > 0 && (
+      {/* Videos and articles about this team, newest first, from
+          src/data/press.js (the same list the homepage Press section
+          reads). */}
+      {press.length > 0 && (
         <section className="team-section team-press-section">
-          <div className="about-inner">
-            <div className="label">PRESS</div>
-            <h2 className="about-h2">What others have written.</h2>
-            <ul className="team-press">
-              {team.press.map((p) => (
-                <li className="team-press-item" key={p.href}>
-                  <a
-                    className="team-press-link"
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="team-press-outlet">{p.outlet}</span>
-                    <span className="team-press-label">{p.label}</span>
-                  </a>
-                </li>
+          <div className="team-wide">
+            <div className="label">IN THE NEWS</div>
+            <div className="team-press-grid">
+              {press.map((p) => (
+                <PressCard key={p.href} item={p} />
               ))}
-            </ul>
+            </div>
           </div>
         </section>
       )}
@@ -266,14 +239,11 @@ export default function Team() {
           a dead end, and these pages are exactly the kind of link that
           gets shared on its own. */}
       <section className="team-section team-next">
-        <div className="about-inner">
+        <div className="team-wide">
           <div className="team-cta">
             <div>
-              <h2 className="about-h2">Interested in this team?</h2>
-              <p className="about-lead">
-                Every team takes new members, and no prior experience is assumed.
-                Tell us which one and we will put you in touch with the leads.
-              </p>
+              <h2 className="about-h2">Join {team.short}</h2>
+              <p className="about-lead">Open to all majors. No experience needed.</p>
             </div>
             <Link className="ghost" to="/interest">Join this team</Link>
           </div>

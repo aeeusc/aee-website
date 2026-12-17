@@ -220,3 +220,17 @@
 .pf-input.pf-input-bad.pf-input-bad {
   border-color: #F87171;
 }
+
+/* Direct contacts under the interest form (2026-12-17). */
+.pf-direct { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line, rgba(255,255,255,.14)); }
+.pf-direct-title { margin: 0; font-size: 15px; color: var(--slate-light); }
+.pf-direct-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.pf-direct-list li { display: grid; grid-template-columns: 150px 190px 1fr; gap: 12px; align-items: baseline; font-size: 15px; }
+.pf-direct-name { color: var(--white); font-weight: 600; }
+.pf-direct-role { color: var(--slate); font-size: 14px; }
+.pf-direct-list a { color: var(--slate-light); word-break: break-all; }
+.pf-direct-list a:hover { color: var(--white); }
+@media (max-width: 640px) {
+  .pf-direct-list li { grid-template-columns: 1fr; gap: 0; }
+  .pf-direct-list li + li { margin-top: 8px; }
+}

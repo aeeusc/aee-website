@@ -736,7 +736,7 @@ function TrustedDevices() {
             ) : (
               <>
                 <strong>{count}</strong> {count === 1 ? 'device skips' : 'devices skip'} the emailed
-                login code for 30 days{currentIsTrusted ? ', including this one' : ''}. Forget them if
+                login code for 90 days{currentIsTrusted ? ', including this one' : ''}. Forget them if
                 you ticked "remember this device" somewhere you shouldn't have.
               </>
             )}

@@ -1,0 +1,97 @@
+// src/data/press.js
+//
+// Everything written or filmed about AEE, in one list (2026-12-17). The
+// homepage Press section shows it newest first, and each team page shows
+// the items tagged with its key, so a new article is one entry here and
+// appears in both places.
+//
+// FIELDS
+//   date     YYYY-MM-DD, the day it was published. Sorting uses this.
+//   outlet   who published it
+//   title    the headline, as published
+//   href     link to it
+//   team     optional: a team `key` from teams.js (or an array of keys)
+//   img      optional: a photo for the card, in public/press/. Without
+//            one, the card uses the team's own photo, if it has one.
+//   youtube  optional: a YouTube video id. Makes it a video: the card
+//            shows the thumbnail and plays in place when clicked.
+
+export const PRESS = [
+  {
+    date: '2026-10-14',
+    outlet: 'National Laboratory of the Rockies',
+    title: 'Student teams begin plans to repurpose and recycle energy technologies',
+    href: 'https://www.nlr.gov/news/detail/program/2026/student-teams-begin-plans-to-repurpose-and-recycle-energy-technologies',
+    team: 'trex',
+  },
+  {
+    date: '2026-10-07',
+    outlet: 'YouTube',
+    title: 'Calcarion: STEP Prize Phase 1 introduction',
+    href: 'https://www.youtube.com/watch?v=RqNzIfIsV9Y',
+    youtube: 'RqNzIfIsV9Y',
+    team: 'step',
+  },
+  {
+    date: '2026-07-17',
+    outlet: 'National Laboratory of the Rockies',
+    title: 'Water power winners emerge as collegiate competitions surge',
+    href: 'https://www.nlr.gov/news/detail/program/2026/water-power-winners-emerge-as-collegiate-competitions-surge',
+    team: ['marine', 'hydro'],
+  },
+  {
+    date: '2026-05-21',
+    outlet: 'U.S. Department of Energy',
+    title: 'DOE announces the winners of the 2026 Marine Energy Collegiate Competition',
+    href: 'https://www.energy.gov/cmei/water/articles/does-hydropower-and-hydrokinetic-office-announces-winners-2026-marine-energy',
+    team: 'marine',
+  },
+  {
+    date: '2026-04-29',
+    outlet: 'U.S. Department of Energy',
+    title: 'DOE announces the winners of the 2026 Hydropower Collegiate Competition',
+    href: 'https://www.energy.gov/cmei/water/articles/does-hydropower-and-hydrokinetic-office-announces-winners-2026-hydropower',
+    team: 'hydro',
+  },
+  {
+    date: '2026-02-24',
+    outlet: 'USC Today',
+    title: 'USC and LA Metro announce winners of the inaugural Shade Zone Design Competition',
+    href: 'https://today.usc.edu/usc-and-l-a-metro-announce-winners-of-the-inaugural-shade-zone-design-competition/',
+    team: 'shade',
+  },
+  {
+    date: '2026-02-24',
+    outlet: 'Bustler',
+    title: 'ShadeLA design contest winners envision a cooler Los Angeles',
+    href: 'https://bustler.net/news/10841/shadela-design-contest-winners-envision-a-cooler-los-angeles-literally',
+    team: 'shade',
+  },
+];
+
+function teamsOf(item) {
+  if (!item.team) return [];
+  return Array.isArray(item.team) ? item.team : [item.team];
+}
+
+// Newest first. Ties keep the order above.
+export function pressNewestFirst(list = PRESS) {
+  return list
+    .map((item, i) => ({ item, i }))
+    .sort((a, b) => (b.item.date.localeCompare(a.item.date)) || (a.i - b.i))
+    .map(({ item }) => item);
+}
+
+export function pressForTeam(key) {
+  return pressNewestFirst(PRESS.filter((p) => teamsOf(p).includes(key)));
+}
+
+export function pressTeams(item) {
+  return teamsOf(item);
+}
+
+// "May 21, 2026". Parsed as a local date so it never shows the day before.
+export function formatPressDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}

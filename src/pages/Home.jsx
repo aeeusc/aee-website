@@ -26,6 +26,7 @@ import { subscribeToNewsletter, getCurrentUser, wakeBackend } from "../lib/api";
 // was split out into the /about route. Home.jsx doesn't render any of
 // that anymore.
 import "./Home.css";
+import { PolicyConsortium, Press, InstagramFeed } from "./HomeSections";
 
 // vite.config.js sets `base: '/aee-website/'` (needed so GitHub Pages,
 // which serves this site from a /aee-website/ subpath, can resolve
@@ -420,12 +421,84 @@ export const NEXT_EVENT = null;
 
 // ─── Hero ───────────────────────────────────────────────────────────────────
 
+// Hero photos, in order (2026-12-17; replaced the single zooming image).
+// Each fades into the next every HERO_INTERVAL_MS. To add a photo, put it
+// in public/hero/ (landscape, at least 2000px wide, under ~400 KB as
+// WebP or JPG) and add a line here. `pos` is the CSS object-position, for
+// a photo whose subject is not in the middle.
+//
+// For a video later: set HERO_VIDEO to its path (an MP4 in public/hero/,
+// muted, under ~8 MB) and it plays instead, with the first photo as its
+// poster and as the fallback for visitors who prefer reduced motion.
+const HERO_SLIDES = [
+  { src: "/hero-wave.jpg" },
+  { src: "/images/marine.jpg" },
+  { src: "/images/wind.webp" },
+  { src: "/images/hydro.jpg" },
+  { src: "/images/solar.jpg" },
+];
+const HERO_VIDEO = null;
+const HERO_INTERVAL_MS = 6000;
+
+function HeroBackground() {
+  const [active, setActive] = useState(0);
+  const reduceMotion = typeof window !== "undefined"
+    && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  useEffect(() => {
+    if (HERO_VIDEO || reduceMotion || HERO_SLIDES.length < 2) return undefined;
+    // Pause while the tab is hidden, so a returning visitor does not see
+    // several slides flash past at once.
+    let timer = null;
+    const start = () => {
+      clearInterval(timer);
+      timer = setInterval(() => setActive((i) => (i + 1) % HERO_SLIDES.length), HERO_INTERVAL_MS);
+    };
+    const onVis = () => (document.hidden ? clearInterval(timer) : start());
+    start();
+    document.addEventListener("visibilitychange", onVis);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", onVis); };
+  }, [reduceMotion]);
+
+  if (HERO_VIDEO && !reduceMotion) {
+    return (
+      <div className="hero-bg">
+        <video
+          className="hero-video"
+          src={asset(HERO_VIDEO)}
+          poster={asset(HERO_SLIDES[0].src)}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="hero-bg" aria-hidden="true">
+      {HERO_SLIDES.map((slide, i) => (
+        <img
+          key={slide.src}
+          className={`hero-slide${i === active ? " is-active" : ""}`}
+          src={asset(slide.src)}
+          style={slide.pos ? { objectPosition: slide.pos } : undefined}
+          alt=""
+          // The first photo is what people see first; the rest can wait.
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchPriority={i === 0 ? "high" : undefined}
+        />
+      ))}
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero">
-      <div className="hero-bg">
-        <img src={asset("/hero-wave.jpg")} alt="" />
-      </div>
+      <HeroBackground />
       <div className="hero-scrim" />
       <div className="hero-content">
         <h1>The Hub For<br />Energy At USC.</h1>
@@ -1307,6 +1380,7 @@ export function Footer({ showNewsletterSignup = true }) {
             <div className="fc-t">ORGANIZATION</div>
             <Link to="/about">About</Link>
             <a href={`${import.meta.env.BASE_URL}#board`}>Board</a>
+            <a href={`${import.meta.env.BASE_URL}#press`}>Press</a>
             <Link to="/contact">Contact</Link>
           </nav>
           <nav className="fcol" aria-label="Design teams">
@@ -1319,9 +1393,10 @@ export function Footer({ showNewsletterSignup = true }) {
           <nav className="fcol" aria-label="Get involved">
             <div className="fc-t">GET INVOLVED</div>
             <Link to="/interest">Join AEE</Link>
-            {/* Shared Slack invite links expire. If this stops working,
-                generate a new one in Slack and paste it here. */}
-            <a href="https://join.slack.com/t/associationof-rh49850/shared_invite/zt-4kd6pbso5-7jhNFRQi_fmyR_iu7UIniQ" target="_blank" rel="noopener noreferrer">Slack</a>
+            {/* aeeusc.com/slack redirects to the current invite link, which
+                lives in public/slack/index.html. Slack invite links expire
+                after 30 days: paste the new one there. */}
+            <a href={`${import.meta.env.BASE_URL}slack`} target="_blank" rel="noopener noreferrer">Slack</a>
             {/* The members' archive, not the subscribe form above. A
                 logged-out visitor is bounced through login and back. */}
             <Link to="/newsletter">Newsletter</Link>
@@ -1355,6 +1430,9 @@ export default function Home() {
       <Hero />
       <Connections />
       <DesignTeams />
+      <PolicyConsortium />
+      <Press />
+      <InstagramFeed />
       <Board />
       <Footer />
     </div>

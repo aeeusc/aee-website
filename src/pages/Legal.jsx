@@ -178,9 +178,9 @@ function Privacy() {
       <p style={styles.p}>We set two, and both are necessary for the site to work. Neither is
         used for tracking or advertising.</p>
       <ul style={styles.ul}>
-        <li><strong>connect.sid:</strong> keeps you logged in. Expires after 7 days.</li>
+        <li><strong>connect.sid:</strong> keeps you logged in. If you choose "Keep me signed in" it lasts up to 90 days from when you logged in; otherwise it ends when you close the browser.</li>
         <li><strong>aee_td:</strong> set only if you tick "remember this device" when entering
-          your login code, so that browser can skip the code next time. Expires after 30 days,
+          your login code, so that browser can skip the code next time. Expires after 90 days,
           and you can clear it at any time under Settings on your Profile page.</li>
       </ul>
 
@@ -205,15 +205,16 @@ function Privacy() {
         <li><strong>Render:</strong> hosts our server and database, so everything described above is stored there.</li>
         <li><strong>GitHub Pages:</strong> serves the website itself.</li>
         <li><strong>Resend:</strong> delivers our email: newsletters, login codes, and form submissions.</li>
-        <li><strong>Google Fonts:</strong> serves the two typefaces this site uses, which means your browser contacts Google when a page loads.</li>
+        <li><strong>YouTube (Google):</strong> some team pages show a video. Your browser loads its preview image from YouTube, and the player itself (from youtube-nocookie.com) only when you press play.</li>
+        <li><strong>Instagram (Meta):</strong> the homepage shows our latest Instagram posts. Our server fetches them; your browser loads the pictures from Instagram's servers.</li>
         <li><strong>Anthropic:</strong> if a board member uses the "draft with AI" tool in our newsletter builder, the description they type is sent to Anthropic's API to generate a draft. It is used only to produce that draft.</li>
       </ul>
 
       <h2 style={styles.h2}>How long we keep it</h2>
       <ul style={styles.ul}>
         <li><strong>Login codes:</strong> 10 minutes, or until used.</li>
-        <li><strong>Remembered devices:</strong> 30 days, and cleared immediately if you change your password or clear them yourself.</li>
-        <li><strong>Sessions:</strong> 7 days, and ended when you log out or change your password.</li>
+        <li><strong>Remembered devices:</strong> 90 days, and cleared immediately if you change your password or clear them yourself.</li>
+        <li><strong>Sessions:</strong> up to 90 days, and ended when you log out or change your password.</li>
         <li><strong>Accounts and profiles:</strong> for as long as the account exists.</li>
         <li><strong>Newsletter subscriptions:</strong> until you unsubscribe, at which point the record is deleted rather than flagged.</li>
         <li><strong>Form submissions:</strong> these live in the board's email, not in our database, and are kept as long as that inbox keeps them.</li>

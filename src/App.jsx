@@ -12,6 +12,7 @@ import Team from './pages/Team'
 import Login from './pages/Login'
 import ForgotPassword from './pages/ForgotPassword'
 import ResetPassword from './pages/ResetPassword'
+import SetPassword from './pages/SetPassword'
 import CreateUser from './pages/CreateUser'
 import Dashboard from './pages/Dashboard'
 import NewsletterAdmin from './pages/NewsletterAdmin'
@@ -113,6 +114,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/set-password" element={<SetPassword />} />
         <Route path="/create-user" element={<CreateUser />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/newsletter-admin" element={<NewsletterAdmin />} />
