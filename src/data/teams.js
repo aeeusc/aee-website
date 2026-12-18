@@ -93,6 +93,11 @@ export const TEAMS = [
   {
     key: 'marine',
     slug: 'marine-energy',
+    photos: [
+      { src: '/teams/marine-energy/1.jpg', alt: 'The team reacting as USC is named Marine Energy Collegiate Competition national champion' },
+      { src: '/teams/marine-energy/2.jpg', alt: 'The MECC team at nationals' },
+      { src: '/teams/marine-energy/3.jpg', alt: 'The Marine Energy design team at the Fall 2025 design showcase' },
+    ],
     short: 'MECC',
     title: 'Marine Energy Collegiate Competition Team',
     meta: 'U.S. DEPT. OF ENERGY · NATIONAL COMPETITION',
@@ -116,6 +121,9 @@ export const TEAMS = [
   {
     key: 'wind',
     slug: 'wind',
+    photos: [
+      { src: '/teams/wind/1.jpg', alt: 'Trojan Wind with their turbine and poster at the Collegiate Wind Competition' },
+    ],
     short: 'CWC+',
     // Renamed from "Collegiate Wind Competition Team" 2026-11-02, using
     // the name the team itself gave on the form. The slug and the
@@ -143,6 +151,10 @@ export const TEAMS = [
   {
     key: 'hydro',
     slug: 'hydropower',
+    photos: [
+      { src: '/teams/hydropower/1.jpg', alt: 'The Resilien-SC team with their poster at the Hydropower Collegiate Competition' },
+      { src: '/teams/hydropower/2.jpg', alt: 'The hydropower team with their awards' },
+    ],
     short: 'HCC',
     title: 'Hydropower Collegiate Competition Team',
     meta: 'U.S. DEPT. OF ENERGY · NATIONAL COMPETITION',
@@ -274,6 +286,9 @@ export const TEAMS = [
   {
     key: 'shade',
     slug: 'shade-zones',
+    photos: [
+      { src: '/teams/shade-zones/1.jpg', alt: 'ShadeLA team members with their Shade Zones Awards' },
+    ],
     short: 'ShadeLA',
     title: 'Shade Zones Design Competition',
     tagline: 'Solar-powered shade on the LA River',

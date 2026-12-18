@@ -446,11 +446,14 @@ export const NEXT_EVENT = null;
 // muted, under ~8 MB) and it plays instead, with the first photo as its
 // poster and as the fallback for visitors who prefer reduced motion.
 const HERO_SLIDES = [
-  { src: "/hero-wave.jpg" },
-  { src: "/images/wind.webp" },
-  { src: "/images/hydro.jpg" },
-  { src: "/images/solar.jpg" },
-];
+  // Real AEE photos from Bart's "Hero Banner Options" folder in Drive
+  // (2026-12-18), replacing the stock energy images. `pos` is the CSS
+  // object-position, so faces stay in frame on a phone's tall crop.
+  { src: "/photos/competition-crowd.jpg", pos: "50% 35%" },   // MECC win, national finals
+  { src: "/photos/games-week-group.jpg", pos: "50% 60%" },    // USC Games Week
+  { src: "/photos/mecc-champions-team.jpg", pos: "50% 45%" }, // MECC national champions
+  { src: "/photos/steyer-group.jpg", pos: "60% 40%" },        // Tom Steyer fireside chat
+]
 // marine.jpg was dropped from the hero 2026-12-17: it is nearly the same
 // wave as hero-wave.jpg, so the first change looked like no change.
 const HERO_VIDEO = null;

@@ -37,9 +37,13 @@ export const POLICY_TRACKS = [
 // Speakers AEE has brought to USC (list from the 2026-12-17 board meeting).
 // `img` is optional: a square photo in public/speakers/, cleared for use.
 export const SPEAKERS = [
-  { name: 'Ernest Moniz', role: 'Former U.S. Secretary of Energy' },
-  { name: 'Nobuo Tanaka', role: 'Former Executive Director, International Energy Agency' },
-  { name: 'Claudine Schneider', role: 'Former U.S. Representative, Rhode Island' },
+  // Portraits are cropped from AEE's own event photos (Drive, 2026-12-18).
+  // Moniz and Tanaka have none yet: their cards show initials until a
+  // photo from those events is added.
+  { name: 'Tom Steyer', role: 'Climate activist, business leader, philanthropist', img: '/speakers/steyer-portrait.jpg', event: 'Fireside chat, October 12, 2026' },
+  { name: 'Ernest Moniz', role: '13th U.S. Secretary of Energy', img: '', event: 'November 16, 2026' },
+  { name: 'Nobuo Tanaka', role: 'Former Executive Director, International Energy Agency', img: '', event: 'November 9, 2026' },
+  { name: 'Claudine Schneider', role: 'Former U.S. Representative, Rhode Island', img: '/speakers/schneider-portrait.jpg', event: 'October 5, 2026' },
 ];
 
 export const POLICY_TEAMS = [];

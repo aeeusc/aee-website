@@ -30,6 +30,10 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
           <a className="pill policy-cta" href={POLICY_SITE} target="_blank" rel="noopener noreferrer">
             Visit {site} <span aria-hidden="true">→</span>
           </a>
+          <figure className="policy-photo">
+            <img src={asset('/photos/steyer-speaking.jpg')} alt="Tom Steyer speaking at an AEE fireside chat" loading="lazy" />
+            <figcaption>Tom Steyer at AEE, October 2026</figcaption>
+          </figure>
           <p className="policy-contact">
             {POLICY_DIRECTOR.title}: <a href={`mailto:${POLICY_DIRECTOR.email}`}>{POLICY_DIRECTOR.name}</a>
           </p>

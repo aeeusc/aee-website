@@ -118,3 +118,6 @@
   .policy-intro { font-size: 16.5px; }
   .policy-teams { margin-top: 40px; }
 }
+.policy-photo { margin: 32px 0 0; }
+.policy-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; border-radius: 16px; }
+.policy-photo figcaption { margin-top: 8px; font-size: 13px; color: var(--slate, #8A96AD); }

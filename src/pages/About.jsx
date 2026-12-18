@@ -20,7 +20,6 @@ import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { Link } from "react-router-dom";
 import { Nav, Footer } from "./Home";
-import Placeholder from "../components/Placeholder";
 import {
   TEAMS,
   NATIONAL_AWARD_COUNT,
@@ -410,7 +409,7 @@ export default function About() {
               engineering, technology and policy, for every major. Part of USC Viterbi's Sonny
               Astani Department of Civil and Environmental Engineering.
             </p>
-            <Placeholder label="Club photo: a general meeting or the whole club" ratio="4 / 3" />
+            <img className="about-photo" src={asset("/photos/general-meeting-group.jpg")} alt="AEE members at a general meeting" loading="lazy" />
           </div>
         </div>
       </section>
@@ -446,8 +445,8 @@ export default function About() {
             Five days of LA28 panels and a hackathon on the real challenges of the 2028 Games.
           </p>
           <div className="about-photo-row">
-            <Placeholder label="Olympic Week photo: a panel" ratio="4 / 3" />
-            <Placeholder label="Olympic Week photo: the hackathon" ratio="4 / 3" />
+            <img className="about-photo" src={asset("/photos/games-week-panel.jpg")} alt="Panelists and organizers at a Games Week panel" loading="lazy" />
+            <img className="about-photo" src={asset("/photos/games-week-pitch.jpg")} alt="A team pitching at the Games Week hackathon" loading="lazy" />
           </div>
 
           <div className="stats about-success-stats">
