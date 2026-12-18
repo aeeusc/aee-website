@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- build-time entry, never hot-reloaded */
 // Build-time prerender entry (added 2026-12-17 for search engines).
 //
 // The site is a client-rendered React app, so the HTML file Google downloads
