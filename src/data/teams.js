@@ -221,6 +221,10 @@ export const TEAMS = [
   {
     key: 'step',
     slug: 'step',
+    photos: [
+      { src: '/teams/step/2.jpg', alt: 'AEE graphic: a STEP overview, calcium looping design', fit: 'contain' },
+      { src: '/teams/step/1.jpg', alt: 'AEE STEP team graphic', fit: 'contain' },
+    ],
     short: 'STEP',
     title: 'STEP Energy Storage Team',
     tagline: 'Thermal energy storage for the grid',
@@ -255,6 +259,9 @@ export const TEAMS = [
   {
     key: 'trex',
     slug: 't-rex',
+    photos: [
+      { src: '/teams/t-rex/1.jpg', alt: 'AEE T-ReX info session graphic', fit: 'contain' },
+    ],
     short: 'T-ReX',
     title: 'Technology Recycling and Repurposing Competition Team',
     tagline: 'Recycling retired wind turbine blades',

@@ -29,6 +29,7 @@ export const PRESS = [
     outlet: 'National Laboratory of the Rockies',
     title: 'Water power winners emerge as collegiate competitions surge',
     href: 'https://www.nlr.gov/news/detail/program/2026/water-power-winners-emerge-as-collegiate-competitions-surge',
+    img: '/press/water-power-winners.jpg', // AEE's own photo, not the article's
     team: ['marine', 'hydro'],
   },
   {
@@ -36,6 +37,7 @@ export const PRESS = [
     outlet: 'U.S. Department of Energy',
     title: 'DOE announces the winners of the 2026 Marine Energy Collegiate Competition',
     href: 'https://www.energy.gov/cmei/water/articles/does-hydropower-and-hydrokinetic-office-announces-winners-2026-marine-energy',
+    img: '/press/doe-mecc-winners.jpg', // AEE's own photo, not the article's
     team: 'marine',
   },
   {
@@ -43,6 +45,7 @@ export const PRESS = [
     outlet: 'U.S. Department of Energy',
     title: 'DOE announces the winners of the 2026 Hydropower Collegiate Competition',
     href: 'https://www.energy.gov/cmei/water/articles/does-hydropower-and-hydrokinetic-office-announces-winners-2026-hydropower',
+    img: '/press/doe-hcc-winners.jpg', // AEE's own photo, not the article's
     team: 'hydro',
   },
   {
@@ -50,6 +53,7 @@ export const PRESS = [
     outlet: 'USC Today',
     title: 'USC and LA Metro announce winners of the inaugural Shade Zone Design Competition',
     href: 'https://today.usc.edu/usc-and-l-a-metro-announce-winners-of-the-inaugural-shade-zone-design-competition/',
+    img: '/press/shadela-usc-today.jpg', // AEE's own photo, not the article's
     team: 'shade',
   },
   {
@@ -57,6 +61,7 @@ export const PRESS = [
     outlet: 'Bustler',
     title: 'ShadeLA design contest winners envision a cooler Los Angeles',
     href: 'https://bustler.net/news/10841/shadela-design-contest-winners-envision-a-cooler-los-angeles-literally',
+    img: '/press/shadela-usc-today.jpg', // AEE's own photo, not the article's
     team: 'shade',
   },
 ];

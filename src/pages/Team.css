@@ -505,3 +505,7 @@
 /* DOE mark on national team pages (live since 2026-12-17). The source is
    456px wide, so 210px stays sharp on a 2x screen. */
 .team-org-doe .team-org-plate img { width: 210px; }
+
+/* Social graphics (4:5) shown whole on a dark ground, not cropped. */
+.team-photo.is-graphic { background: #0f1626; }
+.team-photo.is-graphic img { object-fit: contain; }

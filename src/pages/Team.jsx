@@ -233,7 +233,7 @@ export default function Team() {
             <div className="label">PHOTOS</div>
             <div className={`team-gallery count-${Math.min(team.photos.length, 5)}`}>
               {team.photos.map((ph) => (
-                <figure className="team-photo" key={ph.src}>
+                <figure className={`team-photo${ph.fit === 'contain' ? ' is-graphic' : ''}`} key={ph.src}>
                   <img src={asset(ph.src)} alt={ph.alt || ''} loading="lazy" />
                   {ph.caption && <figcaption>{ph.caption}</figcaption>}
                 </figure>
