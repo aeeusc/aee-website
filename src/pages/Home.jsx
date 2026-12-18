@@ -85,7 +85,6 @@ const PARTNERS = [
   { name: "PG&E", logo: asset("/logos/pge.png"), mono: asset("/logos/pge-mono.png"), href: "https://www.pge.com", solid: true },
   { name: "Graymatter Robotics", logo: asset("/logos/graymatterrobotics.png"), href: "https://factory.graymatter-robotics.com/" },
   { name: "KPFF", logo: asset("/logos/kpff.png"), href: "https://www.kpff.com" },
-  { name: "NREL", logo: asset("/logos/nrel.png"), href: "https://www.nlr.gov" },
   { name: "SGH", logo: asset("/logos/sgh.png"), href: "https://www.sgh.com" },
   { name: "Vatn Systems", logo: asset("/logos/vatn.png"), href: "https://www.vatn.com/" },
 ];
@@ -103,11 +102,26 @@ const PARTNERS = [
 // breaks rather than wherever the box happens to wrap.
 //
 // A second sponsor is one more entry in this list. The row wraps by itself.
+//
+// 2026-12-17: DOE and NLR added (both pay AEE; logo use approved). DOE sits
+// in the middle on purpose. NLR left the partner marquee above when it moved
+// here, so it is not shown twice. The NLR mark sits on a white disc because
+// its navy peak disappears against the dark section.
 const SPONSORS = [
   {
     name: ["The Metropolitan Water District", "of Southern California"],
     seal: asset("/logos/mwd-seal.webp"),
     href: "https://www.mwdh2o.com/",
+  },
+  {
+    name: ["U.S. Department", "of Energy"],
+    seal: asset("/logos/doe-seal.png"),
+    href: "https://www.energy.gov/",
+  },
+  {
+    name: ["National Laboratory", "of the Rockies"],
+    seal: asset("/logos/nlr-seal.png"),
+    href: "https://www.nlr.gov/",
   },
 ];
 
@@ -192,7 +206,7 @@ const PLACEHOLDER_AVATAR = asset("/eboard/placeholder-avatar.svg");
 // Photos live in public/eboard/. Every name below has a file there
 // already; if you add someone, add their photo too or the card renders
 // with a broken image.
-const BOARD = [
+export const BOARD = [
   { n: "Alex Bartolomei", r: "President", img: asset("/eboard/alexbartolomei.webp"), li: "https://www.linkedin.com/in/alexbartolomei/", ig: "https://www.instagram.com/alexbartolomei/" },
   { n: "David Moseley", r: "Vice President", img: asset("/eboard/davidmoseley.webp"), li: "https://www.linkedin.com/in/davidmmoseley/", ig: "https://www.instagram.com/downtowndave004/" },
   { n: "Alex Geschwill", r: "Executive Coordinator", img: asset("/eboard/alexgeschwill.webp"), li: "https://www.linkedin.com/in/alexandra-geschwill/", ig: "https://www.instagram.com/alex_geschwill/" },
@@ -443,7 +457,11 @@ const HERO_VIDEO = null;
 const HERO_INTERVAL_MS = 6000;
 
 function HeroBackground() {
-  const [active, setActive] = useState(0);
+  // `prev` stays fully opaque underneath while `active` fades in on top
+  // (2026-12-17, "smoother transition between photos"). Fading one out
+  // while the other fades in dipped to dark halfway through.
+  const [{ active, prev }, setSlides] = useState({ active: 0, prev: -1 });
+  const go = (next) => setSlides((s) => (next === s.active ? s : { active: next, prev: s.active }));
   const [paused, setPaused] = useState(false);
   // Reduced motion (2026-12-17): it used to stop the slideshow outright,
   // which on Windows with "Animation effects" off meant no slideshow at
@@ -457,7 +475,10 @@ function HeroBackground() {
     let timer = null;
     const start = () => {
       clearInterval(timer);
-      timer = setInterval(() => setActive((i) => (i + 1) % HERO_SLIDES.length), HERO_INTERVAL_MS);
+      timer = setInterval(
+        () => setSlides((s) => ({ active: (s.active + 1) % HERO_SLIDES.length, prev: s.active })),
+        HERO_INTERVAL_MS,
+      );
     };
     const onVis = () => (document.hidden ? clearInterval(timer) : start());
     start();
@@ -488,7 +509,7 @@ function HeroBackground() {
         {HERO_SLIDES.map((slide, i) => (
           <img
             key={slide.src}
-            className={`hero-slide${i === active ? " is-active" : ""}${reduceMotion ? " no-fade" : ""}`}
+            className={`hero-slide${i === active ? " is-active" : ""}${i === prev ? " is-prev" : ""}${reduceMotion ? " no-fade" : ""}`}
             src={asset(slide.src)}
             style={slide.pos ? { objectPosition: slide.pos } : undefined}
             alt=""
@@ -506,7 +527,7 @@ function HeroBackground() {
               className={`hero-dot${i === active ? " is-active" : ""}`}
               aria-label={`Photo ${i + 1} of ${HERO_SLIDES.length}`}
               aria-current={i === active ? "true" : undefined}
-              onClick={() => setActive(i)}
+              onClick={() => go(i)}
             />
           ))}
           <button
@@ -677,6 +698,11 @@ function DesignTeams() {
             >
               <img className="bg" src={team.img} alt={team.title} />
               <div className="grad" />
+              {/* National vs campus/local, on every card (board meeting
+                  2026-12-17). Same wording as the team page's Level fact. */}
+              <span className={`dt-level${team.national ? " is-national" : ""}`}>
+                {team.national ? "National" : "Campus & local"}
+              </span>
               {/* Two labels, one shown at a time (see .tt-short in
                   Home.css): seven cards in a row leave a closed card too
                   narrow for words like COMPETITION below ~1366px, so
@@ -1413,6 +1439,7 @@ export function Footer({ showNewsletterSignup = true }) {
             <Link to="/about">About</Link>
             <a href={`${import.meta.env.BASE_URL}#board`}>Board</a>
             <a href={`${import.meta.env.BASE_URL}#news`}>News</a>
+            <a href="https://uscpolicy.com" target="_blank" rel="noopener noreferrer">Policy Consortium</a>
             <Link to="/contact">Contact</Link>
           </nav>
           <nav className="fcol" aria-label="Design teams">

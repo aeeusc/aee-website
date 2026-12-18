@@ -238,8 +238,9 @@
 }
 /* Slideshow (2026-12-17): the photos are stacked and cross-fade. No zoom. */
 .hero-slide, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero-slide { opacity: 0; transition: opacity 1.4s ease; }
-.hero-slide.is-active { opacity: 1; }
+.hero-slide { opacity: 0; z-index: 0; transition: opacity 1.8s cubic-bezier(.4, 0, .2, 1); }
+.hero-slide.is-prev { opacity: 1; z-index: 1; transition: none; }
+.hero-slide.is-active { opacity: 1; z-index: 2; }
 .hero-slide.no-fade { transition: none; }
 /* Slide dots + pause (2026-12-17), bottom right of the hero. */
 .hero-dots {
@@ -622,6 +623,20 @@
    marquee, so the two rows read as one block with two tiers. */
 .sponsors { margin-top: 56px; padding: 0 24px; }
 .sponsor-row { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+/* Three sponsors (2026-12-17): one row of equal cards on a wide screen so
+   DOE stays in the middle; below that they stack, which keeps the order. */
+@media (min-width: 1000px) {
+  .sponsor-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; margin-left: auto; margin-right: auto; }
+  .sponsor-card { gap: 16px; padding: 16px 16px 16px 14px; }
+  .sponsor-seal { width: 72px; height: 72px; }
+  .sponsor-name { flex: 1 1 auto; min-width: 0; font-size: 16px; }
+  .sponsor-go { margin-left: 0; }
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  .sponsor-row { flex-direction: column; align-items: center; }
+  .sponsor-card { width: 100%; max-width: 460px; }
+  .sponsor-name { flex: 1 1 auto; }
+}
 .sponsor-card {
   display: flex; align-items: center; gap: 22px;
   padding: 18px 22px 18px 18px;
@@ -978,3 +993,16 @@ footer { overflow-x: clip; }
   .teams { padding-bottom: 48px; }
   .board { padding-top: 56px; padding-bottom: 72px; }
 }
+
+/* National / campus label on each design-team card (2026-12-17). */
+.dt-level {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  padding: 5px 10px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  background: rgba(24, 32, 50, .72); color: rgba(255,255,255,.9);
+  border: 1px solid rgba(255,255,255,.22);
+  transition: opacity .25s ease .5s;
+}
+.dt-level.is-national { background: var(--white, #fff); color: var(--navy-950, #0b1430); border-color: transparent; }
+.dt-grid.has-open .dt-card:not(.open) .dt-level { opacity: 0; transition: opacity .18s ease; }
+@media (max-width: 700px) { .dt-level { top: 10px; left: 10px; font-size: 9.5px; padding: 4px 8px; } }

@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react';
 import { TEAMS } from '../data/teams';
 import { PRESS, pressNewestFirst, pressTeams, formatPressDate } from '../data/press';
-import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_TEAMS } from '../data/policy';
+import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_NAME, POLICY_SITE, POLICY_TEAMS, POLICY_TRACKS, SPEAKERS } from '../data/policy';
 import { getInstagramPosts } from '../lib/api';
 import PressCard from '../components/PressCard';
 import InstagramPost from '../components/InstagramPost';
@@ -17,68 +17,61 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 
 // ─── Policy Consortium ──────────────────────────────────────────────────────
 
-export function PolicyConsortium({ teams = POLICY_TEAMS, intro = POLICY_INTRO }) {
-  if ((!teams || teams.length === 0) && SHOW_PLACEHOLDERS) {
-    return (
-      <section className="hs-section policy" id="policy">
-        <div className="hs-inner">
-          <div className="label">POLICY CONSORTIUM</div>
-          <p className="hs-intro">{intro || "One line on what the Policy Consortium does goes here (src/data/policy.js)."}</p>
-          <div className="policy-grid">
-            {[1, 2, 3].map((n) => (
-              <article className="policy-card" key={n}>
-                <Placeholder label={`Policy team ${n} photo`} style={{ borderRadius: 0, border: 0 }} />
-                <div className="policy-body">
-                  <h3 className="policy-name">Policy team {n}</h3>
-                  <p className="policy-focus">Team name, one or two sentences on what it works on, and its lead.</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="hs-foot">
+export function PolicyConsortium({ teams = POLICY_TEAMS }) {
+  const site = POLICY_SITE.replace(/^https?:\/\//, '');
+  const showTeams = teams.length > 0 || SHOW_PLACEHOLDERS;
+  return (
+    <section className="policy-band" id="policy" aria-labelledby="policy-title">
+      <div className="policy-inner">
+        <div className="policy-head">
+          <div className="label">POLICY</div>
+          <h2 className="policy-title" id="policy-title">{POLICY_NAME}</h2>
+          <p className="policy-intro">{POLICY_INTRO}</p>
+          <a className="pill policy-cta" href={POLICY_SITE} target="_blank" rel="noopener noreferrer">
+            Visit {site} <span aria-hidden="true">→</span>
+          </a>
+          <p className="policy-contact">
             {POLICY_DIRECTOR.title}: <a href={`mailto:${POLICY_DIRECTOR.email}`}>{POLICY_DIRECTOR.name}</a>
           </p>
         </div>
-      </section>
-    );
-  }
-  if (!teams || teams.length === 0) return null;
-  return (
-    <section className="hs-section policy" id="policy">
-      <div className="hs-inner">
-        <div className="label">POLICY CONSORTIUM</div>
-        {intro && <p className="hs-intro">{intro}</p>}
-        <div className="policy-grid">
-          {teams.map((t) => (
-            <article className="policy-card" key={t.key}>
-              {t.img && <img className="policy-img" src={asset(t.img)} alt="" loading="lazy" />}
-              <div className="policy-body">
-                <h3 className="policy-name">{t.name}</h3>
-                {t.focus && <p className="policy-focus">{t.focus}</p>}
-                {t.lead && (
-                  <div className="policy-lead">
-                    {t.lead.email
-                      ? <a href={`mailto:${t.lead.email}`}>{t.lead.name}</a>
-                      : t.lead.name}
-                  </div>
-                )}
-                {t.links && t.links.length > 0 && (
-                  <ul className="policy-links">
-                    {t.links.map((l) => (
-                      <li key={l.href}>
-                        <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </article>
+
+        <div className="policy-side">
+          <div className="policy-sub">Speakers we have hosted</div>
+          <ul className="policy-speakers">
+            {SPEAKERS.map((sp) => (
+              <li key={sp.name}>
+                {sp.img
+                  ? <img className="policy-face" src={asset(sp.img)} alt="" loading="lazy" />
+                  : <span className="policy-face policy-initials" aria-hidden="true">{sp.name.split(' ').map((w) => w[0]).join('')}</span>}
+                <span>
+                  <span className="policy-sp-name">{sp.name}</span>
+                  <span className="policy-sp-role">{sp.role}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="policy-sub">Tracks</div>
+          <ul className="policy-tracks">
+            {POLICY_TRACKS.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      {showTeams && (
+        <div className="policy-inner policy-teams">
+          {(teams.length ? teams : [1, 2, 3].map((n) => ({ key: `ph${n}`, name: `Policy team ${n}`, focus: 'One sentence on what the team works on.', ph: true }))).map((t) => (
+            <a className="policy-card" key={t.key} href={t.href || POLICY_SITE} target="_blank" rel="noopener noreferrer">
+              {t.img
+                ? <img className="policy-img" src={asset(t.img)} alt="" loading="lazy" />
+                : t.ph && <Placeholder label={`${t.name} photo`} style={{ borderRadius: 0, border: 0 }} />}
+              <span className="policy-body">
+                <span className="policy-name">{t.name}</span>
+                {t.focus && <span className="policy-focus">{t.focus}</span>}
+              </span>
+            </a>
           ))}
         </div>
-        <p className="hs-foot">
-          {POLICY_DIRECTOR.title}: <a href={`mailto:${POLICY_DIRECTOR.email}`}>{POLICY_DIRECTOR.name}</a>
-        </p>
-      </div>
+      )}
     </section>
   );
 }

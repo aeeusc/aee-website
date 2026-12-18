@@ -8,16 +8,6 @@
 .hs-more { margin-top: 28px; padding: 12px 24px; font-size: 14px; }
 
 /* Policy */
-.policy-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.policy-card { border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.02); }
-.policy-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.policy-body { padding: 20px 22px 22px; }
-.policy-name { margin: 0; font-family: 'League Spartan', 'Libre Franklin', system-ui, sans-serif; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
-.policy-focus { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--slate-light, #C6E4FF); }
-.policy-lead { margin-top: 14px; font-size: 13.5px; color: var(--slate, #8A96AD); }
-.policy-lead a { color: var(--white, #fff); }
-.policy-links { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
-.policy-links a { color: var(--slate-light, #C6E4FF); }
 
 /* Press: newest item large on the left, the next three stacked beside it. */
 .press-layout { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -85,4 +75,46 @@
   }
   .latest-row::-webkit-scrollbar { display: none; }
   .latest-item { flex: 0 0 82%; max-width: 340px; scroll-snap-align: start; }
+}
+
+/* ---------- AEE Policy Consortium band (reworked 2026-12-17) ----------
+   Bigger than the other sections on purpose, and laid out differently from
+   the design-team accordion: a two-column band, name and link on the left,
+   speakers and tracks on the right. Everything links out to uscpolicy.com. */
+.policy-band {
+  padding: 96px 40px;
+  background:
+    radial-gradient(1200px 500px at 85% 0%, rgba(198,228,255,.08), transparent 60%),
+    color-mix(in srgb, var(--aee-nearblack, #182032) 92%, #ffffff);
+  border-top: 1px solid var(--line, rgba(255,255,255,.14));
+  border-bottom: 1px solid var(--line, rgba(255,255,255,.14));
+}
+.policy-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+.policy-title { margin: 14px 0 0; font-family: 'League Spartan', 'Libre Franklin', system-ui, sans-serif; font-size: clamp(38px, 5vw, 64px); font-weight: 600; line-height: 1.02; letter-spacing: -.02em; }
+.policy-intro { margin: 20px 0 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: var(--slate-light, #C6E4FF); }
+.policy-cta { margin-top: 28px; }
+.policy-contact { margin: 22px 0 0; font-size: 14px; color: var(--slate, #8A96AD); }
+.policy-contact a { color: var(--white, #fff); }
+.policy-sub { font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--slate, #8A96AD); margin: 0 0 14px; }
+.policy-sub + .policy-speakers { margin-top: 0; }
+.policy-speakers { list-style: none; margin: 0 0 34px; padding: 0; display: grid; gap: 12px; }
+.policy-speakers li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 14px; background: rgba(255,255,255,.02); }
+.policy-face { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.policy-initials { display: flex; align-items: center; justify-content: center; background: rgba(198,228,255,.12); color: var(--slate-light, #C6E4FF); font-weight: 700; font-size: 16px; letter-spacing: .04em; }
+.policy-sp-name { display: block; font-weight: 600; font-size: 16.5px; }
+.policy-sp-role { display: block; margin-top: 2px; font-size: 14px; color: var(--slate-light, #C6E4FF); }
+.policy-tracks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.policy-tracks li { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line, rgba(255,255,255,.14)); font-size: 14px; }
+.policy-teams { margin-top: 56px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.policy-card { display: block; border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.02); color: inherit; text-decoration: none; transition: border-color .25s, transform .25s; }
+.policy-card:hover { border-color: rgba(255,255,255,.45); transform: translateY(-3px); }
+.policy-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.policy-body { display: block; padding: 18px 20px 20px; }
+.policy-name { display: block; font-family: 'League Spartan', 'Libre Franklin', system-ui, sans-serif; font-size: 20px; font-weight: 600; }
+.policy-focus { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--slate-light, #C6E4FF); }
+@media (max-width: 900px) {
+  .policy-band { padding: 64px 20px; }
+  .policy-inner { grid-template-columns: 1fr; gap: 40px; }
+  .policy-intro { font-size: 16.5px; }
+  .policy-teams { margin-top: 40px; }
 }

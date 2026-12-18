@@ -130,19 +130,16 @@ export default function Team() {
               </span>
             </a>
           )}
-          {/* Test builds only: how a DOE national team would carry the
-              Department's logo. The real site shows nothing here until DOE
-              grants permission (energy.gov requires a request for any
-              non-federal use). The image file is added to the preview
-              build only; it is not in public/. */}
-          {SHOW_PLACEHOLDERS && !team.org && team.national && (
-            <div className="team-org team-org-preview">
+          {/* DOE runs (and sponsors) every national competition AEE enters;
+              logo use approved 2026-12-17. A team with its own `org` shows
+              that instead. */}
+          {!team.org && team.national && (
+            <a className="team-org team-org-doe" href="https://www.energy.gov/" target="_blank" rel="noopener noreferrer">
               <span className="team-org-label">Competition by</span>
               <span className="team-org-plate" style={{ background: '#fff' }}>
-                <img src={asset('/preview-only/doe-logo.png')} alt="U.S. Department of Energy" />
+                <img src={asset('/logos/doe-wordmark.png')} alt="U.S. Department of Energy" />
               </span>
-              <span className="team-org-note">Preview only · pending DOE permission</span>
-            </div>
+            </a>
           )}
         </div>
       </header>

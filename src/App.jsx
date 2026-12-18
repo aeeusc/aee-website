@@ -82,9 +82,11 @@ function ScrollToTop() {
   return null
 }
 
-function App() {
+// The routes on their own, so the build-time prerender (src/entry-server.jsx)
+// can render them inside a StaticRouter. App wraps them in the real router.
+export function AppRoutes() {
   return (
-    <BrowserRouter basename={basename}>
+    <>
       {/* ConfirmProvider added 2026-08-16 — wraps the whole app so
           useConfirm() (see components/ConfirmDialog.jsx) works from any
           page without each one setting up its own modal. Replaces
@@ -154,6 +156,14 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       </ConfirmProvider>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter basename={basename}>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

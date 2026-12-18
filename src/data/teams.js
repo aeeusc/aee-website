@@ -258,13 +258,14 @@ export const TEAMS = [
     desc: 'Instead of looking at new energy sources and devices, our goal is to figure out what to do when old energy technology needs to be retired. Currently, most wind turbine blades go straight to landfills, but a lot of the material is still in good condition to be reused, so we are looking at how to make the recycling process cheap enough that the industry will favor recycling over landfills. We will be achieving this goal primarily by looking into research papers already written to make sure our concept is feasible and by reaching out to energy companies for consultation to make sure our solution is actually meeting industry needs.',
     working: 'We are working on finding ways to recycle old wind turbine blades. Our plan is to investigate shredding the blades into fiberglass shards while reducing the amount of dust and other byproducts released from the shredding process. Then, the fiberglass shards can be used to improve the mechanical properties of concrete. Our priority is to make the process efficient and cheap.',
     competition: 'First season · Phase 1 submitted December 2026',
-    // Phase 1 was submitted December 3, 2026. NLR announced Phase 2
-    // selections on December 15; whether USC advanced is not on the site
-    // yet. If it did, this is the next date. If not, replace or remove.
+    // Phase 1 was submitted December 3, 2026. NLR's December 15 list of
+    // the 14 Phase 2 teams does not include USC; Phase 1 teams are invited
+    // to the midyear event to learn alongside them. Kev to confirm.
     next: {
-      name: 'T-ReX midyear event (Phase 2)',
+      name: 'T-ReX midyear event',
       where: 'NLR Flatirons Campus, Colorado',
       when: 'January 6-7, 2027',
+      note: 'Open to all Phase 1 teams.',
     },
     onHomepage: true,
     national: true,
