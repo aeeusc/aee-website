@@ -40,10 +40,10 @@ export const SPEAKERS = [
   // Portraits are cropped from AEE's own event photos (Drive, 2026-12-18).
   // Moniz and Tanaka have none yet: their cards show initials until a
   // photo from those events is added.
-  { name: 'Tom Steyer', role: 'Climate activist, business leader, philanthropist', img: '/speakers/steyer-portrait.jpg', event: 'Fireside chat, October 12, 2026' },
-  { name: 'Ernest Moniz', role: '13th U.S. Secretary of Energy', img: '', event: 'November 16, 2026' },
-  { name: 'Nobuo Tanaka', role: 'Former Executive Director, International Energy Agency', img: '', event: 'November 9, 2026' },
-  { name: 'Claudine Schneider', role: 'Former U.S. Representative, Rhode Island', img: '/speakers/schneider-portrait.jpg', event: 'October 5, 2026' },
+  { name: 'Tom Steyer', role: 'Climate activist, business leader, philanthropist', img: '/speakers/steyer-portrait.jpg', event: 'Oct 12, 2026' },
+  { name: 'Ernest Moniz', role: '13th U.S. Secretary of Energy', img: '', event: 'Nov 16, 2026' },
+  { name: 'Nobuo Tanaka', role: 'Former Executive Director, International Energy Agency', img: '', event: 'Nov 9, 2026' },
+  { name: 'Claudine Schneider', role: 'Former U.S. Representative, Rhode Island', img: '/speakers/schneider-portrait.jpg', event: 'Oct 5, 2026' },
 ];
 
 export const POLICY_TEAMS = [];
