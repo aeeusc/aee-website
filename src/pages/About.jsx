@@ -405,8 +405,8 @@ export default function About() {
               repeated them, to one short paragraph and a photo. */}
           <div className="about-origin-split">
             <p className="about-lead">
-              Founded by <strong>Mitchell Kirby&nbsp;'26</strong> as the hub for energy at USC:
-              engineering, technology and policy, for every major. Part of USC Viterbi's Sonny
+              Founded by <strong>Mitchell Kirby&nbsp;'26</strong> as the hub for energy at USC.
+              Engineering, technology and policy, open to every major. Part of USC Viterbi's Sonny
               Astani Department of Civil and Environmental Engineering.
             </p>
             <img className="about-photo" src={asset("/photos/general-meeting-group.jpg")} alt="AEE members at a general meeting" loading="lazy" />
@@ -505,7 +505,7 @@ export default function About() {
                         anything." */}
                     {t.awards.length === 0 && t.next && (
                       <li className="about-result-pending">
-                        First season. Next up: {t.next.name}
+                        First season. Next is {t.next.name}
                         {t.next.when && <span className="about-result-note">{t.next.when}</span>}
                       </li>
                     )}

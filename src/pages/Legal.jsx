@@ -140,7 +140,7 @@ function Privacy() {
 
       <h2 style={styles.h2}>Information you give us</h2>
       <p style={styles.p}><strong>Member accounts.</strong> Accounts are created for you by a
-        board member; there is no public signup. An account holds your first and last name, a
+        board member. There is no public signup. An account holds your first and last name, a
         username generated from them, your <em>@usc.edu</em> address, optionally a personal
         email address, and your password stored as a one-way hash.</p>
       <p style={styles.p}><strong>Your profile.</strong> Anything you choose to add in the
@@ -178,7 +178,7 @@ function Privacy() {
       <p style={styles.p}>We set two, and both are necessary for the site to work. Neither is
         used for tracking or advertising.</p>
       <ul style={styles.ul}>
-        <li><strong>connect.sid:</strong> keeps you logged in. If you choose "Keep me signed in" it lasts up to 90 days from when you logged in; otherwise it ends when you close the browser.</li>
+        <li><strong>connect.sid:</strong> keeps you logged in. If you choose "Keep me signed in" it lasts up to 90 days from when you logged in. Otherwise it ends when you close the browser.</li>
         <li><strong>aee_td:</strong> set only if you tick "remember this device" when entering
           your login code, so that browser can skip the code next time. Expires after 90 days,
           and you can clear it at any time under Settings on your Profile page.</li>
@@ -206,7 +206,7 @@ function Privacy() {
         <li><strong>GitHub Pages:</strong> serves the website itself.</li>
         <li><strong>Resend:</strong> delivers our email: newsletters, login codes, and form submissions.</li>
         <li><strong>YouTube (Google):</strong> some team pages show a video. Your browser loads its preview image from YouTube, and the player itself (from youtube-nocookie.com) only when you press play.</li>
-        <li><strong>Instagram (Meta):</strong> the homepage shows our latest Instagram posts. Our server fetches them; your browser loads the pictures from Instagram's servers.</li>
+        <li><strong>Instagram (Meta):</strong> the homepage shows our latest Instagram posts. Our server fetches them, and your browser loads the pictures from Instagram's servers.</li>
         <li><strong>Anthropic:</strong> if a board member uses the "draft with AI" tool in our newsletter builder, the description they type is sent to Anthropic's API to generate a draft. It is used only to produce that draft.</li>
       </ul>
 
@@ -287,7 +287,7 @@ function Terms() {
 
       <h2 style={styles.h2}>Member accounts</h2>
       <p style={styles.p}>
-        Accounts are created by a board member; there is no public signup. Every login requires
+        Accounts are created by a board member. There is no public signup. Every login requires
         both your password and a code emailed to you.
       </p>
       <p style={styles.p}>

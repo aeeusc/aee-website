@@ -924,7 +924,7 @@ function BlockEditor({ block, index, total, selected, onSelect, onChange, onRemo
             className="nb-input"
             value={block.alt}
             onChange={(e) => onChange({ alt: e.target.value })}
-            placeholder="Alt text — describes the image for screen readers"
+            placeholder="Alt text (describes the image for screen readers)"
           />
           <input
             type="url"

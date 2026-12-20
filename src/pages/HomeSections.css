@@ -82,15 +82,16 @@
    the design-team accordion: a two-column band, name and link on the left,
    speakers and tracks on the right. Everything links out to uscpolicy.com. */
 .policy-band {
-  padding: 96px 40px;
+  /* 2026-12-20: no hard edge or grey slab any more. The section sits on
+     the page colour and a faint glow fades in and out, so scrolling from
+     Design Teams flows instead of jumping into a new block. */
+  padding: 72px 40px 104px;
   background:
-    radial-gradient(1200px 500px at 85% 0%, rgba(198,228,255,.08), transparent 60%),
-    color-mix(in srgb, var(--aee-nearblack, #182032) 92%, #ffffff);
-  border-top: 1px solid var(--line, rgba(255,255,255,.14));
-  border-bottom: 1px solid var(--line, rgba(255,255,255,.14));
+    radial-gradient(900px 420px at 80% 30%, rgba(94,141,255,.10), transparent 65%),
+    linear-gradient(180deg, transparent 0%, rgba(198,228,255,.035) 35%, rgba(198,228,255,.035) 70%, transparent 100%);
 }
 .policy-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
-.policy-title { margin: 14px 0 0; font-family: 'League Spartan', 'Libre Franklin', system-ui, sans-serif; font-size: clamp(38px, 5vw, 64px); font-weight: 600; line-height: 1.02; letter-spacing: -.02em; }
+.policy-title { margin: 14px 0 0; font-family: 'League Spartan', 'Libre Franklin', system-ui, sans-serif; font-size: clamp(34px, 4vw, 52px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
 .policy-intro { margin: 20px 0 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: var(--slate-light, #C6E4FF); }
 .policy-cta { margin-top: 28px; }
 .policy-contact { margin: 22px 0 0; font-size: 14px; color: var(--slate, #8A96AD); }
@@ -113,11 +114,11 @@
 .policy-name { display: block; font-family: 'League Spartan', 'Libre Franklin', system-ui, sans-serif; font-size: 20px; font-weight: 600; }
 .policy-focus { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--slate-light, #C6E4FF); }
 @media (max-width: 900px) {
-  .policy-band { padding: 64px 20px; }
+  .policy-band { padding: 48px 20px 72px; }
   .policy-inner { grid-template-columns: 1fr; gap: 40px; }
   .policy-intro { font-size: 16.5px; }
   .policy-teams { margin-top: 40px; }
 }
 .policy-photo { margin: 32px 0 0; }
-.policy-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; border-radius: 16px; }
+.policy-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 75%; border-radius: 16px; }
 .policy-photo figcaption { margin-top: 8px; font-size: 13px; color: var(--slate, #8A96AD); }

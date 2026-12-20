@@ -22,7 +22,7 @@ export const POLICY_DIRECTOR = {
 };
 
 export const POLICY_INTRO =
-  'Student-run energy and infrastructure policy at USC: policy teams, speakers, and the Policy Consortium summit.';
+  'Student-run energy and infrastructure policy at USC, with policy teams, speakers, and the Policy Consortium summit.';
 
 // The summit's tracks, as listed on uscpolicy.com (September 2026).
 export const POLICY_TRACKS = [

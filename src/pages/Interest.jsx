@@ -257,7 +257,7 @@ export default function Interest() {
         {/* Direct contacts (2026-12-17). Sam Gold is also copied on every
             form submission (FORM_CC_EMAILS on the backend). */}
         <div className="pf-direct">
-          <p className="pf-direct-title">If you would like to email someone directly:</p>
+          <p className="pf-direct-title">Or email someone directly</p>
           <ul className="pf-direct-list">
             {DIRECT_CONTACTS.map((c) => (
               <li key={c.email}>

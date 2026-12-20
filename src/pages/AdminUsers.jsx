@@ -355,17 +355,16 @@ function toDateInput(value) {
       <div className="admin-users-body">
         <h1 className="admin-users-title">Manage Accounts</h1>
         <p className="admin-users-sub">
-          Edit any of a member's details: name, title, team, emails, social links, personal
-          website, join date, or profile picture; reset a locked-out password; deactivate or
-          reactivate an account; show or hide them on the org chart; or change admin access.
+          Edit a member's details, reset a locked-out password, turn an account off or back on,
+          show or hide someone on the org chart, or change admin access.
         </p>
 
         {resetResult && (
           <div className="admin-users-reset-banner">
             <div>
               Password reset for <strong>{resetResult.username}</strong>. Give this temporary password
-              to them now; it won't be shown again, works for 14 days, and they choose their own
-              at their next login:
+              to them now. It won't be shown again, works for 14 days, and they choose their own
+              at their next login.
               <div className="admin-users-reset-password">{resetResult.generatedPassword}</div>
             </div>
             <button type="button" className="admin-users-dismiss" onClick={() => setResetResult(null)}>

@@ -655,7 +655,7 @@ function NewsletterPreference() {
           </label>
           <p className="profile-newsletter-pref-note">
             {subscribed
-              ? <>Newsletters go to <strong>{email}</strong>. Uncheck to stop receiving them — you'll still see every newsletter in the portal.</>
+              ? <>Newsletters go to <strong>{email}</strong>. Uncheck to stop receiving them. You'll still see every newsletter in the portal.</>
               : <>You won't get newsletter emails{email ? <> at <strong>{email}</strong></> : null}. You can still read them anytime in the portal.</>}
           </p>
         </>

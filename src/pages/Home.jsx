@@ -449,10 +449,13 @@ const HERO_SLIDES = [
   // Real AEE photos from Bart's "Hero Banner Options" folder in Drive
   // (2026-12-18), replacing the stock energy images. `pos` is the CSS
   // object-position, so faces stay in frame on a phone's tall crop.
-  { src: "/photos/competition-crowd.jpg", pos: "50% 35%" },   // MECC win, national finals
-  { src: "/photos/games-week-group.jpg", pos: "50% 60%" },    // USC Games Week
-  { src: "/photos/mecc-champions-team.jpg", pos: "50% 45%" }, // MECC national champions
-  { src: "/photos/steyer-group.jpg", pos: "60% 40%" },        // Tom Steyer fireside chat
+  // Text sits bottom-left (2026-12-20), so each `pos` keeps the faces in
+  // the upper, right part of the frame. The Steyer group photo was dropped:
+  // the only copy is upscaled and looked soft at full width.
+  { src: "/photos/competition-crowd.jpg", pos: "60% 22%" },   // MECC win, national finals
+  { src: "/photos/games-week-group.jpg", pos: "50% 62%" },    // USC Games Week
+  { src: "/photos/mecc-champions-team.jpg", pos: "50% 30%" }, // MECC national champions
+  { src: "/photos/general-meeting-group.jpg", pos: "50% 64%" }, // General meeting
 ]
 // marine.jpg was dropped from the hero 2026-12-17: it is nearly the same
 // wave as hero-wave.jpg, so the first change looked like no change.
@@ -559,8 +562,8 @@ function Hero() {
       <div className="hero-content">
         <h1>The Hub For<br />Energy At USC.</h1>
         <p className="hero-sub">
-          USC's hub for energy and sustainability: nationally competing design teams,
-          real policy work, and a launchpad for clean-energy careers.
+          Nationally competing design teams, real policy work, and a launchpad
+          for clean-energy careers.
         </p>
       </div>
       <div className="hero-bottom">
