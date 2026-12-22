@@ -113,6 +113,9 @@ export const TEAMS = [
     },
     onHomepage: true,
     national: true,
+    // honor (2026-12-22): shown as the card badge (with the DOE seal) and
+    // as a banner on the team page.
+    honor: { label: 'National Champions', detail: '2026 Marine Energy Collegiate Competition, U.S. Department of Energy' },
     awards: [
       { name: 'First place overall', note: 'National champions' },
       { name: 'Best Quick Pitch' },
@@ -142,6 +145,7 @@ export const TEAMS = [
     },
     onHomepage: true,
     national: true,
+    honor: { label: '2nd at Nationals', detail: 'Project Development, U.S. Department of Energy competition' },
     awards: [
       { name: 'Second place, Project Development' },
       { name: 'Best Poster' },

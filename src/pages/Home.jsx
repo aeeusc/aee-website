@@ -452,7 +452,9 @@ const HERO_SLIDES = [
   // Text sits bottom-left (2026-12-20), so each `pos` keeps the faces in
   // the upper, right part of the frame. The Steyer group photo was dropped:
   // the only copy is upscaled and looked soft at full width.
-  { src: "/photos/competition-crowd.jpg", pos: "60% 22%" },   // MECC win, national finals
+  // Slide 1 swapped 2026-12-22 (Kev): the competition crowd shot caught
+  // a board member mid-word. HCC team at nationals, Green Bay.
+  { src: "/photos/hcc-team-green-bay.jpg", pos: "50% 42%" },
   { src: "/photos/games-week-group.jpg", pos: "50% 62%" },    // USC Games Week
   { src: "/photos/mecc-champions-team.jpg", pos: "50% 30%" }, // MECC national champions
   { src: "/photos/general-meeting-group.jpg", pos: "50% 64%" }, // General meeting
@@ -706,9 +708,16 @@ function DesignTeams() {
               <div className="grad" />
               {/* National vs campus/local, on every card (board meeting
                   2026-12-17). Same wording as the team page's Level fact. */}
-              <span className={`dt-level${team.national ? " is-national" : ""}`}>
-                {team.national ? "National" : "Campus & local"}
-              </span>
+              {team.honor ? (
+                <span className="dt-level is-national is-honor">
+                  <img src={asset("/logos/doe-seal.png")} alt="" aria-hidden="true" />
+                  {team.honor.label}
+                </span>
+              ) : (
+                <span className={`dt-level${team.national ? " is-national" : ""}`}>
+                  {team.national ? "National" : "Campus & local"}
+                </span>
+              )}
               {/* Two labels, one shown at a time (see .tt-short in
                   Home.css): seven cards in a row leave a closed card too
                   narrow for words like COMPETITION below ~1366px, so

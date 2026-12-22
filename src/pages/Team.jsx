@@ -26,13 +26,14 @@
 // and ShadeLA have press. Each of those is a conditional block here
 // rather than a separate file, so a team gaining a photo, a result or a
 // write-up is a data edit and not a new component.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Nav, Footer } from './Home';
 import { TEAMS, teamBySlug } from '../data/teams';
 import { pressForTeam } from '../data/press';
 import PressCard from '../components/PressCard';
 import Placeholder, { SHOW_PLACEHOLDERS } from '../components/Placeholder';
+import Lightbox from '../components/Lightbox';
 import './Home.css';
 import './Team.css';
 
@@ -43,6 +44,9 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 export default function Team() {
   const { slug } = useParams();
   const team = teamBySlug(slug);
+  // Which gallery photo is open full size, or null (2026-12-22).
+  const [viewer, setViewer] = useState(null);
+  useEffect(() => { setViewer(null); }, [slug]);
 
   // A real browser tab title per team. Crawlers reading this site's
   // static index.html never see it (see the SEO comment there), but a
@@ -107,6 +111,12 @@ export default function Team() {
           <h1 className="team-title">{team.title}</h1>
           {team.tagline && team.tagline !== team.title && (
             <div className="team-where">{team.tagline}</div>
+          )}
+          {team.honor && (
+            <div className="team-honor">
+              <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />
+              <span><strong>{team.honor.label}</strong>{team.honor.detail && <span>{team.honor.detail}</span>}</span>
+            </div>
           )}
 
           {/* The mark of whoever ran the competition, when it was not us.
@@ -232,15 +242,21 @@ export default function Team() {
           <div className="team-wide">
             <div className="label">PHOTOS</div>
             <div className={`team-gallery count-${Math.min(team.photos.length, 5)}`}>
-              {team.photos.map((ph) => (
+              {team.photos.map((ph, i) => (
                 <figure className={`team-photo${ph.fit === 'contain' ? ' is-graphic' : ''}`} key={ph.src}>
-                  <img src={asset(ph.src)} alt={ph.alt || ''} loading="lazy" />
+                  <button type="button" className="team-photo-open" onClick={() => setViewer(i)} aria-label={`Open photo: ${ph.alt || 'team photo'}`}>
+                    <img src={asset(ph.src)} alt={ph.alt || ''} loading="lazy" />
+                  </button>
                   {ph.caption && <figcaption>{ph.caption}</figcaption>}
                 </figure>
               ))}
             </div>
           </div>
         </section>
+      )}
+
+      {viewer !== null && team.photos && (
+        <Lightbox photos={team.photos.map((p) => ({ ...p, src: asset(p.src) }))} index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />
       )}
 
       {/* Videos and articles about this team, newest first, from

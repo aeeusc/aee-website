@@ -105,7 +105,8 @@
 .policy-sp-name { display: block; font-weight: 600; font-size: 16.5px; }
 .policy-sp-role { display: block; margin-top: 2px; font-size: 14px; color: var(--slate-light, #C6E4FF); }
 .policy-tracks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.policy-tracks li { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line, rgba(255,255,255,.14)); font-size: 14px; }
+.policy-tracks li a { display: block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line, rgba(255,255,255,.14)); font-size: 14px; color: inherit; text-decoration: none; transition: background .2s, border-color .2s; }
+.policy-tracks li a:hover, .policy-tracks li a:focus-visible { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.4); }
 .policy-teams { margin-top: 56px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
 .policy-card { display: block; border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.02); color: inherit; text-decoration: none; transition: border-color .25s, transform .25s; }
 .policy-card:hover { border-color: rgba(255,255,255,.45); transform: translateY(-3px); }

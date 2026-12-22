@@ -509,3 +509,15 @@
 /* Social graphics (4:5) shown whole on a dark ground, not cropped. */
 .team-photo.is-graphic { background: #0f1626; }
 .team-photo.is-graphic img { object-fit: contain; }
+
+/* Gallery photos open full size (2026-12-22). */
+.team-photo-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.team-photo-open img { transition: transform .35s ease; }
+.team-photo-open:hover img, .team-photo-open:focus-visible img { transform: scale(1.03); }
+
+/* National honour banner in the hero (2026-12-22). */
+.team-honor { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 12px; margin: 18px 0 6px; padding: 8px 18px 8px 8px; border-radius: 999px;
+  background: linear-gradient(135deg, #f7d77a, #e8b64a); color: #1b1606; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.team-honor img { width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+.team-honor strong { display: block; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.team-honor span span { display: block; font-size: 12.5px; opacity: .8; }

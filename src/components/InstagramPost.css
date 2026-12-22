@@ -41,3 +41,8 @@
 }
 .igp-link { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--slate, #8A96AD); text-decoration: none; }
 .igp-link:hover { color: var(--white, #fff); text-decoration: underline; }
+
+/* Whole post is a link (2026-12-22). */
+.igp.is-clickable { cursor: pointer; }
+.igp.is-clickable:hover .igp-media img { transform: scale(1.02); }
+.igp .igp-media img { transition: transform .35s ease; }

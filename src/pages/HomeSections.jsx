@@ -56,7 +56,10 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
           </ul>
           <div className="policy-sub">Tracks</div>
           <ul className="policy-tracks">
-            {POLICY_TRACKS.map((t) => <li key={t}>{t}</li>)}
+            {/* Links to uscpolicy.com for now; a #tracks anchor per track later. */}
+            {POLICY_TRACKS.map((t) => (
+              <li key={t}><a href={POLICY_SITE} target="_blank" rel="noopener noreferrer">{t}</a></li>
+            ))}
           </ul>
         </div>
       </div>

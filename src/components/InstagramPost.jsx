@@ -106,8 +106,15 @@ export default function InstagramPost({ post }) {
     ? new Date(post.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
     : '';
 
+  // The whole post opens it on Instagram (2026-12-22), not only the small
+  // link. Arrows, dots and the sound button keep their own job.
+  const openPost = (e) => {
+    if (!post.permalink || e.target.closest('button')) return;
+    window.open(post.permalink, '_blank', 'noopener,noreferrer');
+  };
+
   return (
-    <article className="igp">
+    <article className="igp is-clickable" onClick={openPost}>
       <div
         className="igp-media"
         onTouchStart={many ? onTouchStart : undefined}
@@ -141,7 +148,7 @@ export default function InstagramPost({ post }) {
 
       <div className="igp-text">
         {post.caption && <p className="igp-caption">{post.caption}</p>}
-        <a className="igp-link" href={post.permalink} target="_blank" rel="noopener noreferrer">
+        <a className="igp-link" href={post.permalink} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
           {date ? `${date} · ` : ''}View on Instagram
         </a>
       </div>
