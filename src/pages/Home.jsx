@@ -704,7 +704,7 @@ function DesignTeams() {
               className={`dt-card${isOpen ? " open" : ""}${team.cardLight ? " dt-light" : ""}`}
               onClick={() => toggle(team.key)}
             >
-              <img className="bg" src={team.img} alt={team.title} />
+              <img className="bg" src={team.img} alt={team.title} style={team.cardPos ? { objectPosition: team.cardPos } : undefined} />
               <div className="grad" />
               {/* National vs campus/local, on every card (board meeting
                   2026-12-17). Same wording as the team page's Level fact. */}

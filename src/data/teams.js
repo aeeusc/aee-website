@@ -105,6 +105,7 @@ export const TEAMS = [
     title: 'Marine Energy Collegiate Competition Team',
     meta: 'U.S. DEPT. OF ENERGY · NATIONAL COMPETITION',
     img: '/images/marine.jpg',
+    cardImg: '/teams/marine-energy/d1.jpg', cardPos: '50% 35%', // people on the card (2026-12-22)
     blurb: 'We’re designing a modular Oscillating Water Column (OWC) that retrofits onto breakwater structures to provide clean, reliable electricity to ports for cold-ironing ships and reducing diesel emissions.',
     desc: 'Upon recognising that many marine energy solutions are based offshore, often require costly repairs, and take many years to be built, we’re prioritising accessibility, simplicity, and scalability in our solution. In the near future, we want to establish a strong product-market fit, design detailed CAD models and COMSOL simulations, and build and test different prototypes of our product. We’re operating as a start up, and our end goal is to take our idea to market. One day, we see our modular retrofittable OWCs powering ports and other near-shore and remote applications.',
     working: 'We’re designing a modular Oscillating Water Column (OWC) that retrofits onto breakwater structures to provide clean, reliable electricity to ports for cold-ironing ships and reducing diesel emissions. Currently, we’re targeting the Port of LA and Port of Long Beach, but we’re exploring different markets and applications for our modular, retrofittable OWC solution.',
@@ -138,6 +139,7 @@ export const TEAMS = [
     title: 'Clean Energy Workforce Competition Team',
     meta: 'U.S. DEPT. OF ENERGY · NATIONAL COMPETITION',
     img: '/images/wind.webp',
+    cardImg: '/teams/wind/1.jpg', cardPos: '78% 50%',
     blurb: 'Our goal is to design, build, and test a small-scale wind turbine prototype that demonstrates our skills in mechanical design, power electronics, and system controls. We will also apply project development principles to design a power system for a grid-edge data center.',
     desc: 'Through our participation in the Clean Energy Workforce Competition (CWC+), we aim to gain practical experience in clean energy technology, project development, finance, and community outreach while preparing for careers in the clean energy workforce. Our goal is to design, build, and test a small-scale wind turbine prototype that demonstrates our skills in mechanical design, power electronics, and system controls. We will also apply project development principles to design a power system for a grid-edge data center. By presenting our year-long work at a May 2027 competition event, we aim to demonstrate our technical knowledge, strengthen our teamwork, and develop practical solutions to clean energy challenges.',
     working: 'We are currently working on recruiting members from every major that has an interest in wind energy. We are in the preliminary planning stages of the competition.',
@@ -171,6 +173,7 @@ export const TEAMS = [
     title: 'Hydropower Collegiate Competition Team',
     meta: 'U.S. DEPT. OF ENERGY · NATIONAL COMPETITION',
     img: '/images/hydro.jpg',
+    cardImg: '/teams/hydropower/d1.jpg', cardPos: '45% 40%',
     blurb: 'As data centers become more commonplace and infrastructure struggles to keep up with the new demand, we found that working on a solution to aid the grid and its supply to these large data centers is our best course of action.',
     desc: 'We are aiming to create infrastructure that can be applied to a variety of small to medium sized data centers to ease power and water requirements from these data centers, allowing us to generate power that would otherwise be wasted. We will be using municipal water and/or existing reservoirs to supply water which we will generate power from as well as hold water from in an attempt to maintain an ecosystem friendly temperature while still using water for cooling.',
     detail: [
@@ -319,6 +322,7 @@ export const TEAMS = [
     tagline: 'Solar-powered shade on the LA River',
     meta: 'SHADELA \u00b7 LOS ANGELES \u00b7 DESIGN COMPETITION',
     img: '/images/shadela.jpg',
+    cardImg: '/teams/shade-zones/1.jpg', cardPos: '50% 35%',
     // The team's own words, from the form (replacing a description that
     // had been written from ShadeLA's site because none existed).
     desc: 'We are developing two shade structures along the LA River to provide quality shade to users of the trails along the riverfront. This project will provide equitable access to recreational and green space to the communities along the river.',
@@ -349,7 +353,7 @@ export const TEAMS = [
     onHomepage: true,
     // The artwork is mostly white, so the homepage card darkens it further
     // than the photographs to keep its title as readable as theirs.
-    cardLight: true,
+    cardLight: false, // card is a team photo now (2026-12-22), not the white cartoon
     // levelLabel (2026-12-22): replaces the National / Campus wording.
     levelLabel: 'LA 2028 Games',
     national: false,
