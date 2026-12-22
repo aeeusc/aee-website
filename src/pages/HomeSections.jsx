@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react';
 import { TEAMS } from '../data/teams';
 import { PRESS, pressNewestFirst, pressTeams, formatPressDate } from '../data/press';
-import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_NAME, POLICY_SITE, POLICY_TEAMS, POLICY_TRACKS, SPEAKERS } from '../data/policy';
+import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_NAME, POLICY_PHOTOS, POLICY_SITE, POLICY_TEAMS, POLICY_TRACKS, SPEAKERS } from '../data/policy';
 import { getInstagramPosts } from '../lib/api';
 import PressCard from '../components/PressCard';
 import InstagramPost from '../components/InstagramPost';
@@ -19,7 +19,7 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 
 export function PolicyConsortium({ teams = POLICY_TEAMS }) {
   const site = POLICY_SITE.replace(/^https?:\/\//, '');
-  const showTeams = teams.length > 0 || SHOW_PLACEHOLDERS;
+  const showTeams = teams.length > 0;
   return (
     <section className="policy-band" id="policy" aria-labelledby="policy-title">
       <div className="policy-inner">
@@ -66,7 +66,7 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
 
       {showTeams && (
         <div className="policy-inner policy-teams">
-          {(teams.length ? teams : [1, 2, 3].map((n) => ({ key: `ph${n}`, name: `Policy team ${n}`, focus: 'One sentence on what the team works on.', ph: true }))).map((t) => (
+          {teams.map((t) => (
             <a className="policy-card" key={t.key} href={t.href || POLICY_SITE} target="_blank" rel="noopener noreferrer">
               {t.img
                 ? <img className="policy-img" src={asset(t.img)} alt="" loading="lazy" />
@@ -76,6 +76,16 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
                 {t.focus && <span className="policy-focus">{t.focus}</span>}
               </span>
             </a>
+          ))}
+        </div>
+      )}
+      {!showTeams && POLICY_PHOTOS.length > 0 && (
+        <div className="policy-inner policy-photos">
+          {POLICY_PHOTOS.map((ph) => (
+            <figure className="policy-photo-tile" key={ph.src}>
+              <img src={asset(ph.src)} alt={ph.caption} loading="lazy" style={{ objectPosition: ph.pos }} />
+              <figcaption>{ph.caption}</figcaption>
+            </figure>
           ))}
         </div>
       )}

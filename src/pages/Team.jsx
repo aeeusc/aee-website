@@ -168,7 +168,7 @@ export default function Team() {
           <dl className="team-facts-panel">
             <div>
               <dt>Level</dt>
-              <dd>{team.national ? 'National competition' : 'Campus and local'}</dd>
+              <dd>{team.levelLabel || (team.national ? 'National competition' : 'Campus and local')}</dd>
             </div>
             {team.competition && (
               <div>

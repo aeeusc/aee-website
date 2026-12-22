@@ -208,6 +208,7 @@ export const TEAMS = [
     // spending a sentence on it.
     meta: 'SOLAR TABLES · CAMPUS INITIATIVE · INDUSTRY-MENTORED',
     img: '/images/solar.jpg',
+    cardImg: '/images/charged-card.jpg', // the team at the Das pitch, 2026-12-22
     desc: 'CHARGED is working hard to bring 100% student designed outdoor tables with solar-powered charging capabilities to the USC community. We are designing our tables from the ground up with industry and manufacturer mentorship.',
     competition: 'USC campus · Installing 2026-27',
     onHomepage: true,
@@ -251,7 +252,7 @@ export const TEAMS = [
     // Placeholder art in the brand palette (a storage unit charging up) so
     // the homepage card can exist before the team has a photo. Kev's call,
     // 2026-11-02. Replace: set `img`, delete this line and the file.
-    cardImg: '/images/step-placeholder.jpg',
+    cardImg: '/images/step-card.jpg', // calcium looping material, from AEE's STEP graphic, 2026-12-22
     // Two sentences lifted from `working`, verbatim, because `desc` at
     // 68 words overflows an open card on a phone.
     blurb: 'Our team is currently developing a grid-integrable thermal battery storage unit called Calcarion. Calcarion utilizes calcium looping to store energy during periods of excess electricity production while relieving the grid during periods of high use.',
@@ -275,6 +276,7 @@ export const TEAMS = [
     key: 'trex',
     slug: 't-rex',
     photos: [
+      { src: '/teams/t-rex/team-wide.jpg', alt: 'The T-ReX team' },
       { src: '/teams/t-rex/1.jpg', alt: 'AEE T-ReX info session graphic', fit: 'contain' },
     ],
     short: 'T-ReX',
@@ -286,7 +288,7 @@ export const TEAMS = [
     img: null,
     // Placeholder art (a three-blade rotor) for the homepage card; see the
     // note on STEP above. Replace: set `img`, delete this line and the file.
-    cardImg: '/images/trex-placeholder.jpg',
+    cardImg: '/teams/t-rex/team.jpg', // the six members, from the team's concept deck, 2026-12-22
     // Two sentences lifted from `working`, verbatim; `desc` is 103 words.
     blurb: 'We are working on finding ways to recycle old wind turbine blades. Our plan is to investigate shredding the blades into fiberglass shards while reducing the amount of dust and other byproducts released from the shredding process.',
     desc: 'Instead of looking at new energy sources and devices, our goal is to figure out what to do when old energy technology needs to be retired. Currently, most wind turbine blades go straight to landfills, but a lot of the material is still in good condition to be reused, so we are looking at how to make the recycling process cheap enough that the industry will favor recycling over landfills. We will be achieving this goal primarily by looking into research papers already written to make sure our concept is feasible and by reaching out to energy companies for consultation to make sure our solution is actually meeting industry needs.',
@@ -348,6 +350,8 @@ export const TEAMS = [
     // The artwork is mostly white, so the homepage card darkens it further
     // than the photographs to keep its title as readable as theirs.
     cardLight: true,
+    // levelLabel (2026-12-22): replaces the National / Campus wording.
+    levelLabel: 'LA 2028 Games',
     national: false,
     // Wording is the team's own (2026-11-02). The organiser's announcement
     // linked under Press calls the same result the Award for Excellence.

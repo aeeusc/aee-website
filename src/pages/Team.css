@@ -518,6 +518,6 @@
 /* National honour banner in the hero (2026-12-22). */
 .team-honor { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 12px; margin: 18px 0 6px; padding: 8px 18px 8px 8px; border-radius: 999px;
   background: linear-gradient(135deg, #f7d77a, #e8b64a); color: #1b1606; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-.team-honor img { width: 40px; height: 40px; border-radius: 50%; background: #fff; }
+.team-honor img { width: 58px; height: 58px; border-radius: 50%; background: #fff; padding: 3px; box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(0,0,0,.25); }
 .team-honor strong { display: block; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
 .team-honor span span { display: block; font-size: 12.5px; opacity: .8; }

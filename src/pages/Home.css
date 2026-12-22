@@ -1012,10 +1012,10 @@ footer { overflow-x: clip; }
 .dt-level.is-national { background: var(--white, #fff); color: var(--navy-950, #0b1430); border-color: transparent; }
 /* National honours (2026-12-22): DOE seal plus the result, in gold. */
 .dt-level.is-honor {
-  display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 4px;
+  display: inline-flex; align-items: center; gap: 9px; padding: 5px 13px 5px 5px; font-size: 11px; line-height: 1.15;
   background: linear-gradient(135deg, #f7d77a, #e8b64a); color: #1b1606;
   box-shadow: 0 4px 14px rgba(0,0,0,.28);
 }
-.dt-level.is-honor img { width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.dt-level.is-honor img { width: 34px; height: 34px; flex: none; border-radius: 50%; background: #fff; padding: 2px; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.25); image-rendering: auto; }
 .dt-grid.has-open .dt-card:not(.open) .dt-level { opacity: 0; transition: opacity .18s ease; }
 @media (max-width: 700px) { .dt-level { top: 10px; left: 10px; font-size: 9.5px; padding: 4px 8px; } }

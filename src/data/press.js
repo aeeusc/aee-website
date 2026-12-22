@@ -17,12 +17,29 @@
 //            shows the thumbnail and plays in place when clicked.
 
 export const PRESS = [
+  // Restored 2026-12-22 at Kev's request (it was held back 2026-12-17).
+  {
+    date: '2026-10-07',
+    outlet: 'YouTube',
+    title: 'Calcarion: STEP Prize Phase 1 introduction',
+    href: 'https://www.youtube.com/watch?v=RqNzIfIsV9Y',
+    youtube: 'RqNzIfIsV9Y',
+    team: 'step',
+  },
+  {
+    date: '2025-10-12',
+    outlet: 'Viterbi Voices: The Podcast',
+    title: "Meet AEE: Founding USC's Association of Energy Engineers",
+    href: 'https://plinkhq.com/i/1038566476/e/1000731462635',
+    img: '/photos/general-meeting-group.jpg',
+  },
   {
     date: '2026-10-14',
     outlet: 'National Laboratory of the Rockies',
     title: 'Student teams begin plans to repurpose and recycle energy technologies',
     href: 'https://www.nlr.gov/news/detail/program/2026/student-teams-begin-plans-to-repurpose-and-recycle-energy-technologies',
     team: 'trex',
+    img: '/images/trex-placeholder.jpg', // turbine art, not the team headshots
   },
   {
     date: '2026-07-17',
@@ -71,18 +88,6 @@ export const PRESS = [
 // back: { date: '2026-10-07', outlet: 'YouTube', title: 'Calcarion: STEP
 // Prize Phase 1 introduction', href: 'https://www.youtube.com/watch?v=RqNzIfIsV9Y',
 // youtube: 'RqNzIfIsV9Y', team: 'step' }.
-
-// Test builds only (VITE_SHOW_PLACEHOLDERS=1): an example video slot, so
-// the preview shows where a team video would sit. Never on the real site.
-if (import.meta.env.VITE_SHOW_PLACEHOLDERS === '1') {
-  PRESS.push({
-    date: '2026-12-01',
-    outlet: 'Video',
-    title: 'Placeholder: a team video goes here',
-    placeholderVideo: true,
-    team: 'step',
-  });
-}
 
 function teamsOf(item) {
   if (!item.team) return [];

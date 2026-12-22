@@ -714,8 +714,8 @@ function DesignTeams() {
                   {team.honor.label}
                 </span>
               ) : (
-                <span className={`dt-level${team.national ? " is-national" : ""}`}>
-                  {team.national ? "National" : "Campus & local"}
+                <span className={`dt-level${team.national || team.levelLabel ? " is-national" : ""}`}>
+                  {team.levelLabel || (team.national ? "National" : "Campus & local")}
                 </span>
               )}
               {/* Two labels, one shown at a time (see .tt-short in

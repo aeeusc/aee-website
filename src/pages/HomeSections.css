@@ -123,3 +123,10 @@
 .policy-photo { margin: 32px 0 0; }
 .policy-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 20%; border-radius: 16px; }
 .policy-photo figcaption { margin-top: 8px; font-size: 13px; color: var(--slate, #8A96AD); }
+
+/* Photo row under the Policy band while there are no policy team cards. */
+.policy-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.policy-photo-tile { margin: 0; }
+.policy-photo-tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.policy-photo-tile figcaption { margin-top: 8px; font-size: 13px; color: var(--muted, rgba(255,255,255,.6)); }
+@media (max-width: 800px) { .policy-photos { grid-template-columns: 1fr; } }
