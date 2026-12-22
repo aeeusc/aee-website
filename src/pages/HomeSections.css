@@ -121,5 +121,5 @@
   .policy-teams { margin-top: 40px; }
 }
 .policy-photo { margin: 32px 0 0; }
-.policy-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 75%; border-radius: 16px; }
+.policy-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 20%; border-radius: 16px; }
 .policy-photo figcaption { margin-top: 8px; font-size: 13px; color: var(--slate, #8A96AD); }

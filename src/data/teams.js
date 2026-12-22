@@ -94,8 +94,11 @@ export const TEAMS = [
     key: 'marine',
     slug: 'marine-energy',
     photos: [
-      { src: '/teams/marine-energy/1.jpg', alt: 'The team reacting as USC is named Marine Energy Collegiate Competition national champion' },
+      // d1-d3 from the AEE Drive (2026-12-22). 1.jpg (the announcement
+      // reaction) was dropped: mid-cheer faces read badly up close.
+      { src: '/teams/marine-energy/d1.jpg', alt: 'The MECC team with their national champion bouquets' },
       { src: '/teams/marine-energy/2.jpg', alt: 'The MECC team at nationals' },
+      { src: '/teams/marine-energy/d3.jpg', alt: 'The MECC team presenting their prototype iterations at nationals' },
       { src: '/teams/marine-energy/3.jpg', alt: 'The Marine Energy design team at the Fall 2025 design showcase' },
     ],
     short: 'MECC',
@@ -126,6 +129,7 @@ export const TEAMS = [
     slug: 'wind',
     photos: [
       { src: '/teams/wind/1.jpg', alt: 'Trojan Wind with their turbine and poster at the Collegiate Wind Competition' },
+      { src: '/teams/wind/d1.jpg', alt: 'The wind team presenting their site selection work at the Fall 2025 design showcase' },
     ],
     short: 'CWC+',
     // Renamed from "Collegiate Wind Competition Team" 2026-11-02, using
@@ -156,8 +160,12 @@ export const TEAMS = [
     key: 'hydro',
     slug: 'hydropower',
     photos: [
-      { src: '/teams/hydropower/1.jpg', alt: 'The Resilien-SC team with their poster at the Hydropower Collegiate Competition' },
-      { src: '/teams/hydropower/2.jpg', alt: 'The hydropower team with their awards' },
+      // From the AEE Drive, HCC 25-26 (2026-12-22).
+      { src: '/teams/hydropower/d1.jpg', alt: 'The hydropower team with their awards at the Hydropower Collegiate Competition' },
+      { src: '/teams/hydropower/d2.jpg', alt: 'The Resilien-SC team with their poster at the Hydropower Collegiate Competition' },
+      { src: '/teams/hydropower/d3.jpg', alt: 'Inside a hydropower plant on the competition site tour' },
+      { src: '/teams/hydropower/d4.jpg', alt: 'Team members in hard hats on the dam during the site tour' },
+      { src: '/teams/hydropower/d5.jpg', alt: 'The team presenting Resilien-SC' },
     ],
     short: 'HCC',
     title: 'Hydropower Collegiate Competition Team',
@@ -185,6 +193,9 @@ export const TEAMS = [
   {
     key: 'solar',
     slug: 'charged',
+    photos: [
+      { src: '/teams/charged/d1.jpg', alt: 'The CHARGED team on stage with the judges at the Das Family Startup Incubator pitch' },
+    ],
     short: 'CHARGED',
     title: 'CHARGED',
     // Only CHARGED needs this. The other-teams cards show the short name
@@ -299,6 +310,7 @@ export const TEAMS = [
     slug: 'shade-zones',
     photos: [
       { src: '/teams/shade-zones/1.jpg', alt: 'ShadeLA team members with their Shade Zones Awards' },
+      { src: '/teams/shade-zones/d1.jpg', alt: 'The ShadeLA team' },
     ],
     short: 'ShadeLA',
     title: 'Shade Zones Design Competition',

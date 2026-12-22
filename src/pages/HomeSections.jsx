@@ -31,8 +31,8 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
             Visit {site} <span aria-hidden="true">→</span>
           </a>
           <figure className="policy-photo">
-            <img src={asset('/photos/steyer-speaking.jpg')} alt="Tom Steyer speaking at an AEE fireside chat" loading="lazy" />
-            <figcaption>Tom Steyer at AEE, October 2026</figcaption>
+            <img src={asset('/photos/steyer-aee-board.jpg')} alt="Tom Steyer with AEE members after his fireside chat" loading="lazy" />
+            <figcaption>Tom Steyer with AEE members, October 2026</figcaption>
           </figure>
           <p className="policy-contact">
             Run by <a href={`mailto:${POLICY_DIRECTOR.email}`}>{POLICY_DIRECTOR.name}</a>, {POLICY_DIRECTOR.title}
