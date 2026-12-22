@@ -355,7 +355,10 @@ export const TEAMS = [
     // than the photographs to keep its title as readable as theirs.
     cardLight: false, // card is a team photo now (2026-12-22), not the white cartoon
     // levelLabel (2026-12-22): replaces the National / Campus wording.
-    levelLabel: 'LA 2028 Games',
+    levelLabel: 'LA 2028 Olympics',
+    // Gold badge like the national results (Kev, 2026-12-22). A torch, not
+    // the Olympic rings: the rings are a protected mark.
+    honor: { label: 'LA 2028 Olympics', detail: 'Shade for Los Angeles ahead of the 2028 Olympic and Paralympic Games', icon: 'torch' },
     national: false,
     // Wording is the team's own (2026-11-02). The organiser's announcement
     // linked under Press calls the same result the Award for Excellence.

@@ -41,6 +41,16 @@ import './Team.css';
 // why an image path cannot just be a plain string here.
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 
+const TorchIcon = () => (
+  <svg viewBox="0 0 32 32" aria-hidden="true" className="honor-torch">
+    <circle cx="16" cy="16" r="16" fill="#fff" />
+    <path d="M16 5c2.6 3 3.6 5.2 3.2 7.4-.3 1.8-1.6 3-3.2 3s-2.9-1.2-3.2-3c-.3-1.6.4-3 1.4-4.2.2 1.2.9 2 1.8 2.2-.6-1.8-.6-3.5 0-5.4z" fill="#e8742a"/>
+    <path d="M16 9.5c1.1 1.4 1.5 2.5 1.3 3.5-.2.8-.7 1.3-1.3 1.3s-1.1-.5-1.3-1.3c-.2-1 .2-2.1 1.3-3.5z" fill="#f7c948"/>
+    <path d="M11.5 16.5h9l-2.4 4.2h-4.2z" fill="#c9a227"/>
+    <path d="M13.9 20.7h4.2l-1 7.3h-2.2z" fill="#8a6d1b"/>
+  </svg>
+);
+
 export default function Team() {
   const { slug } = useParams();
   const team = teamBySlug(slug);
@@ -114,7 +124,7 @@ export default function Team() {
           )}
           {team.honor && (
             <div className="team-honor">
-              <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />
+              {team.honor.icon === 'torch' ? <TorchIcon /> : <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />}
               <span><strong>{team.honor.label}</strong>{team.honor.detail && <span>{team.honor.detail}</span>}</span>
             </div>
           )}

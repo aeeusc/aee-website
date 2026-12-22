@@ -144,6 +144,16 @@ const SPONSORS = [
 // `cardImg` (added 2026-11-02) is a stand-in picture for a team that has
 // no photograph yet: it feeds this card only, so the team page keeps its
 // typographic hero. See the field note in src/data/teams.js.
+const TorchIcon = () => (
+  <svg viewBox="0 0 32 32" aria-hidden="true" className="honor-torch">
+    <circle cx="16" cy="16" r="16" fill="#fff" />
+    <path d="M16 5c2.6 3 3.6 5.2 3.2 7.4-.3 1.8-1.6 3-3.2 3s-2.9-1.2-3.2-3c-.3-1.6.4-3 1.4-4.2.2 1.2.9 2 1.8 2.2-.6-1.8-.6-3.5 0-5.4z" fill="#e8742a"/>
+    <path d="M16 9.5c1.1 1.4 1.5 2.5 1.3 3.5-.2.8-.7 1.3-1.3 1.3s-1.1-.5-1.3-1.3c-.2-1 .2-2.1 1.3-3.5z" fill="#f7c948"/>
+    <path d="M11.5 16.5h9l-2.4 4.2h-4.2z" fill="#c9a227"/>
+    <path d="M13.9 20.7h4.2l-1 7.3h-2.2z" fill="#8a6d1b"/>
+  </svg>
+);
+
 const TEAMS = TEAM_DATA
   .filter((t) => t.onHomepage)
   .map((t) => {
@@ -710,7 +720,7 @@ function DesignTeams() {
                   2026-12-17). Same wording as the team page's Level fact. */}
               {team.honor ? (
                 <span className="dt-level is-national is-honor">
-                  <img src={asset("/logos/doe-seal.png")} alt="" aria-hidden="true" />
+                  {team.honor.icon === "torch" ? <TorchIcon /> : <img src={asset("/logos/doe-seal.png")} alt="" aria-hidden="true" />}
                   {team.honor.label}
                 </span>
               ) : (

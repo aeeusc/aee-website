@@ -40,10 +40,10 @@ export const SPEAKERS = [
   // Portraits are cropped from AEE's own event photos (Drive, 2026-12-18).
   // Moniz's portrait was supplied by Kev (2026-12-18); Tanaka's is cropped
   // from AEE's speaker graphic.
-  { name: 'Tom Steyer', role: 'Climate activist, business leader, philanthropist', img: '/speakers/steyer-portrait.jpg', event: 'Oct 12, 2026' },
-  { name: 'Ernest Moniz', role: '13th U.S. Secretary of Energy', img: '/speakers/moniz-portrait.jpg', event: 'Nov 16, 2026' },
-  { name: 'Nobuo Tanaka', role: 'Former Executive Director, International Energy Agency', img: '/speakers/tanaka-portrait.jpg', event: 'Nov 9, 2026' },
-  { name: 'Claudine Schneider', role: 'Former U.S. Representative, Rhode Island', img: '/speakers/schneider-portrait.jpg', event: 'Oct 5, 2026' },
+  { name: 'Tom Steyer', href: 'https://en.wikipedia.org/wiki/Tom_Steyer', role: 'Climate activist, business leader, philanthropist', img: '/speakers/steyer-portrait.jpg', event: 'Oct 12, 2026' },
+  { name: 'Ernest Moniz', href: 'https://www.energy.gov/contributors/dr-ernest-moniz', role: '13th U.S. Secretary of Energy', img: '/speakers/moniz-portrait.jpg', event: 'Nov 16, 2026' },
+  { name: 'Nobuo Tanaka', href: 'https://en.wikipedia.org/wiki/Nobuo_Tanaka', role: 'Former Executive Director, International Energy Agency', img: '/speakers/tanaka-portrait.jpg', event: 'Nov 9, 2026' },
+  { name: 'Claudine Schneider', href: 'https://history.house.gov/People/Listing/S/SCHNEIDER,-Claudine-(S000136)/', role: 'Former U.S. Representative, Rhode Island', img: '/speakers/schneider-portrait.jpg', event: 'Oct 5, 2026' },
 ];
 
 export const POLICY_TEAMS = [];

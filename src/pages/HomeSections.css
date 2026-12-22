@@ -99,7 +99,9 @@
 .policy-sub { font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--slate, #8A96AD); margin: 0 0 14px; }
 .policy-sub + .policy-speakers { margin-top: 0; }
 .policy-speakers { list-style: none; margin: 0 0 34px; padding: 0; display: grid; gap: 12px; }
-.policy-speakers li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 14px; background: rgba(255,255,255,.02); }
+.policy-speakers li { border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: 14px; background: rgba(255,255,255,.02); transition: background .2s, border-color .2s; }
+.policy-speakers li:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.3); }
+.policy-sp-link { display: flex; align-items: center; gap: 14px; padding: 12px 14px; color: inherit; text-decoration: none; }
 .policy-face { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
 .policy-initials { display: flex; align-items: center; justify-content: center; background: rgba(198,228,255,.12); color: var(--slate-light, #C6E4FF); font-weight: 700; font-size: 16px; letter-spacing: .04em; }
 .policy-sp-name { display: block; font-weight: 600; font-size: 16.5px; }
@@ -130,3 +132,7 @@
 .policy-photo-tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
 .policy-photo-tile figcaption { margin-top: 8px; font-size: 13px; color: var(--muted, rgba(255,255,255,.6)); }
 @media (max-width: 800px) { .policy-photos { grid-template-columns: 1fr; } }
+
+.photo-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; overflow: hidden; }
+.photo-open img { transition: transform .35s ease; }
+.photo-open:hover img, .photo-open:focus-visible img { transform: scale(1.03); }

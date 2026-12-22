@@ -10,6 +10,7 @@ import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_NAME, POLICY_PHOTOS, POLICY_SITE,
 import { getInstagramPosts } from '../lib/api';
 import PressCard from '../components/PressCard';
 import InstagramPost from '../components/InstagramPost';
+import Lightbox from '../components/Lightbox';
 import Placeholder, { SHOW_PLACEHOLDERS } from '../components/Placeholder';
 import './HomeSections.css';
 
@@ -20,6 +21,12 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 export function PolicyConsortium({ teams = POLICY_TEAMS }) {
   const site = POLICY_SITE.replace(/^https?:\/\//, '');
   const showTeams = teams.length > 0;
+  // Policy photos open full size (2026-12-22): the Steyer photo, then the row.
+  const [viewer, setViewer] = useState(null);
+  const gallery = [
+    { src: asset('/photos/steyer-aee-board.jpg'), caption: 'Tom Steyer with AEE members, October 2026' },
+    ...POLICY_PHOTOS.map((ph) => ({ src: asset(ph.src), caption: ph.caption })),
+  ];
   return (
     <section className="policy-band" id="policy" aria-labelledby="policy-title">
       <div className="policy-inner">
@@ -31,7 +38,9 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
             Visit {site} <span aria-hidden="true">→</span>
           </a>
           <figure className="policy-photo">
-            <img src={asset('/photos/steyer-aee-board.jpg')} alt="Tom Steyer with AEE members after his fireside chat" loading="lazy" />
+            <button type="button" className="photo-open" onClick={() => setViewer(0)} aria-label="Open photo: Tom Steyer with AEE members">
+              <img src={asset('/photos/steyer-aee-board.jpg')} alt="Tom Steyer with AEE members after his fireside chat" loading="lazy" />
+            </button>
             <figcaption>Tom Steyer with AEE members, October 2026</figcaption>
           </figure>
           <p className="policy-contact">
@@ -44,6 +53,7 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
           <ul className="policy-speakers">
             {SPEAKERS.map((sp) => (
               <li key={sp.name}>
+                <a className="policy-sp-link" href={sp.href} target="_blank" rel="noopener noreferrer">
                 {sp.img
                   ? <img className="policy-face" src={asset(sp.img)} alt="" loading="lazy" />
                   : <span className="policy-face policy-initials" aria-hidden="true">{sp.name.split(' ').map((w) => w[0]).join('')}</span>}
@@ -51,6 +61,7 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
                   <span className="policy-sp-name">{sp.name}</span>
                   <span className="policy-sp-role">{sp.role}</span>
                 </span>
+                </a>
               </li>
             ))}
           </ul>
@@ -81,13 +92,18 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
       )}
       {!showTeams && POLICY_PHOTOS.length > 0 && (
         <div className="policy-inner policy-photos">
-          {POLICY_PHOTOS.map((ph) => (
+          {POLICY_PHOTOS.map((ph, i) => (
             <figure className="policy-photo-tile" key={ph.src}>
-              <img src={asset(ph.src)} alt={ph.caption} loading="lazy" style={{ objectPosition: ph.pos }} />
+              <button type="button" className="photo-open" onClick={() => setViewer(i + 1)} aria-label={`Open photo: ${ph.caption}`}>
+                <img src={asset(ph.src)} alt={ph.caption} loading="lazy" style={{ objectPosition: ph.pos }} />
+              </button>
               <figcaption>{ph.caption}</figcaption>
             </figure>
           ))}
         </div>
+      )}
+      {viewer !== null && (
+        <Lightbox photos={gallery} index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />
       )}
     </section>
   );

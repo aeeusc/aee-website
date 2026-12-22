@@ -1019,3 +1019,5 @@ footer { overflow-x: clip; }
 .dt-level.is-honor img { width: 34px; height: 34px; flex: none; border-radius: 50%; background: #fff; padding: 2px; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.25); image-rendering: auto; }
 .dt-grid.has-open .dt-card:not(.open) .dt-level { opacity: 0; transition: opacity .18s ease; }
 @media (max-width: 700px) { .dt-level { top: 10px; left: 10px; font-size: 9.5px; padding: 4px 8px; } }
+
+.dt-level.is-honor .honor-torch { width: 34px; height: 34px; flex: none; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.25); border-radius: 50%; }
