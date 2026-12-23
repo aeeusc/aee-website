@@ -33,6 +33,9 @@ import { TEAMS, teamBySlug } from '../data/teams';
 import { pressForTeam } from '../data/press';
 import PressCard from '../components/PressCard';
 import Placeholder, { SHOW_PLACEHOLDERS } from '../components/Placeholder';
+import TeamTabs from '../components/TeamTabs';
+import StorageSwitch from '../components/StorageSwitch';
+import PhotoStage from '../components/PhotoStage';
 import Lightbox from '../components/Lightbox';
 import './Home.css';
 import './Team.css';
@@ -173,57 +176,11 @@ export default function Team() {
         </div>
       </header>
 
-      {/* Overview (reworked 2026-12-17, "less text, more photos"): one
-          short paragraph beside a facts panel. The short version is the
-          team's own `blurb` where there is one; the longer `desc`,
-          `detail` and `working` stay in teams.js but are not shown. */}
-      <section className="team-section team-overview">
-        <div className="team-wide">
-          <div className="team-overview-text">
-            <div className="label">THE TEAM</div>
-            <p className="team-desc">{team.blurb || team.desc}</p>
-          </div>
+      {/* One section, four buttons (2026-12-23, after Apple's MacBook Pro
+          page). Replaces the paragraph and facts panel. */}
+      <TeamTabs key={team.key} team={team} />
 
-          <dl className="team-facts-panel">
-            <div>
-              <dt>Level</dt>
-              <dd>{team.levelLabel || (team.national ? 'National competition' : 'Campus and local')}</dd>
-            </div>
-            {team.competition && (
-              <div>
-                <dt>Status</dt>
-                <dd>{team.competition}</dd>
-              </div>
-            )}
-            {team.next && (
-              <div>
-                <dt>Next</dt>
-                <dd>
-                  {team.next.name}
-                  <span className="team-fact-sub">
-                    {[team.next.where, team.next.when].filter(Boolean).join(' · ')}
-                  </span>
-                </dd>
-              </div>
-            )}
-            {team.awards && team.awards.length > 0 && (
-              <div>
-                <dt>Results</dt>
-                <dd>
-                  <ul className="team-awards-compact">
-                    {team.awards.map((a) => (
-                      <li key={a.name}>
-                        {a.name}
-                        {a.note && <span className="team-fact-sub">{a.note}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            )}
-          </dl>
-        </div>
-      </section>
+      {team.key === 'step' && <StorageSwitch />}
 
       {/* Numbers, for a team that has some (CHARGED). */}
       {team.facts && (
@@ -256,20 +213,11 @@ export default function Team() {
         </section>
       )}
 
-      {team.photos && team.photos.length > 0 && (
+      {/* Two or fewer already show beside the buttons above. */}
+      {team.photos && team.photos.length > 2 && (
         <section className="team-section team-gallery-section">
           <div className="team-wide">
-            <div className="label">PHOTOS</div>
-            <div className={`team-gallery count-${Math.min(team.photos.length, 5)}`}>
-              {team.photos.map((ph, i) => (
-                <figure className={`team-photo${ph.fit === 'contain' ? ' is-graphic' : ''}`} key={ph.src}>
-                  <button type="button" className="team-photo-open" onClick={() => setViewer(i)} aria-label={`Open photo: ${ph.alt || 'team photo'}`}>
-                    <img src={asset(ph.src)} alt={ph.alt || ''} loading="lazy" />
-                  </button>
-                  {ph.caption && <figcaption>{ph.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
+            <PhotoStage key={team.key} photos={team.photos} onOpen={setViewer} />
           </div>
         </section>
       )}

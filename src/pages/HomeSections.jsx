@@ -44,7 +44,7 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
   // Policy photos open full size (2026-12-22): the lead photo, then the row.
   const [viewer, setViewer] = useState(null);
   const gallery = [
-    { src: asset('/photos/schneider-group.jpg'), caption: 'Claudine Schneider with AEE members, October 2026' },
+    { src: asset('/photos/schneider-group.webp'), caption: 'Claudine Schneider with AEE members, October 2026' },
     ...POLICY_PHOTOS.map((ph) => ({ src: asset(ph.src), caption: ph.caption })),
   ];
   return (
@@ -83,7 +83,7 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
         <div className="policy-side">
           <figure className="policy-photo">
             <button type="button" className="photo-open" onClick={() => setViewer(0)} aria-label="Open photo: Claudine Schneider with AEE members">
-              <img src={asset('/photos/schneider-group.jpg')} alt="Claudine Schneider with AEE members after her fireside chat" loading="lazy" />
+              <img src={asset('/photos/schneider-group.webp')} alt="Claudine Schneider with AEE members after her fireside chat" loading="lazy" />
             </button>
             <figcaption>Claudine Schneider with AEE members, October 2026</figcaption>
           </figure>
@@ -190,7 +190,7 @@ export function Press({ items = PRESS }) {
   return (
     <section className="hs-section press" id="news">
       <div className="hs-inner">
-        <div className="label">NEWS</div>
+        <div className="sec-open"><h2>News</h2><p>Results, videos and stories about AEE teams.</p></div>
         <div className="press-layout">
           <PressCard item={lead} fallbackImg={fallbackFor(lead)} large />
           <div className="press-side">

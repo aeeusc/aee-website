@@ -1,38 +1,43 @@
-import { useLayoutEffect } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import {
   BrowserRouter,
+  MemoryRouter,
   Routes,
   Route,
   useLocation,
+  useNavigate,
   useNavigationType,
 } from 'react-router-dom'
 import Home from './pages/Home'
 import About from './pages/About'
 import Team from './pages/Team'
 import Login from './pages/Login'
-import ForgotPassword from './pages/ForgotPassword'
-import ResetPassword from './pages/ResetPassword'
-import SetPassword from './pages/SetPassword'
-import CreateUser from './pages/CreateUser'
-import Dashboard from './pages/Dashboard'
-import NewsletterAdmin from './pages/NewsletterAdmin'
 import Legal from './pages/Legal'
-import Portal from './pages/Portal'
-import Profile from './pages/Profile'
-import Members from './pages/Members'
-import OrgChart from './pages/OrgChart'
-import CalendarPage from './pages/Calendar'
-import TasksPage from './pages/Tasks'
-import NewsletterPage from './pages/Newsletter'
-import NewsletterDetailPage from './pages/NewsletterDetail'
-import AdminUsers from './pages/AdminUsers'
-import NewsletterBuilder from './pages/NewsletterBuilder'
-import Unsubscribe from './pages/Unsubscribe'
 import Interest from './pages/Interest'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 import { ConfirmProvider } from './components/ConfirmDialog'
 import './App.css'
+
+// Member and account pages load when someone opens them (2026-12-23). They
+// were part of the one file every visitor downloaded.
+const SetPassword = lazy(() => import('./pages/SetPassword'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const CreateUser = lazy(() => import('./pages/CreateUser'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const NewsletterAdmin = lazy(() => import('./pages/NewsletterAdmin'))
+const Portal = lazy(() => import('./pages/Portal'))
+const Profile = lazy(() => import('./pages/Profile'))
+const Members = lazy(() => import('./pages/Members'))
+const OrgChart = lazy(() => import('./pages/OrgChart'))
+const AdminUsers = lazy(() => import('./pages/AdminUsers'))
+const NewsletterBuilder = lazy(() => import('./pages/NewsletterBuilder'))
+const Unsubscribe = lazy(() => import('./pages/Unsubscribe'))
+const CalendarPage = lazy(() => import('./pages/Calendar'))
+const TasksPage = lazy(() => import('./pages/Tasks'))
+const NewsletterPage = lazy(() => import('./pages/Newsletter'))
+const NewsletterDetailPage = lazy(() => import('./pages/NewsletterDetail'))
 
 // Derived from Vite's own base setting (vite.config.js) rather than
 // hardcoded, so this can never silently drift out of sync with it again —
@@ -95,6 +100,7 @@ export function AppRoutes() {
           the site. */}
       <ConfirmProvider>
       <ScrollToTop />
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -155,12 +161,48 @@ export function AppRoutes() {
             matches routes in order. */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
       </ConfirmProvider>
     </>
   )
 }
 
+// Private review build (VITE_DEMO=1, `npm run build:demo`): the public pages
+// only, with no address-bar routing, so it runs from any folder. Never set
+// for aeeusc.com or aeeusc.com/preview.
+const DEMO = import.meta.env.VITE_DEMO === '1'
+const DEMO_PAGES = /^\/(about|teams\/[^/]+)?$/
+
+function DemoGate({ children }) {
+  const { pathname, hash } = useLocation()
+  const navigate = useNavigate()
+  useEffect(() => {
+    // "#teams"-style links are plain anchors; carry them through the router.
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href*="#"]')
+      const id = a?.getAttribute('href').split('#')[1]
+      if (!id || a.target === '_blank') return
+      e.preventDefault()
+      navigate(`/#${id}`)
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [navigate])
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [pathname, hash])
+  if (DEMO_PAGES.test(pathname)) return children
+  return (
+    <div className="demo-off">
+      <h1>This page is not in the review copy</h1>
+      <p>Only the homepage, About and the team pages are here. Sign-in and forms work on aeeusc.com.</p>
+      <button type="button" className="pill" onClick={() => navigate('/')}>Back to the homepage</button>
+    </div>
+  )
+}
+
 function App() {
+  if (DEMO) return <MemoryRouter><DemoGate><AppRoutes /></DemoGate></MemoryRouter>
   return (
     <BrowserRouter basename={basename}>
       <AppRoutes />

@@ -14,6 +14,7 @@ import '@fontsource/libre-franklin/800.css'
 import '@fontsource/archivo/700.css'
 import './index.css'
 import App from './App.jsx'
+import './styles/picks.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

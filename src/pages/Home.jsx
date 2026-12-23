@@ -26,6 +26,7 @@ import { subscribeToNewsletter, getCurrentUser, wakeBackend } from "../lib/api";
 // was split out into the /about route. Home.jsx doesn't render any of
 // that anymore.
 import "./Home.css";
+import WhyJoin from "../components/WhyJoin";
 import { Welcome, PolicyConsortium, Press, InstagramFeed, LatestStrip } from "./HomeSections";
 
 // vite.config.js sets `base: '/aee-website/'` (needed so GitHub Pages,
@@ -115,7 +116,7 @@ const SPONSORS = [
   },
   {
     name: ["U.S. Department", "of Energy"],
-    seal: asset("/logos/doe-seal.png"),
+    seal: asset("/logos/doe-seal.webp"),
     href: "https://www.energy.gov/",
   },
   {
@@ -169,7 +170,7 @@ export function HonorIcon({ icon }) {
       </svg>
     );
   }
-  return <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />;
+  return <img src={asset('/logos/doe-seal.webp')} alt="" aria-hidden="true" />;
 }
 
 const TEAMS = TEAM_DATA
@@ -305,7 +306,7 @@ export function Nav() {
     <>
       <nav className={`site-nav${scrolled ? " scrolled" : ""}`}>
         <Link className="wordmark" to="/">
-          <img src={asset("/logo.svg")} alt="AEE logo" />
+          <img src={asset("/logo-mark.webp")} alt="AEE logo" />
           <span className="aee">AEE</span>
           <span className="atusc">at USC</span>
         </Link>
@@ -484,11 +485,11 @@ const HERO_SLIDES = [
   // the only copy is upscaled and looked soft at full width.
   // Order set by Kev 2026-12-22. A Fall 2026 Symposium photo goes FIRST
   // once the camera files are converted.
-  { src: "/photos/games-week-group.jpg", pos: "50% 96%" },    // USC Games Week, LA28 pitches
-  { src: "/photos/mecc-champions-team.jpg", pos: "50% 30%" }, // MECC national champions
+  { src: "/photos/games-week-group.webp", pos: "50% 96%" },    // USC Games Week, LA28 pitches
+  { src: "/photos/mecc-champions-team.webp", pos: "50% 30%" }, // MECC national champions
   // Small original, so it sits sharp on a blurred copy of itself.
-  { src: "/photos/hero-steyer-blur.jpg", pos: "72% 30%" },
-  { src: "/photos/hcc-team-green-bay.jpg", pos: "50% 42%" },
+  { src: "/photos/hero-steyer-blur.webp", pos: "72% 30%" },
+  { src: "/photos/hcc-team-green-bay.webp", pos: "50% 42%" },
 ]
 // marine.jpg was dropped from the hero 2026-12-17: it is nearly the same
 // wave as hero-wave.jpg, so the first change looked like no change.
@@ -809,7 +810,10 @@ export function TeamCards({ exclude = null, compact = false }) {
 function DesignTeams() {
   return (
     <section className="teams" id="teams">
-      <div className="label">DESIGN TEAMS</div>
+      <div className="sec-open">
+        <h2>Design teams</h2>
+        <p>Pick a card to see who they are and what they are building.</p>
+      </div>
       <TeamCards />
     </section>
   );
@@ -1462,7 +1466,7 @@ export function Footer({ showNewsletterSignup = true }) {
         <div className="foot-main">
           <div className="foot-brand">
             <Link to="/" className="fb-logo">
-              <img src={asset("/logo.svg")} alt="" />
+              <img src={asset("/logo-mark.webp")} alt="" />
               <span>AEE at USC</span>
             </Link>
             <p>USC's hub for all things energy and sustainability.</p>
@@ -1551,6 +1555,7 @@ export default function Home() {
       <Welcome />
       <LatestStrip />
       <Connections />
+      <WhyJoin />
       <DesignTeams />
       <PolicyConsortium />
       <Press />
