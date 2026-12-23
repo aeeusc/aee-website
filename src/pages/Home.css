@@ -1021,3 +1021,42 @@ footer { overflow-x: clip; }
 @media (max-width: 700px) { .dt-level { top: 10px; left: 10px; font-size: 9.5px; padding: 4px 8px; } }
 
 .dt-level.is-honor .honor-torch { width: 34px; height: 34px; flex: none; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.25); border-radius: 50%; }
+
+/* 2026-12-22. Closed card shows artwork, open card fades in the photo. */
+.dt-card img.bg-photo { opacity: 0; transition: opacity .5s ease, transform .5s ease; }
+.dt-card.open img.bg-photo { opacity: 1; filter: brightness(.5); }
+/* The same cards on a team page, shorter. */
+.dt-compact { height: 380px; margin-top: 24px; text-align: left; }
+.dt-compact .exp { padding: 32px; }
+.dt-compact .exp h3 { font-size: 24px; }
+.dt-compact .exp p { font-size: 15px; line-height: 1.55; margin-top: 12px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.dt-compact .exp .dt-actions { margin-top: 18px; }
+@media (max-width: 900px) {
+  .dt-compact { height: auto; gap: 10px; }
+  .dt-compact .dt-card { height: 120px; }
+  .dt-compact .dt-card.open { height: 440px; }
+}
+/* A long badge wraps inside a narrow closed card instead of running out. */
+.dt-level { max-width: calc(100% - 32px); }
+@media (max-width: 1500px) and (min-width: 901px) {
+  .dt-card:not(.open) .dt-level.is-honor { left: 10px; max-width: calc(100% - 20px); padding-right: 10px; font-size: 9.5px; letter-spacing: .06em; border-radius: 22px; }
+}
+.hero-dept {
+  position: absolute; z-index: 2; top: 92px; left: 40px; padding-left: 14px;
+  border-left: 2px solid rgba(255,255,255,.55); color: #fff; text-decoration: none;
+  font-size: 14px; line-height: 1.4; text-shadow: 0 1px 12px rgba(24,32,50,.9);
+}
+.hero-dept strong, .hero-dept span { display: block; }
+.hero-dept:hover span { text-decoration: underline; }
+@media (max-width: 900px) { .hero-dept { left: 20px; top: 84px; font-size: 13px; } }
+/* The photo now ends in the page colour, so there is no seam below it. */
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, var(--navy-950, #182032)); }
+@media (max-width: 900px) {
+  /* Room for the badge above the title on a phone. */
+  .dt-card.open { height: 620px; }
+  .dt-compact .dt-card.open { height: 480px; }
+  .dt-compact .dt-card .tt .tt-full { display: none; }
+  .dt-compact .dt-card .tt .tt-short { display: inline; }
+  .dt-compact .dt-card .tt { bottom: 14px; }
+}
+@media (max-width: 900px) { .dt-card.open .dt-level { max-width: calc(100% - 84px); } }

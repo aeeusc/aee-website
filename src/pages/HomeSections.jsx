@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react';
 import { TEAMS } from '../data/teams';
 import { PRESS, pressNewestFirst, pressTeams, formatPressDate } from '../data/press';
-import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_NAME, POLICY_PHOTOS, POLICY_SITE, POLICY_TEAMS, POLICY_TRACKS, SPEAKERS } from '../data/policy';
+import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_NAME, POLICY_PHOTOS, POLICY_SITE, POLICY_TEAMS, SPEAKERS } from '../data/policy';
 import { getInstagramPosts } from '../lib/api';
 import PressCard from '../components/PressCard';
 import InstagramPost from '../components/InstagramPost';
@@ -16,15 +16,35 @@ import './HomeSections.css';
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 
+// ─── Welcome ────────────────────────────────────────────────────────────────
+
+// Short intro above Latest (2026-12-22). Placeholder wording until Alex
+// Bartolomei sends his paragraph.
+export function Welcome() {
+  return (
+    <section className="welcome" aria-labelledby="welcome-title">
+      <div className="hs-inner">
+        <h2 id="welcome-title">Welcome to AEE</h2>
+        <p>
+          We are the hub for renewable energy at USC. Students founded AEE in 2024, and today
+          we run {TEAMS.length} design teams, a policy consortium, workshops and talks with people
+          who work in energy. Whether you are a prospective member or an industry professional,
+          we are glad you are here.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 // ─── Policy Consortium ──────────────────────────────────────────────────────
 
 export function PolicyConsortium({ teams = POLICY_TEAMS }) {
   const site = POLICY_SITE.replace(/^https?:\/\//, '');
   const showTeams = teams.length > 0;
-  // Policy photos open full size (2026-12-22): the Steyer photo, then the row.
+  // Policy photos open full size (2026-12-22): the lead photo, then the row.
   const [viewer, setViewer] = useState(null);
   const gallery = [
-    { src: asset('/photos/steyer-aee-board.jpg'), caption: 'Tom Steyer with AEE members, October 2026' },
+    { src: asset('/photos/schneider-group.jpg'), caption: 'Claudine Schneider with AEE members, October 2026' },
     ...POLICY_PHOTOS.map((ph) => ({ src: asset(ph.src), caption: ph.caption })),
   ];
   return (
@@ -37,19 +57,8 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
           <a className="pill policy-cta" href={POLICY_SITE} target="_blank" rel="noopener noreferrer">
             Visit {site} <span aria-hidden="true">→</span>
           </a>
-          <figure className="policy-photo">
-            <button type="button" className="photo-open" onClick={() => setViewer(0)} aria-label="Open photo: Tom Steyer with AEE members">
-              <img src={asset('/photos/steyer-aee-board.jpg')} alt="Tom Steyer with AEE members after his fireside chat" loading="lazy" />
-            </button>
-            <figcaption>Tom Steyer with AEE members, October 2026</figcaption>
-          </figure>
-          <p className="policy-contact">
-            Run by <a href={`mailto:${POLICY_DIRECTOR.email}`}>{POLICY_DIRECTOR.name}</a>, {POLICY_DIRECTOR.title}
-          </p>
-        </div>
-
-        <div className="policy-side">
-          <div className="policy-sub">Speakers we have hosted</div>
+          <details className="policy-fold">
+          <summary>Speakers we have hosted <span>{SPEAKERS.length}</span></summary>
           <ul className="policy-speakers">
             {SPEAKERS.map((sp) => (
               <li key={sp.name}>
@@ -65,13 +74,21 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
               </li>
             ))}
           </ul>
-          <div className="policy-sub">Tracks</div>
-          <ul className="policy-tracks">
-            {/* Links to uscpolicy.com for now; a #tracks anchor per track later. */}
-            {POLICY_TRACKS.map((t) => (
-              <li key={t}><a href={POLICY_SITE} target="_blank" rel="noopener noreferrer">{t}</a></li>
-            ))}
-          </ul>
+          </details>
+          <p className="policy-contact">
+            Run by <a href={`mailto:${POLICY_DIRECTOR.email}`}>{POLICY_DIRECTOR.name}</a>, {POLICY_DIRECTOR.title}
+          </p>
+        </div>
+
+        <div className="policy-side">
+          <figure className="policy-photo">
+            <button type="button" className="photo-open" onClick={() => setViewer(0)} aria-label="Open photo: Claudine Schneider with AEE members">
+              <img src={asset('/photos/schneider-group.jpg')} alt="Claudine Schneider with AEE members after her fireside chat" loading="lazy" />
+            </button>
+            <figcaption>Claudine Schneider with AEE members, October 2026</figcaption>
+          </figure>
+          {/* Speakers fold away and the track list moved to uscpolicy.com
+              (2026-12-22), so the band makes one point at a time. */}
         </div>
       </div>
 

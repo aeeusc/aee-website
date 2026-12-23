@@ -16,10 +16,14 @@
 // backend's routes/forms.js and sendFormEmail in email.js.
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Nav, Footer } from './Home';
 import { submitContactForm } from '../lib/api';
 import './Home.css';
 import './PublicForm.css';
+
+// The chosen topic becomes the email's subject line.
+const TOPICS = ['Partnership', 'Sponsorship', 'Speaking at an AEE event', 'Inviting AEE to speak', 'Press', 'Something else'];
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
@@ -49,12 +53,14 @@ export default function Contact() {
 
       <div className="pf-body">
         <p className="pf-eyebrow">Contact</p>
-        <h1 className="pf-title">Get in touch</h1>
+        <h1 className="pf-title">Work with AEE</h1>
 
         <p className="pf-intro">
-          Questions about joining, a partnership, sponsoring a design team, or having us
-          speak somewhere? This reaches the board directly. We usually reply within a few
-          days during term.
+          For companies, speakers, sponsors and press. This reaches the board directly, and
+          we usually reply within a few days during term.
+        </p>
+        <p className="pf-intro pf-redirect">
+          Want to become a member? <Link to="/interest">Join AEE</Link> instead.
         </p>
 
         {status === 'sent' ? (
@@ -94,15 +100,16 @@ export default function Contact() {
             </div>
 
             <label className="pf-label">
-              Subject
-              <input
-                className="pf-input"
-                type="text"
+              What is this about?
+              <select
+                className="pf-select"
                 required
-                placeholder="What's this about?"
                 value={form.subject}
                 onChange={(e) => set('subject', e.target.value)}
-              />
+              >
+                <option value="" disabled>Choose one</option>
+                {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
+              </select>
             </label>
 
             <label className="pf-label">

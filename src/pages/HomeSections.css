@@ -136,3 +136,24 @@
 .photo-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; overflow: hidden; }
 .photo-open img { transition: transform .35s ease; }
 .photo-open:hover img, .photo-open:focus-visible img { transform: scale(1.03); }
+
+.welcome { padding: 40px 40px 28px; }
+.welcome .hs-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 48px; align-items: start; }
+.welcome h2 { margin: 0; font-family: 'League Spartan', 'Libre Franklin', system-ui, sans-serif; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.welcome p { margin: 0; max-width: 68ch; font-size: 17px; line-height: 1.6; color: var(--slate-light, #C6E4FF); }
+@media (max-width: 800px) { .welcome { padding: 32px 20px 20px; } .welcome .hs-inner { grid-template-columns: 1fr; } }
+
+/* Policy band, calmer (2026-12-22): one blurred photo behind it, one lead
+   photo, speakers folded away. */
+.policy-band { position: relative; isolation: isolate; background: none; }
+.policy-band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/photos/policy-blur.jpg') center / cover; opacity: .28; -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent); }
+.policy-side .policy-photo { margin-top: 0; }
+.policy-photos { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 800px) { .policy-photos { grid-template-columns: 1fr; } }
+.policy-fold { margin-top: 32px; border-top: 1px solid var(--line, rgba(255,255,255,.14)); border-bottom: 1px solid var(--line, rgba(255,255,255,.14)); }
+.policy-fold summary { display: flex; justify-content: space-between; min-height: 56px; align-items: center; cursor: pointer; list-style: none; font-weight: 600; font-size: 17px; }
+.policy-fold summary::-webkit-details-marker { display: none; }
+.policy-fold summary::after { content: '+'; font-size: 24px; font-weight: 400; margin-left: 14px; }
+.policy-fold[open] summary::after { content: '\2212'; }
+.policy-fold summary span { margin-left: auto; color: var(--slate, #8A96AD); font-weight: 400; }
+.policy-fold .policy-speakers { margin-bottom: 20px; }

@@ -111,13 +111,17 @@ export default function Interest() {
       <Nav />
 
       <div className="pf-body">
-        <p className="pf-eyebrow">Interest form</p>
-        <h1 className="pf-title">Get involved with AEE</h1>
+        <p className="pf-eyebrow">Join</p>
+        <h1 className="pf-title">Join AEE</h1>
 
         <p className="pf-intro">
           We welcome new members throughout the year. You don't have to wait for a
           recruitment cycle, and you don't need an energy background to start. Tell us a
           little about yourself and someone from the board will follow up.
+        </p>
+        <p className="pf-intro pf-redirect">
+          This form is for USC students. For partnerships, sponsorship or speaking,{' '}
+          <Link to="/contact">contact us</Link> instead.
         </p>
 
         {NEXT_EVENT && (
@@ -249,7 +253,7 @@ export default function Interest() {
             {status === 'error' && <p className="pf-error">{error}</p>}
 
             <button className="pf-submit" type="submit" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending…' : 'Send it'}
+              {status === 'sending' ? 'Sending…' : 'Join AEE'}
             </button>
           </form>
         )}

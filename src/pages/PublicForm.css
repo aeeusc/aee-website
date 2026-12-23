@@ -234,3 +234,6 @@
   .pf-direct-list li { grid-template-columns: 1fr; gap: 0; }
   .pf-direct-list li + li { margin-top: 8px; }
 }
+
+.pf-redirect { margin-top: 10px; font-size: 15px; }
+.pf-redirect a { color: var(--white, #fff); font-weight: 600; }

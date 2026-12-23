@@ -100,7 +100,7 @@ const OFFERINGS = [
     // them from the data instead of typing them: all five national teams
     // compete in U.S. Department of Energy programs.
     title: "Design teams that build",
-    body: `${Numberword(TEAMS.length)} teams, ${numberWord(NATIONAL_TEAM_COUNT)} in national DOE competitions.`,
+    body: `${Numberword(TEAMS.length)} teams, ${numberWord(NATIONAL_TEAM_COUNT)} in national competitions.`,
   },
   {
     title: "Policy Consortium",

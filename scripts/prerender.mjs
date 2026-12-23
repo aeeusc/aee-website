@@ -61,7 +61,7 @@ const PAGES = [
   {
     path: '/contact',
     title: 'Contact | AEE at USC',
-    description: 'Contact AEE at USC about joining, sponsorship, speaking, or press.',
+    description: 'Contact AEE at USC about partnerships, sponsorship, speaking, or press.',
     priority: '0.5',
   },
   { path: '/privacy', title: 'Privacy Policy | AEE at USC', description: 'How aeeusc.com handles your data.', priority: '0.2' },

@@ -49,6 +49,11 @@
 //                typographic hero. When the real photo arrives, set
 //                `img` to it and delete `cardImg` and the placeholder
 //                file. Home.jsx reads `cardImg || img`.
+//   cardArt      optional artwork for the CLOSED homepage card when there is
+//                no `img`. A closed card shows art, an open one the photo.
+//   nlr          true if the National Laboratory of the Rockies helps run
+//                the competition; adds a line under the DOE credit
+//   host         who runs the competition when it is not DOE: { name, href }
 //   desc         what the team does and is for, VERBATIM from what the
 //                team wrote. Not paraphrased here.
 //   blurb        optional SHORT version for the homepage accordion,
@@ -119,10 +124,15 @@ export const TEAMS = [
     national: true,
     // honor (2026-12-22): shown as the card badge (with the DOE seal) and
     // as a banner on the team page.
-    honor: { label: 'National Champions', detail: '2026 Marine Energy Collegiate Competition, U.S. Department of Energy' },
+    honor: {
+      label: 'National Champions',
+      detail: '1st place overall and Best Quick Pitch, 2026 MECC',
+      href: 'https://www.energy.gov/cmei/water/articles/does-hydropower-and-hydrokinetic-office-announces-winners-2026-marine-energy',
+    },
+    nlr: true,
     awards: [
-      { name: 'First place overall', note: 'National champions' },
-      { name: 'Best Quick Pitch' },
+      { name: '1st place overall', note: 'National champions, 2026 Marine Energy Collegiate Competition' },
+      { name: 'Best Quick Pitch', note: 'Category award at the same finals in Portland' },
     ],
   },
   {
@@ -137,21 +147,28 @@ export const TEAMS = [
     // the name the team itself gave on the form. The slug and the
     // portal's stored team code both stay "CWC"/"wind"; see `slug` above.
     title: 'Clean Energy Workforce Competition Team',
-    meta: 'U.S. DEPT. OF ENERGY · NATIONAL COMPETITION',
+    meta: 'REPOWERING SCHOOLS · CLEAN ENERGY WORKFORCE COMPETITION',
     img: '/images/wind.webp',
     cardImg: '/teams/wind/1.jpg', cardPos: '78% 50%',
     blurb: 'Our goal is to design, build, and test a small-scale wind turbine prototype that demonstrates our skills in mechanical design, power electronics, and system controls. We will also apply project development principles to design a power system for a grid-edge data center.',
     desc: 'Through our participation in the Clean Energy Workforce Competition (CWC+), we aim to gain practical experience in clean energy technology, project development, finance, and community outreach while preparing for careers in the clean energy workforce. Our goal is to design, build, and test a small-scale wind turbine prototype that demonstrates our skills in mechanical design, power electronics, and system controls. We will also apply project development principles to design a power system for a grid-edge data center. By presenting our year-long work at a May 2027 competition event, we aim to demonstrate our technical knowledge, strengthen our teamwork, and develop practical solutions to clean energy challenges.',
     working: 'We are currently working on recruiting members from every major that has an interest in wind energy. We are in the preliminary planning stages of the competition.',
-    competition: 'Boulder, Colorado · 2026',
+    competition: 'Boulder, Colorado · May 2026',
     next: {
-      name: 'CWC+ 2027',
+      name: 'CWC+ 2027, Western regional',
       where: 'Cal Poly, San Luis Obispo, California',
       when: 'May 11-13, 2027',
     },
     onHomepage: true,
     national: true,
-    honor: { label: '2nd at Nationals', detail: 'Project Development, U.S. Department of Energy competition' },
+    // 2026 was three regional finals with no national event, so this is not
+    // a "nationals" result. AEE placed at the Central regional in Boulder.
+    // Source: repoweringschools.org/2026-cwc-winners (checked 2026-12-22).
+    honor: { label: '2nd in Project Development', detail: '2026 Collegiate Wind Competition, Boulder regional', icon: 'medal' },
+    // REpowering Schools runs the competition from the 2027 season on, with
+    // a consortium of universities. It is moving off DOE and NLR support.
+    // Name only: we do not have permission to use their logo.
+    host: { name: 'REpowering Schools', href: 'https://www.repoweringschools.org/collegiate-competition' },
     awards: [
       { name: 'Second place, Project Development' },
       { name: 'Best Poster' },
@@ -159,8 +176,76 @@ export const TEAMS = [
     ],
   },
   {
+    key: 'shade',
+    slug: 'shade-zones',
+    photos: [
+      { src: '/teams/shade-zones/1.jpg', alt: 'ShadeLA team members with their Shade Zones Awards' },
+      { src: '/teams/shade-zones/d1.jpg', alt: 'The ShadeLA team' },
+    ],
+    short: 'ShadeLA',
+    title: 'Shade Zones Design Competition',
+    tagline: 'Solar-powered shade on the LA River',
+    meta: 'SHADELA \u00b7 LOS ANGELES \u00b7 DESIGN COMPETITION',
+    img: '/images/shadela.jpg',
+    cardImg: '/teams/shade-zones/1.jpg', cardPos: '50% 35%',
+    // The team's own words, from the form (replacing a description that
+    // had been written from ShadeLA's site because none existed).
+    desc: 'We are developing two shade structures along the LA River to provide quality shade to users of the trails along the riverfront. This project will provide equitable access to recreational and green space to the communities along the river.',
+    detail: [
+      'We are implementing solar collection to provide amenities to and improve the safety of these shade structures. We are powering water fountains, irrigation pumps, lighting, phone chargers, and emergency call boxes with this system. To increase efficiency we are also optimizing passive energy saving strategies like siting and material choices.',
+      // One paragraph of context on the competition itself, kept because
+      // nothing in the team's text says what ShadeLA is.
+      'ShadeLA is a Los Angeles heat campaign co-led by USC Dornsife Public Exchange and the UCLA Luskin Center for Innovation, working with LA Metro, the City and County of Los Angeles, the Southern California Association of Governments, and the LA28 organising committee. Its Shade Zones Design Competition asks student teams to design shade for the places Angelenos wait, walk and gather outdoors.',
+    ],
+    competition: 'Los Angeles, California \u00b7 Results announced February 2026',
+    next: {
+      name: 'Shade Zones Design Competition',
+      where: 'Los Angeles, California',
+      when: 'January 2027',
+    },
+    // The competition's own mark, shown on the team page as a credit
+    // rather than as AEE branding: bg is the flat field the wordmark
+    // sits on, so the CSS plate extends it with no visible seam.
+    org: {
+      name: 'ShadeLA',
+      logo: '/images/shadela-wordmark.png',
+      bg: '#E5FC54',
+      href: 'https://shade-la.com/',
+      label: 'Competition run by',
+    },
+    // On the homepage as of 2026-12-13 (Kev's call), using ShadeLA's own
+    // cartoon artwork, `img` above, for the card.
+    onHomepage: true,
+    // The artwork is mostly white, so the homepage card darkens it further
+    // than the photographs to keep its title as readable as theirs.
+    cardLight: true, // the closed card shows the white cartoon again (2026-12-22)
+    // levelLabel (2026-12-22): replaces the National / Campus wording.
+    levelLabel: 'Los Angeles competition',
+    // Worded as the contest result. USC and LA Metro ran the contest, LA28
+    // did not, so the badge carries no Olympic name, logo or rings.
+    honor: { label: '2nd place, ShadeLA', detail: 'Designing shade for Los Angeles ahead of the 2028 Games', icon: 'medal' },
+    national: false,
+    // Wording is the team's own (2026-11-02). The organiser's announcement
+    // linked under Press calls the same result the Award for Excellence.
+    awards: [
+      {
+        name: '2025 Design Excellence Award, 2nd Place Overall',
+        note: 'Entered as "Bright Idea"',
+      },
+    ],
+    // The field size lives here and not in the prose as well. It was in
+    // both, and on a page this short the reader met the same three
+    // numbers twice in four lines.
+    facts: [
+      { value: '100+', label: 'Teams registered' },
+      { value: '50', label: 'Teams that submitted a design' },
+      { value: '12', label: 'Colleges represented in the final field' },
+    ],
+  },
+  {
     key: 'hydro',
     slug: 'hydropower',
+    nlr: true,
     photos: [
       // From the AEE Drive, HCC 25-26 (2026-12-22).
       { src: '/teams/hydropower/d1.jpg', alt: 'The hydropower team with their awards at the Hydropower Collegiate Competition' },
@@ -255,6 +340,7 @@ export const TEAMS = [
     // Placeholder art in the brand palette (a storage unit charging up) so
     // the homepage card can exist before the team has a photo. Kev's call,
     // 2026-11-02. Replace: set `img`, delete this line and the file.
+    cardArt: '/images/step-placeholder.jpg',
     cardImg: '/images/step-card.jpg', // calcium looping material, from AEE's STEP graphic, 2026-12-22
     // Two sentences lifted from `working`, verbatim, because `desc` at
     // 68 words overflows an open card on a phone.
@@ -278,6 +364,7 @@ export const TEAMS = [
   {
     key: 'trex',
     slug: 't-rex',
+    nlr: true,
     photos: [
       { src: '/teams/t-rex/team-wide.jpg', alt: 'The T-ReX team' },
       { src: '/teams/t-rex/1.jpg', alt: 'AEE T-ReX info session graphic', fit: 'contain' },
@@ -291,6 +378,7 @@ export const TEAMS = [
     img: null,
     // Placeholder art (a three-blade rotor) for the homepage card; see the
     // note on STEP above. Replace: set `img`, delete this line and the file.
+    cardArt: '/images/trex-placeholder.jpg',
     cardImg: '/teams/t-rex/team.jpg', // the six members, from the team's concept deck, 2026-12-22
     // Two sentences lifted from `working`, verbatim; `desc` is 103 words.
     blurb: 'We are working on finding ways to recycle old wind turbine blades. Our plan is to investigate shredding the blades into fiberglass shards while reducing the amount of dust and other byproducts released from the shredding process.',
@@ -309,73 +397,6 @@ export const TEAMS = [
     onHomepage: true,
     national: true,
     awards: [],
-  },
-  {
-    key: 'shade',
-    slug: 'shade-zones',
-    photos: [
-      { src: '/teams/shade-zones/1.jpg', alt: 'ShadeLA team members with their Shade Zones Awards' },
-      { src: '/teams/shade-zones/d1.jpg', alt: 'The ShadeLA team' },
-    ],
-    short: 'ShadeLA',
-    title: 'Shade Zones Design Competition',
-    tagline: 'Solar-powered shade on the LA River',
-    meta: 'SHADELA \u00b7 LOS ANGELES \u00b7 DESIGN COMPETITION',
-    img: '/images/shadela.jpg',
-    cardImg: '/teams/shade-zones/1.jpg', cardPos: '50% 35%',
-    // The team's own words, from the form (replacing a description that
-    // had been written from ShadeLA's site because none existed).
-    desc: 'We are developing two shade structures along the LA River to provide quality shade to users of the trails along the riverfront. This project will provide equitable access to recreational and green space to the communities along the river.',
-    detail: [
-      'We are implementing solar collection to provide amenities to and improve the safety of these shade structures. We are powering water fountains, irrigation pumps, lighting, phone chargers, and emergency call boxes with this system. To increase efficiency we are also optimizing passive energy saving strategies like siting and material choices.',
-      // One paragraph of context on the competition itself, kept because
-      // nothing in the team's text says what ShadeLA is.
-      'ShadeLA is a Los Angeles heat campaign co-led by USC Dornsife Public Exchange and the UCLA Luskin Center for Innovation, working with LA Metro, the City and County of Los Angeles, the Southern California Association of Governments, and the LA28 organising committee. Its Shade Zones Design Competition asks student teams to design shade for the places Angelenos wait, walk and gather outdoors.',
-    ],
-    competition: 'Los Angeles, California \u00b7 Results announced February 2026',
-    next: {
-      name: 'Shade Zones Design Competition',
-      where: 'Los Angeles, California',
-      when: 'January 2027',
-    },
-    // The competition's own mark, shown on the team page as a credit
-    // rather than as AEE branding: bg is the flat field the wordmark
-    // sits on, so the CSS plate extends it with no visible seam.
-    org: {
-      name: 'ShadeLA',
-      logo: '/images/shadela-wordmark.png',
-      bg: '#E5FC54',
-      href: 'https://shade-la.com/',
-      label: 'Competition run by',
-    },
-    // On the homepage as of 2026-12-13 (Kev's call), using ShadeLA's own
-    // cartoon artwork, `img` above, for the card.
-    onHomepage: true,
-    // The artwork is mostly white, so the homepage card darkens it further
-    // than the photographs to keep its title as readable as theirs.
-    cardLight: false, // card is a team photo now (2026-12-22), not the white cartoon
-    // levelLabel (2026-12-22): replaces the National / Campus wording.
-    levelLabel: 'LA 2028 Olympics',
-    // Gold badge like the national results (Kev, 2026-12-22). A torch, not
-    // the Olympic rings: the rings are a protected mark.
-    honor: { label: 'LA 2028 Olympics', detail: 'Shade for Los Angeles ahead of the 2028 Olympic and Paralympic Games', icon: 'torch' },
-    national: false,
-    // Wording is the team's own (2026-11-02). The organiser's announcement
-    // linked under Press calls the same result the Award for Excellence.
-    awards: [
-      {
-        name: '2025 Design Excellence Award, 2nd Place Overall',
-        note: 'Entered as "Bright Idea"',
-      },
-    ],
-    // The field size lives here and not in the prose as well. It was in
-    // both, and on a page this short the reader met the same three
-    // numbers twice in four lines.
-    facts: [
-      { value: '100+', label: 'Teams registered' },
-      { value: '50', label: 'Teams that submitted a design' },
-      { value: '12', label: 'Colleges represented in the final field' },
-    ],
   },
 ];
 

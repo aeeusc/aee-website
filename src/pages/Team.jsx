@@ -28,7 +28,7 @@
 // write-up is a data edit and not a new component.
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Nav, Footer } from './Home';
+import { Nav, Footer, MedalIcon, TeamCards } from './Home';
 import { TEAMS, teamBySlug } from '../data/teams';
 import { pressForTeam } from '../data/press';
 import PressCard from '../components/PressCard';
@@ -41,15 +41,21 @@ import './Team.css';
 // why an image path cannot just be a plain string here.
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 
-const TorchIcon = () => (
-  <svg viewBox="0 0 32 32" aria-hidden="true" className="honor-torch">
-    <circle cx="16" cy="16" r="16" fill="#fff" />
-    <path d="M16 5c2.6 3 3.6 5.2 3.2 7.4-.3 1.8-1.6 3-3.2 3s-2.9-1.2-3.2-3c-.3-1.6.4-3 1.4-4.2.2 1.2.9 2 1.8 2.2-.6-1.8-.6-3.5 0-5.4z" fill="#e8742a"/>
-    <path d="M16 9.5c1.1 1.4 1.5 2.5 1.3 3.5-.2.8-.7 1.3-1.3 1.3s-1.1-.5-1.3-1.3c-.2-1 .2-2.1 1.3-3.5z" fill="#f7c948"/>
-    <path d="M11.5 16.5h9l-2.4 4.2h-4.2z" fill="#c9a227"/>
-    <path d="M13.9 20.7h4.2l-1 7.3h-2.2z" fill="#8a6d1b"/>
-  </svg>
-);
+// The result banner. Links to the organiser's announcement when we have it.
+function Honor({ honor }) {
+  const Tag = honor.href ? 'a' : 'div';
+  const link = honor.href ? { href: honor.href, target: '_blank', rel: 'noopener noreferrer' } : {};
+  return (
+    <Tag className="team-honor" {...link}>
+      {honor.icon === 'medal' ? <MedalIcon /> : <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />}
+      <span>
+        <strong>{honor.label}</strong>
+        {honor.detail && <span>{honor.detail}</span>}
+        {honor.href && <span className="team-honor-link">Read the DOE announcement</span>}
+      </span>
+    </Tag>
+  );
+}
 
 export default function Team() {
   const { slug } = useParams();
@@ -96,7 +102,6 @@ export default function Team() {
     );
   }
 
-  const others = TEAMS.filter((t) => t.key !== team.key);
   const press = pressForTeam(team.key);
 
   return (
@@ -123,10 +128,7 @@ export default function Team() {
             <div className="team-where">{team.tagline}</div>
           )}
           {team.honor && (
-            <div className="team-honor">
-              {team.honor.icon === 'torch' ? <TorchIcon /> : <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />}
-              <span><strong>{team.honor.label}</strong>{team.honor.detail && <span>{team.honor.detail}</span>}</span>
-            </div>
+            <Honor honor={team.honor} />
           )}
 
           {/* The mark of whoever ran the competition, when it was not us.
@@ -153,12 +155,19 @@ export default function Team() {
           {/* DOE runs (and sponsors) every national competition AEE enters;
               logo use approved 2026-12-17. A team with its own `org` shows
               that instead. */}
-          {!team.org && team.national && (
+          {team.host && (
+            <a className="team-org team-org-doe" href={team.host.href} target="_blank" rel="noopener noreferrer">
+              <span className="team-org-label">Competition by</span>
+              <span className="team-org-name">{team.host.name}</span>
+            </a>
+          )}
+          {!team.org && !team.host && team.national && (
             <a className="team-org team-org-doe" href="https://www.energy.gov/" target="_blank" rel="noopener noreferrer">
               <span className="team-org-label">Competition by</span>
               <span className="team-org-plate" style={{ background: '#fff' }}>
                 <img src={asset('/logos/doe-wordmark.png')} alt="U.S. Department of Energy" />
               </span>
+              {team.nlr && <span className="team-org-with">with the National Laboratory of the Rockies</span>}
             </a>
           )}
         </div>
@@ -291,6 +300,8 @@ export default function Team() {
               {press.map((p) => (
                 <PressCard key={p.href || p.title} item={p} />
               ))}
+              {/* Preview builds only: where this team's video will go. */}
+              {!press.some((p) => p.youtube) && <Placeholder label={`${team.short} video`} />}
             </div>
           </div>
         </section>
@@ -311,15 +322,8 @@ export default function Team() {
           </div>
 
           <div className="label team-others-label">THE OTHER TEAMS</div>
-          <div className="team-others">
-            {others.map((t) => (
-              <Link className="team-other" to={`/teams/${t.slug}`} key={t.key}>
-                <span className="team-other-short">{t.short}</span>
-                <span className="team-other-title">{t.tagline || t.title}</span>
-              </Link>
-            ))}
-          </div>
         </div>
+        <TeamCards key={team.key} exclude={team.key} compact />
       </section>
 
       <Footer />

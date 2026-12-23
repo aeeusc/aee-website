@@ -26,7 +26,7 @@ import { subscribeToNewsletter, getCurrentUser, wakeBackend } from "../lib/api";
 // was split out into the /about route. Home.jsx doesn't render any of
 // that anymore.
 import "./Home.css";
-import { PolicyConsortium, Press, InstagramFeed, LatestStrip } from "./HomeSections";
+import { Welcome, PolicyConsortium, Press, InstagramFeed, LatestStrip } from "./HomeSections";
 
 // vite.config.js sets `base: '/aee-website/'` (needed so GitHub Pages,
 // which serves this site from a /aee-website/ subpath, can resolve
@@ -144,21 +144,22 @@ const SPONSORS = [
 // `cardImg` (added 2026-11-02) is a stand-in picture for a team that has
 // no photograph yet: it feeds this card only, so the team page keeps its
 // typographic hero. See the field note in src/data/teams.js.
-const TorchIcon = () => (
+export const MedalIcon = () => (
   <svg viewBox="0 0 32 32" aria-hidden="true" className="honor-torch">
     <circle cx="16" cy="16" r="16" fill="#fff" />
-    <path d="M16 5c2.6 3 3.6 5.2 3.2 7.4-.3 1.8-1.6 3-3.2 3s-2.9-1.2-3.2-3c-.3-1.6.4-3 1.4-4.2.2 1.2.9 2 1.8 2.2-.6-1.8-.6-3.5 0-5.4z" fill="#e8742a"/>
-    <path d="M16 9.5c1.1 1.4 1.5 2.5 1.3 3.5-.2.8-.7 1.3-1.3 1.3s-1.1-.5-1.3-1.3c-.2-1 .2-2.1 1.3-3.5z" fill="#f7c948"/>
-    <path d="M11.5 16.5h9l-2.4 4.2h-4.2z" fill="#c9a227"/>
-    <path d="M13.9 20.7h4.2l-1 7.3h-2.2z" fill="#8a6d1b"/>
+    <path d="M11 5h4l2 7h-4zM21 5h-4l-2 7h4z" fill="#1C3F94" />
+    <circle cx="16" cy="19" r="7.5" fill="#9aa7bd" />
+    <text x="16" y="22.8" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#182032">2</text>
   </svg>
 );
 
 const TEAMS = TEAM_DATA
   .filter((t) => t.onHomepage)
   .map((t) => {
-    const pic = t.cardImg || t.img;
-    return { ...t, img: pic ? asset(pic) : null };
+    // Closed: the team's artwork. Open: its photo (Kev, 2026-12-22).
+    const art = t.cardArt || t.img || t.cardImg;
+    const photo = t.cardImg || t.img;
+    return { ...t, art: asset(art), photo: asset(photo) };
   });
 
 // Reordered/edited 2026-08-11 per Kev's explicit feedback:
@@ -363,7 +364,7 @@ export function Nav() {
             <Link className="pill pill-ghost" to="/login">Log In</Link>
           )}
           <Link className="pill" to="/interest">
-            Get Involved
+            Join
           </Link>
         </div>
 
@@ -404,7 +405,7 @@ export function Nav() {
           <Link to="/login" onClick={() => setMenuOpen(false)}>Log In</Link>
         )}
         <Link to="/interest" onClick={() => setMenuOpen(false)}>
-          Get Involved
+          Join AEE
         </Link>
       </div>
     </>
@@ -462,12 +463,13 @@ const HERO_SLIDES = [
   // Text sits bottom-left (2026-12-20), so each `pos` keeps the faces in
   // the upper, right part of the frame. The Steyer group photo was dropped:
   // the only copy is upscaled and looked soft at full width.
-  // Slide 1 swapped 2026-12-22 (Kev): the competition crowd shot caught
-  // a board member mid-word. HCC team at nationals, Green Bay.
-  { src: "/photos/hcc-team-green-bay.jpg", pos: "50% 42%" },
-  { src: "/photos/games-week-group.jpg", pos: "50% 62%" },    // USC Games Week
+  // Order set by Kev 2026-12-22. A Fall 2026 Symposium photo goes FIRST
+  // once the camera files are converted.
+  { src: "/photos/games-week-group.jpg", pos: "50% 96%" },    // USC Games Week, LA28 pitches
   { src: "/photos/mecc-champions-team.jpg", pos: "50% 30%" }, // MECC national champions
-  { src: "/photos/general-meeting-group.jpg", pos: "50% 64%" }, // General meeting
+  // Small original, so it sits sharp on a blurred copy of itself.
+  { src: "/photos/hero-steyer-blur.jpg", pos: "72% 30%" },
+  { src: "/photos/hcc-team-green-bay.jpg", pos: "50% 42%" },
 ]
 // marine.jpg was dropped from the hero 2026-12-17: it is nearly the same
 // wave as hero-wave.jpg, so the first change looked like no change.
@@ -571,6 +573,11 @@ function Hero() {
     <section className="hero">
       <HeroBackground />
       <div className="hero-scrim" />
+      {/* Department line under the wordmark, top left (Kev, 2026-12-22). */}
+      <a className="hero-dept" href="https://viterbischool.usc.edu/" target="_blank" rel="noopener noreferrer">
+        <strong>USC Viterbi</strong>
+        <span>Civil and Environmental Engineering</span>
+      </a>
       <div className="hero-content">
         <h1>The Hub For<br />Energy At USC.</h1>
         <p className="hero-sub">
@@ -594,7 +601,7 @@ function Hero() {
         )}
         <div className="cta-row">
           <Link className="pill lg" to="/interest">
-            Get Involved
+            Join AEE
           </Link>
           <Link className="ghost" to="/contact">Contact</Link>
         </div>
@@ -694,7 +701,10 @@ function ArrowOutIcon() {
 
 // ─── Design Teams (accordion) ───────────────────────────────────────────────
 
-function DesignTeams() {
+// `exclude` and `compact` let a team page show the other teams with these
+// same cards (2026-12-22), so the two places look and behave alike.
+export function TeamCards({ exclude = null, compact = false }) {
+  const teams = TEAMS.filter((t) => t.key !== exclude);
   const [openKey, setOpenKey] = useState(null);
   const hasOpen = openKey !== null;
 
@@ -703,10 +713,8 @@ function DesignTeams() {
   }
 
   return (
-    <section className="teams" id="teams">
-      <div className="label">DESIGN TEAMS</div>
-      <div className={`dt-grid${hasOpen ? " has-open" : ""}`}>
-        {TEAMS.map((team) => {
+      <div className={`dt-grid${hasOpen ? " has-open" : ""}${compact ? " dt-compact" : ""}`}>
+        {teams.map((team) => {
           const isOpen = openKey === team.key;
           return (
             <div
@@ -714,13 +722,16 @@ function DesignTeams() {
               className={`dt-card${isOpen ? " open" : ""}${team.cardLight ? " dt-light" : ""}`}
               onClick={() => toggle(team.key)}
             >
-              <img className="bg" src={team.img} alt={team.title} style={team.cardPos ? { objectPosition: team.cardPos } : undefined} />
+              <img className="bg" src={team.art} alt="" />
+              {team.photo !== team.art && (
+                <img className="bg bg-photo" src={team.photo} alt="" loading="lazy" style={team.cardPos ? { objectPosition: team.cardPos } : undefined} />
+              )}
               <div className="grad" />
               {/* National vs campus/local, on every card (board meeting
                   2026-12-17). Same wording as the team page's Level fact. */}
               {team.honor ? (
                 <span className="dt-level is-national is-honor">
-                  {team.honor.icon === "torch" ? <TorchIcon /> : <img src={asset("/logos/doe-seal.png")} alt="" aria-hidden="true" />}
+                  {team.honor.icon === "medal" ? <MedalIcon /> : <img src={asset("/logos/doe-seal.png")} alt="" aria-hidden="true" />}
                   {team.honor.label}
                 </span>
               ) : (
@@ -776,9 +787,18 @@ function DesignTeams() {
           );
         })}
       </div>
+  );
+}
+
+function DesignTeams() {
+  return (
+    <section className="teams" id="teams">
+      <div className="label">DESIGN TEAMS</div>
+      <TeamCards />
     </section>
   );
 }
+
 
 // ─── Board (3D coverflow carousel) ──────────────────────────────────────────
 
@@ -1512,6 +1532,7 @@ export default function Home() {
     <div className="home-page">
       <Nav />
       <Hero />
+      <Welcome />
       <LatestStrip />
       <Connections />
       <DesignTeams />
