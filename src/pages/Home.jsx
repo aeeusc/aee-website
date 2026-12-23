@@ -153,6 +153,16 @@ export const MedalIcon = () => (
   </svg>
 );
 
+// The picture on a result badge: LA28's Olympic emblem, a medal, or the
+// DOE seal. The emblem is the supplied artwork, never redrawn or recoloured.
+export function HonorIcon({ icon }) {
+  if (icon === 'medal') return <MedalIcon />;
+  if (icon === 'la28') {
+    return <span className="honor-emblem"><img src={asset('/logos/la28-olympic.png')} alt="LA28 Olympic Games" /></span>;
+  }
+  return <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />;
+}
+
 const TEAMS = TEAM_DATA
   .filter((t) => t.onHomepage)
   .map((t) => {
@@ -730,9 +740,12 @@ export function TeamCards({ exclude = null, compact = false }) {
               {/* National vs campus/local, on every card (board meeting
                   2026-12-17). Same wording as the team page's Level fact. */}
               {team.honor ? (
-                <span className="dt-level is-national is-honor">
-                  {team.honor.icon === "medal" ? <MedalIcon /> : <img src={asset("/logos/doe-seal.png")} alt="" aria-hidden="true" />}
-                  {team.honor.label}
+                <span className={`dt-level is-national is-honor${team.honor.sub ? " has-sub" : ""}`}>
+                  <HonorIcon icon={team.honor.icon} />
+                  <span className="honor-text">
+                    {team.honor.label}
+                    {team.honor.sub && <span className="honor-sub">{team.honor.sub}</span>}
+                  </span>
                 </span>
               ) : (
                 <span className={`dt-level${team.national || team.levelLabel ? " is-national" : ""}`}>

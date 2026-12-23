@@ -28,7 +28,7 @@
 // write-up is a data edit and not a new component.
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Nav, Footer, MedalIcon, TeamCards } from './Home';
+import { Nav, Footer, HonorIcon, TeamCards } from './Home';
 import { TEAMS, teamBySlug } from '../data/teams';
 import { pressForTeam } from '../data/press';
 import PressCard from '../components/PressCard';
@@ -47,7 +47,7 @@ function Honor({ honor }) {
   const link = honor.href ? { href: honor.href, target: '_blank', rel: 'noopener noreferrer' } : {};
   return (
     <Tag className="team-honor" {...link}>
-      {honor.icon === 'medal' ? <MedalIcon /> : <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />}
+      <HonorIcon icon={honor.icon} />
       <span>
         <strong>{honor.label}</strong>
         {honor.detail && <span>{honor.detail}</span>}

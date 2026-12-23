@@ -1060,3 +1060,21 @@ footer { overflow-x: clip; }
   .dt-compact .dt-card .tt { bottom: 14px; }
 }
 @media (max-width: 900px) { .dt-card.open .dt-level { max-width: calc(100% - 84px); } }
+
+/* Second line on a result badge, naming the competition (2026-12-23). */
+.dt-level.is-honor.has-sub { border-radius: 22px; }
+.honor-sub { display: block; margin-top: 3px; font-size: .9em; font-weight: 600; letter-spacing: .02em; text-transform: none; line-height: 1.2; }
+/* LA28 Olympic emblem: whole and uncropped on its own white tile. */
+.honor-emblem { flex: none; display: grid; place-items: center; background: #fff; border-radius: 12px; }
+.dt-level.is-honor.has-sub:has(.honor-emblem) { border-radius: 17px; }
+.dt-level.is-honor .honor-emblem { padding: 5px 7px; }
+.dt-level.is-honor .honor-emblem img { width: auto; height: 52px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+/* Narrow closed cards: picture above the words, so nothing runs out. */
+@media (max-width: 1200px) and (min-width: 901px) {
+  .dt-card:not(.open) .dt-level.is-honor { flex-direction: column; align-items: flex-start; gap: 6px; padding: 7px 8px 8px; border-radius: 14px; font-size: 9px; letter-spacing: .02em; }
+}
+/* The short cards on a phone's team page: keep the badge clear of the name. */
+@media (max-width: 900px) {
+  .dt-compact .dt-card:not(.open) .dt-level.is-honor .honor-emblem { padding: 3px 5px; }
+  .dt-compact .dt-card:not(.open) .dt-level.is-honor .honor-emblem img { height: 38px; }
+}

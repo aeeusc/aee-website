@@ -532,3 +532,8 @@
 .team-org-with { font-size: 13px; color: var(--slate-light, #C6E4FF); }
 a.team-honor { text-decoration: none; }
 .team-honor .team-honor-link { text-decoration: underline; text-underline-offset: 3px; opacity: 1; font-weight: 600; margin-top: 2px; }
+
+/* LA28 Olympic emblem on the result banner (2026-12-23). */
+.team-honor:has(.honor-emblem) { border-radius: 22px; }
+.team-honor .honor-emblem { display: grid; padding: 7px 10px; border-radius: 14px; opacity: 1; }
+.team-honor .honor-emblem img { width: auto; height: 74px; padding: 0; border-radius: 0; background: none; box-shadow: none; }

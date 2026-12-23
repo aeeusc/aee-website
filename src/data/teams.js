@@ -164,7 +164,8 @@ export const TEAMS = [
     // 2026 was three regional finals with no national event, so this is not
     // a "nationals" result. AEE placed at the Central regional in Boulder.
     // Source: repoweringschools.org/2026-cwc-winners (checked 2026-12-22).
-    honor: { label: '2nd in Project Development', detail: '2026 Collegiate Wind Competition, Boulder regional', icon: 'medal' },
+    // `sub` is the badge's second line: which competition it was (Kev, 2026-12-23).
+    honor: { label: '2nd in Project Development', sub: 'DOE Collegiate Wind Competition', detail: '2026 U.S. Department of Energy Collegiate Wind Competition, Boulder regional', icon: 'medal' },
     // REpowering Schools runs the competition from the 2027 season on, with
     // a consortium of universities. It is moving off DOE and NLR support.
     // Name only: we do not have permission to use their logo.
@@ -221,9 +222,10 @@ export const TEAMS = [
     cardLight: true, // the closed card shows the white cartoon again (2026-12-22)
     // levelLabel (2026-12-22): replaces the National / Campus wording.
     levelLabel: 'Los Angeles competition',
-    // Worded as the contest result. USC and LA Metro ran the contest, LA28
-    // did not, so the badge carries no Olympic name, logo or rings.
-    honor: { label: '2nd place, ShadeLA', detail: 'Designing shade for Los Angeles ahead of the 2028 Games', icon: 'medal' },
+    // LA28 Olympic emblem and name added 2026-12-23: Kev confirmed AEE has
+    // approval. USC and LA Metro ran the contest, so the words say what the
+    // shade is for and never that LA28 gave the award.
+    honor: { label: '2nd place, ShadeLA', sub: 'Shade for the LA28 Olympics', detail: 'Designing shade for Los Angeles ahead of the LA28 Olympic Games', icon: 'la28' },
     national: false,
     // Wording is the team's own (2026-11-02). The organiser's announcement
     // linked under Press calls the same result the Award for Excellence.
