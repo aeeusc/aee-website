@@ -160,6 +160,15 @@ export function HonorIcon({ icon }) {
   if (icon === 'la28') {
     return <span className="honor-emblem"><img src={asset('/logos/la28-olympic.png')} alt="LA28 Olympic Games" /></span>;
   }
+  if (icon === 'sun') {
+    return (
+      <svg viewBox="0 0 32 32" aria-hidden="true" className="honor-torch">
+        <circle cx="16" cy="16" r="16" fill="#fff" />
+        <circle cx="16" cy="16" r="5" fill="#1C3F94" />
+        <path d="M16 5.5v3M16 23.5v3M5.5 16h3M23.5 16h3M8.6 8.6l2.1 2.1M21.3 21.3l2.1 2.1M8.6 23.400l2.1-2.1M21.3 10.700l2.1-2.1" stroke="#1C3F94" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
   return <img src={asset('/logos/doe-seal.png')} alt="" aria-hidden="true" />;
 }
 
@@ -168,7 +177,7 @@ const TEAMS = TEAM_DATA
   .map((t) => {
     // Closed: the team's artwork. Open: its photo (Kev, 2026-12-22).
     const art = t.cardArt || t.img || t.cardImg;
-    const photo = t.cardImg || t.img;
+    const photo = t.cardImg || t.img || art; // no photo yet: the art stays
     return { ...t, art: asset(art), photo: asset(photo) };
   });
 
@@ -500,21 +509,10 @@ function HeroBackground() {
   const reduceMotion = typeof window !== "undefined"
     && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  useEffect(() => {
-    if (HERO_VIDEO || paused || HERO_SLIDES.length < 2) return undefined;
-    let timer = null;
-    const start = () => {
-      clearInterval(timer);
-      timer = setInterval(
-        () => setSlides((s) => ({ active: (s.active + 1) % HERO_SLIDES.length, prev: s.active })),
-        HERO_INTERVAL_MS,
-      );
-    };
-    const onVis = () => (document.hidden ? clearInterval(timer) : start());
-    start();
-    document.addEventListener("visibilitychange", onVis);
-    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", onVis); };
-  }, [paused, active]);
+  // The bar in the current dot is the timer (2026-12-23): it fills over
+  // HERO_INTERVAL_MS and the slide changes when it reaches the end, so the
+  // two can never drift apart, and pausing holds the bar where it is.
+  const advance = () => setSlides((s) => ({ active: (s.active + 1) % HERO_SLIDES.length, prev: s.active }));
 
   if (HERO_VIDEO && !reduceMotion) {
     return (
@@ -558,7 +556,15 @@ function HeroBackground() {
               aria-label={`Photo ${i + 1} of ${HERO_SLIDES.length}`}
               aria-current={i === active ? "true" : undefined}
               onClick={() => go(i)}
-            />
+            >
+              {i === active && (
+                <span
+                  className="hero-dot-fill"
+                  style={{ animationDuration: `${HERO_INTERVAL_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
+                  onAnimationEnd={advance}
+                />
+              )}
+            </button>
           ))}
           <button
             type="button"
@@ -734,24 +740,21 @@ export function TeamCards({ exclude = null, compact = false }) {
             >
               <img className="bg" src={team.art} alt="" />
               {team.photo !== team.art && (
-                <img className="bg bg-photo" src={team.photo} alt="" loading="lazy" style={team.cardPos ? { objectPosition: team.cardPos } : undefined} />
+                <img className="bg bg-photo" src={team.photo} alt="" loading="lazy" style={team.cardPos ? { '--pos': team.cardPos, '--pos-phone': team.cardPosPhone || team.cardPos } : undefined} />
               )}
               <div className="grad" />
               {/* National vs campus/local, on every card (board meeting
                   2026-12-17). Same wording as the team page's Level fact. */}
-              {team.honor ? (
-                <span className={`dt-level is-national is-honor${team.honor.sub ? " has-sub" : ""}`}>
-                  <HonorIcon icon={team.honor.icon} />
-                  <span className="honor-text">
-                    {team.honor.label}
-                    {team.honor.sub && <span className="honor-sub">{team.honor.sub}</span>}
-                  </span>
+              {/* One badge shape for every team (2026-12-23): same size,
+                  picture on the left, result or level, then a line saying
+                  which competition. Wording lives in teams.js. */}
+              <span className={`dt-level${team.honor ? " is-honor" : team.national ? " is-national" : ""}`}>
+                <HonorIcon icon={team.honor ? team.honor.icon : team.badgeIcon} />
+                <span className="honor-text">
+                  {team.honor ? team.honor.label : team.levelLabel || (team.national ? "National" : "Campus & local")}
+                  <span className="honor-sub">{team.honor ? team.honor.sub : team.badgeSub}</span>
                 </span>
-              ) : (
-                <span className={`dt-level${team.national || team.levelLabel ? " is-national" : ""}`}>
-                  {team.levelLabel || (team.national ? "National" : "Campus & local")}
-                </span>
-              )}
+              </span>
               {/* Two labels, one shown at a time (see .tt-short in
                   Home.css): seven cards in a row leave a closed card too
                   narrow for words like COMPETITION below ~1366px, so

@@ -249,10 +249,16 @@
   padding: 7px 10px; border-radius: 999px; background: rgba(12,16,28,.45);
 }
 .hero-dot {
-  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-  background: rgba(255,255,255,.45); transition: background .2s, transform .2s;
+  position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; cursor: pointer; overflow: hidden;
+  background: rgba(255,255,255,.45); transition: width .45s cubic-bezier(.4, 0, .2, 1), background .2s;
 }
-.hero-dot.is-active { background: #fff; transform: scale(1.25); }
+.hero-dot:hover { background: rgba(255,255,255,.7); }
+/* The current photo's dot stretches into a bar that fills until the next
+   photo (Kev, 2026-12-23, after Apple's gallery). It is the slideshow's
+   timer, so it must run even with reduced motion on. */
+.hero-dot.is-active { width: 48px; background: rgba(255,255,255,.35); }
+.hero-dot-fill { position: absolute; inset: 0; border-radius: inherit; background: #fff; transform: translateX(-100%); animation: hero-dot-fill 6s linear forwards; }
+@keyframes hero-dot-fill { to { transform: none; } }
 .hero-dot:focus-visible, .hero-pause:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .hero-pause {
   width: 22px; height: 22px; margin-left: 4px; padding: 5px; border: 0; border-radius: 50%;
@@ -1000,27 +1006,30 @@ footer { overflow-x: clip; }
   .board { padding-top: 56px; padding-bottom: 72px; }
 }
 
-/* National / campus label on each design-team card (2026-12-17). */
+/* Badge on each design-team card. One box for all of them (2026-12-23):
+   same width, height, corners and type; only the colour says what it is.
+   Gold = a result, white = national, dark = campus. */
 .dt-level {
-  position: absolute; top: 16px; left: 16px; z-index: 2;
-  padding: 5px 10px; border-radius: 999px;
-  font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  background: rgba(24, 32, 50, .72); color: rgba(255,255,255,.9);
-  border: 1px solid rgba(255,255,255,.22);
+  position: absolute; top: 14px; left: 14px; z-index: 2; box-sizing: border-box;
+  width: min(236px, calc(100% - 28px)); height: 62px; padding: 6px 12px 6px 8px; border-radius: 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .07em; line-height: 1.15; text-transform: uppercase;
+  background: #182032; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.28);
   transition: opacity .25s ease .5s;
 }
-.dt-level.is-national { background: var(--white, #fff); color: var(--navy-950, #0b1430); border-color: transparent; }
-/* National honours (2026-12-22): DOE seal plus the result, in gold. */
-.dt-level.is-honor {
-  display: inline-flex; align-items: center; gap: 9px; padding: 5px 13px 5px 5px; font-size: 11px; line-height: 1.15;
-  background: linear-gradient(135deg, #f7d77a, #e8b64a); color: #1b1606;
-  box-shadow: 0 4px 14px rgba(0,0,0,.28);
-}
-.dt-level.is-honor img { width: 34px; height: 34px; flex: none; border-radius: 50%; background: #fff; padding: 2px; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.25); image-rendering: auto; }
+.dt-level.is-national { background: #fff; color: #0b1430; }
+.dt-level.is-honor { background: linear-gradient(135deg, #f7d77a, #e8b64a); color: #1b1606; }
+.dt-level > img, .dt-level .honor-torch, .dt-level .honor-emblem { box-sizing: border-box; flex: none; width: 38px; height: 38px; }
+.dt-level > img, .dt-level .honor-torch { border-radius: 50%; background: #fff; }
+.dt-level > img { padding: 2px; }
+.honor-text { min-width: 0; }
+.honor-sub { display: block; margin-top: 3px; font-size: .92em; font-weight: 600; letter-spacing: .01em; text-transform: none; line-height: 1.2; }
+/* LA28 Olympic emblem: whole and uncropped on its own white tile. */
+.honor-emblem { display: grid; place-items: center; background: #fff; border-radius: 10px; }
+.dt-level .honor-emblem { height: 50px; }
+.dt-level .honor-emblem img { width: auto; height: 44px; }
 .dt-grid.has-open .dt-card:not(.open) .dt-level { opacity: 0; transition: opacity .18s ease; }
-@media (max-width: 700px) { .dt-level { top: 10px; left: 10px; font-size: 9.5px; padding: 4px 8px; } }
 
-.dt-level.is-honor .honor-torch { width: 34px; height: 34px; flex: none; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 2px 6px rgba(0,0,0,.25); border-radius: 50%; }
 
 /* 2026-12-22. Closed card shows artwork, open card fades in the photo. */
 .dt-card img.bg-photo { opacity: 0; transition: opacity .5s ease, transform .5s ease; }
@@ -1035,11 +1044,6 @@ footer { overflow-x: clip; }
   .dt-compact { height: auto; gap: 10px; }
   .dt-compact .dt-card { height: 120px; }
   .dt-compact .dt-card.open { height: 440px; }
-}
-/* A long badge wraps inside a narrow closed card instead of running out. */
-.dt-level { max-width: calc(100% - 32px); }
-@media (max-width: 1500px) and (min-width: 901px) {
-  .dt-card:not(.open) .dt-level.is-honor { left: 10px; max-width: calc(100% - 20px); padding-right: 10px; font-size: 9.5px; letter-spacing: .06em; border-radius: 22px; }
 }
 .hero-dept {
   position: absolute; z-index: 2; top: 92px; left: 40px; padding-left: 14px;
@@ -1059,22 +1063,26 @@ footer { overflow-x: clip; }
   .dt-compact .dt-card .tt .tt-short { display: inline; }
   .dt-compact .dt-card .tt { bottom: 14px; }
 }
-@media (max-width: 900px) { .dt-card.open .dt-level { max-width: calc(100% - 84px); } }
 
-/* Second line on a result badge, naming the competition (2026-12-23). */
-.dt-level.is-honor.has-sub { border-radius: 22px; }
-.honor-sub { display: block; margin-top: 3px; font-size: .9em; font-weight: 600; letter-spacing: .02em; text-transform: none; line-height: 1.2; }
-/* LA28 Olympic emblem: whole and uncropped on its own white tile. */
-.honor-emblem { flex: none; display: grid; place-items: center; background: #fff; border-radius: 12px; }
-.dt-level.is-honor.has-sub:has(.honor-emblem) { border-radius: 17px; }
-.dt-level.is-honor .honor-emblem { padding: 5px 7px; }
-.dt-level.is-honor .honor-emblem img { width: auto; height: 52px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
-/* Narrow closed cards: picture above the words, so nothing runs out. */
-@media (max-width: 1200px) and (min-width: 901px) {
-  .dt-card:not(.open) .dt-level.is-honor { flex-direction: column; align-items: flex-start; gap: 6px; padding: 7px 8px 8px; border-radius: 14px; font-size: 9px; letter-spacing: .02em; }
+/* Seven cards across a laptop: tighter type, still one size for all. */
+@media (max-width: 1500px) and (min-width: 901px) {
+  .dt-card:not(.open) .dt-level { top: 10px; left: 10px; width: calc(100% - 20px); height: 72px; padding: 6px 6px 6px 7px; gap: 7px; font-size: 9.5px; letter-spacing: .03em; }
+  .dt-card:not(.open) .dt-level > img, .dt-card:not(.open) .dt-level .honor-torch, .dt-card:not(.open) .dt-level .honor-emblem { width: 34px; }
+  .dt-card:not(.open) .dt-level > img, .dt-card:not(.open) .dt-level .honor-torch { height: 34px; }
 }
-/* The short cards on a phone's team page: keep the badge clear of the name. */
+/* Narrowest row: picture above the words; the second line shows on open. */
+@media (max-width: 1240px) and (min-width: 901px) {
+  .dt-card:not(.open) .dt-level { flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; height: 92px; padding: 6px 7px; font-size: 9px; letter-spacing: 0; }
+  .dt-card:not(.open) .dt-level .honor-emblem { height: 44px; width: 32px; }
+  .dt-card:not(.open) .dt-level .honor-emblem img { height: 38px; }
+  .dt-card:not(.open) .honor-sub { display: none; }
+}
+/* Short cards on a phone's team page: keep the badge clear of the name. */
 @media (max-width: 900px) {
-  .dt-compact .dt-card:not(.open) .dt-level.is-honor .honor-emblem { padding: 3px 5px; }
-  .dt-compact .dt-card:not(.open) .dt-level.is-honor .honor-emblem img { height: 38px; }
+  .dt-compact .dt-card:not(.open) .dt-level { top: 10px; left: 10px; height: 52px; }
+  .dt-compact .dt-card:not(.open) .dt-level .honor-emblem { height: 44px; }
+  .dt-compact .dt-card:not(.open) .dt-level .honor-emblem img { height: 38px; }
 }
+/* Where the open card's photo is centred, with its own setting on phones. */
+.dt-card img.bg-photo { object-position: var(--pos, 50% 50%); }
+@media (max-width: 900px) { .dt-card img.bg-photo { object-position: var(--pos-phone, 50% 50%); } }

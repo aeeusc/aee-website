@@ -126,6 +126,7 @@ export const TEAMS = [
     // as a banner on the team page.
     honor: {
       label: 'National Champions',
+      sub: 'DOE Marine Energy Competition',
       detail: '1st place overall and Best Quick Pitch, 2026 MECC',
       href: 'https://www.energy.gov/cmei/water/articles/does-hydropower-and-hydrokinetic-office-announces-winners-2026-marine-energy',
     },
@@ -247,6 +248,7 @@ export const TEAMS = [
   {
     key: 'hydro',
     slug: 'hydropower',
+    badgeSub: 'DOE Hydropower Competition', // second line of the card badge
     nlr: true,
     photos: [
       // From the AEE Drive, HCC 25-26 (2026-12-22).
@@ -283,6 +285,7 @@ export const TEAMS = [
   {
     key: 'solar',
     slug: 'charged',
+    badgeSub: 'Solar tables for USC', badgeIcon: 'sun',
     photos: [
       { src: '/teams/charged/d1.jpg', alt: 'The CHARGED team on stage with the judges at the Das Family Startup Incubator pitch' },
     ],
@@ -327,9 +330,10 @@ export const TEAMS = [
   {
     key: 'step',
     slug: 'step',
+    badgeSub: 'DOE Storage Design Prize',
     photos: [
+      { src: '/teams/step/symposium.jpg', alt: 'Presenting the STEP team\'s Calcarion poster at the Fall 2026 AEE Symposium' },
       { src: '/teams/step/2.jpg', alt: 'AEE graphic: a STEP overview, calcium looping design', fit: 'contain' },
-      { src: '/teams/step/1.jpg', alt: 'AEE STEP team graphic', fit: 'contain' },
     ],
     short: 'STEP',
     title: 'STEP Energy Storage Team',
@@ -343,7 +347,9 @@ export const TEAMS = [
     // the homepage card can exist before the team has a photo. Kev's call,
     // 2026-11-02. Replace: set `img`, delete this line and the file.
     cardArt: '/images/step-placeholder.jpg',
-    cardImg: '/images/step-card.jpg', // calcium looping material, from AEE's STEP graphic, 2026-12-22
+    // The team presenting Calcarion at the Fall 2026 Symposium (Drive
+    // IMG_0876), replacing a close-up of limestone (Kev, 2026-12-23).
+    cardImg: '/teams/step/symposium-card.jpg', cardPos: '45% 0%', cardPosPhone: '14% 0%',
     // Two sentences lifted from `working`, verbatim, because `desc` at
     // 68 words overflows an open card on a phone.
     blurb: 'Our team is currently developing a grid-integrable thermal battery storage unit called Calcarion. Calcarion utilizes calcium looping to store energy during periods of excess electricity production while relieving the grid during periods of high use.',
@@ -366,9 +372,9 @@ export const TEAMS = [
   {
     key: 'trex',
     slug: 't-rex',
+    badgeSub: 'DOE Recycling Competition',
     nlr: true,
     photos: [
-      { src: '/teams/t-rex/team-wide.jpg', alt: 'The T-ReX team' },
       { src: '/teams/t-rex/1.jpg', alt: 'AEE T-ReX info session graphic', fit: 'contain' },
     ],
     short: 'T-ReX',
@@ -381,7 +387,8 @@ export const TEAMS = [
     // Placeholder art (a three-blade rotor) for the homepage card; see the
     // note on STEP above. Replace: set `img`, delete this line and the file.
     cardArt: '/images/trex-placeholder.jpg',
-    cardImg: '/teams/t-rex/team.jpg', // the six members, from the team's concept deck, 2026-12-22
+    // No cardImg: the six-headshot collage was pulled (Kev, 2026-12-23), so
+    // the open card keeps this art until Bart sends a real team photo.
     // Two sentences lifted from `working`, verbatim; `desc` is 103 words.
     blurb: 'We are working on finding ways to recycle old wind turbine blades. Our plan is to investigate shredding the blades into fiberglass shards while reducing the amount of dust and other byproducts released from the shredding process.',
     desc: 'Instead of looking at new energy sources and devices, our goal is to figure out what to do when old energy technology needs to be retired. Currently, most wind turbine blades go straight to landfills, but a lot of the material is still in good condition to be reused, so we are looking at how to make the recycling process cheap enough that the industry will favor recycling over landfills. We will be achieving this goal primarily by looking into research papers already written to make sure our concept is feasible and by reaching out to energy companies for consultation to make sure our solution is actually meeting industry needs.',
