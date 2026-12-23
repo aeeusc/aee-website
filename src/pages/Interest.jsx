@@ -29,6 +29,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Nav, Footer, NEXT_EVENT } from './Home';
 import { submitInterestForm } from '../lib/api';
+import PhotoWall from '../components/PhotoWall';
 import './Home.css';
 import './PublicForm.css';
 
@@ -107,7 +108,8 @@ export default function Interest() {
   }
 
   return (
-    <div className="home-page pf-page">
+    <div className="home-page pf-page pf-over-wall">
+      <PhotoWall fixed />
       <Nav />
 
       <div className="pf-body">

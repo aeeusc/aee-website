@@ -237,3 +237,23 @@
 
 .pf-redirect { margin-top: 10px; font-size: 15px; }
 .pf-redirect a { color: var(--white, #fff); font-weight: 600; }
+
+/* Join page over the moving photo wall (2026-12-23). The form sits on its
+   own dark panel so it stays easy to read while photos pass behind it.
+   Contact shares this stylesheet and is not affected. */
+.pf-over-wall { position: relative; }
+.pf-over-wall .pf-body {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 128px auto 96px;
+  padding: 52px 50px 48px;
+  background: rgba(24,32,50,.96);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(8,12,24,.55);
+}
+.pf-over-wall > footer { position: relative; z-index: 2; }
+@media (max-width: 800px) {
+  .pf-over-wall .pf-body { margin: 220px 14px 80px; padding: 34px 22px 32px; border-radius: 20px; }
+}

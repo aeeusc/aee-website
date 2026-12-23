@@ -1,0 +1,13 @@
+/* src/components/PhotoWall.css: the moving photo background. */
+.photo-wall { position: absolute; inset: 0; z-index: 0; background: var(--navy-950); overflow: hidden; }
+.photo-wall-fixed { position: fixed; }
+.photo-wall canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
+.photo-wall.is-ready canvas { opacity: 1; }
+/* Keeps the site header readable over bright photos. */
+.photo-wall::after { content: ''; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(rgba(24,32,50,.92), rgba(24,32,50,0)); pointer-events: none; }
+.photo-wall button { position: absolute; right: 20px; bottom: 20px; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(24,32,50,.75); fill: #fff; cursor: pointer; }
+.photo-wall button:hover { background: rgba(31,49,96,.95); }
+.photo-wall button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* On a narrow screen content covers the bottom corner, so sit under the header. */
+@media (max-width: 800px) { .photo-wall button { top: 156px; bottom: auto; right: 14px; } }
+@media (prefers-reduced-motion: reduce) { .photo-wall canvas { transition: none; } }
