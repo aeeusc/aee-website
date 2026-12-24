@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Favicons. Rebuilt 2026-08-29 because Google was showing the grey
+         globe placeholder next to aeeusc.com instead of the logo, and
+         there were three independent reasons for it:
+
+         1. The path was wrong. It read href="public/logo.svg", but Vite
+            copies the CONTENTS of public/ to the site root, so the file
+            is served at /logo.svg. It was also relative, so from
+            /teams/charged the browser asked for
+            /teams/public/logo.svg. It 404'd from every URL on the site.
+
+         2. The format. Google Search does not use SVG favicons at all:
+            it supports BMP, GIF, ICO, PNG, JPEG, PPM and TIFF. A correct
+            path to an SVG would still have shown the globe.
+
+         3. The artwork. logo.svg is a WHITE mark on transparency inside
+            an A4 portrait page. Google requires a square, and a white
+            mark on transparency is invisible against the white search
+            result row anyway.
+
+         So these are square PNGs and an ICO, generated from that same
+         logo on the brand blue the guide calls "the mark's own field",
+         with the mark inset to two thirds so it survives being cropped
+         to a circle. Paths are absolute, which matters on a site with
+         nested routes.
+
+         Google reads the favicon from the HOME PAGE only, and re-crawls
+         on its own schedule: expect days to weeks, not minutes. -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO — added 2026-08-08. This is a client-rendered SPA (no
+         server-side rendering), so per-page <title>/meta tags set from
+         inside React Router routes are invisible to most crawlers and to
+         link-preview bots (they don't run JavaScript before reading
+         <head>). That means THIS static file is what actually shows up
+         in Google results and when the site's link is shared on
+         iMessage/Slack/Discord/etc. — one shared title/description for
+         the whole site is the correct trade-off here, not a compromise,
+         short of adding a server-rendering step later. -->
+    <title>Privacy Policy | AEE at USC</title>
+    <meta
+      name="description"
+      content="How aeeusc.com handles your data."
+    />
+    <link rel="canonical" href="https://aeeusc.com/privacy" />
+
+    <!-- Open Graph — controls how the link looks when shared on
+         iMessage, Slack, Discord, LinkedIn, Facebook, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AEE at USC" />
+    <meta property="og:title" content="Privacy Policy | AEE at USC" />
+    <meta
+      property="og:description"
+      content="How aeeusc.com handles your data."
+    />
+    <meta property="og:url" content="https://aeeusc.com/privacy" />
+
+    <!-- og:image and twitter:image pointed at /logo.svg until 2026-08-29.
+         The path was right, unlike the favicon's, but essentially no
+         link-preview service renders SVG: Facebook, LinkedIn, Slack,
+         Discord and iMessage all want PNG or JPEG. They also want a card
+         around 1.91:1, and logo.svg is a portrait A4 page holding a
+         white mark on transparency. So shared links showed no image at
+         all. og-card.png is 1200x630, built from the same logo and the
+         site's own two fonts. -->
+    <meta property="og:image" content="https://aeeusc.com/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AEE at USC, the Association of Energy Engineers" />
+
+    <!-- Twitter/X card — falls back to the Open Graph tags above on most
+         platforms, but Twitter/X specifically wants its own tag names. -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Privacy Policy | AEE at USC" />
+    <meta
+      name="twitter:description"
+      content="How aeeusc.com handles your data."
+    />
+    <meta name="twitter:image" content="https://aeeusc.com/og-card.png" />
+
+    <!-- Brand typefaces are self-hosted via @fontsource and imported in
+         src/main.jsx, so there is deliberately no Google Fonts link here:
+         the faces cannot fail to a system sans, and the browser never
+         contacts a third party to render the page. -->
+    <script>
+      // GitHub Pages SPA-routing fix, part 2 of 2 (see public/404.html
+      // for part 1). Reverses the redirect 404.html performs, turning
+      // https://aeeusc.com/?/login back into a normal browser history
+      // entry at aeeusc.com/login BEFORE React Router reads the URL.
+      // Must run before src/main.jsx. This part didn't need to change
+      // when 404.html's pathSegmentsToKeep was fixed for root hosting —
+      // l.pathname.slice(0, -1) on the root path "/" already correctly
+      // produces an empty string either way.
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+
+    <!-- Organization markup, added 2026-08-29. Separate from the
+         favicon above and worth having for the same reason: the favicon
+         is the small icon beside the search result, while `logo` here is
+         what Google can use for a knowledge panel, and `alternateName`
+         is how it learns that "AEE" and the full name are the same
+         organization. Structured data is a signal, not a guarantee. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Association of Energy Engineers at USC",
+        "alternateName": ["AEE at USC", "AEE USC", "AEE"],
+        "url": "https://aeeusc.com/",
+        "logo": "https://aeeusc.com/icon-512.png",
+        "image": "https://aeeusc.com/og-card.png",
+        "description": "A student organization at the University of Southern California designing real renewable energy systems through nationally competing design teams and industry partnerships.",
+        "foundingDate": "2024",
+        "sameAs": [
+          "https://www.instagram.com/aeeusc",
+          "https://www.linkedin.com/company/association-of-energy-engineers-usc/"
+        ],
+        "parentOrganization": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Southern California",
+          "url": "https://www.usc.edu/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index--x5htGxL.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BT5pUmVA.css">
+  </head>
+  <body>
+    <div id="root"><!--$--><div style="position:relative"><a style="position:absolute;top:32px;left:40px;color:rgba(255,255,255,.85);text-decoration:none;font-size:15px;font-weight:500;font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif" href="/" data-discover="true">← Back to home</a><div style="min-height:100vh;background:#182032;padding:96px 24px 80px;display:flex;justify-content:center"><div style="width:100%;max-width:720px"><div style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;color:rgba(198,228,255,.70);margin-bottom:12px">LEGAL</div><h1 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:34px;letter-spacing:-.02em;margin-bottom:8px">Privacy Policy</h1><div style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;font-size:13px;color:rgba(198,228,255,.70);margin-bottom:40px">Last updated 25 August 2026</div><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">AEE at USC (&quot;we,&quot; &quot;us,&quot; &quot;our&quot;) runs aeeusc.com and the member portal behind it. This page describes what information we collect, why, who else touches it, and how long we keep it. We have tried to describe what the site actually does rather than what a privacy policy usually says.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">AEE at USC is an independent student organization. We are not a department of the University of Southern California, and this policy covers only this website, not USC&#x27;s own systems or any other service you reach from here.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Information you give us</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>Member accounts.</strong> Accounts are created for you by a board member. There is no public signup. An account holds your first and last name, a username generated from them, your <em>@usc.edu</em> address, optionally a personal email address, and your password stored as a one-way hash.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>Your profile.</strong> Anything you choose to add in the portal: a profile photo, a short description of yourself, your hometown, hobbies, favourite food and drink, and links to your LinkedIn, Instagram or personal website. All of it is optional, all of it is editable by you, and all of it is visible to other logged-in members through the member directory, the org chart and your member card.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>Your role.</strong> Your title, your design team, and a dated record of the roles you have held so far, which is what the &quot;past roles&quot; section of your member card is built from.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>Portal activity.</strong> Calendar events you create and tasks you create or are assigned.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>Newsletter subscriptions.</strong> The email address you subscribe with, plus a random token that makes your unsubscribe link work.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>The interest form.</strong> Your first and last name, USC email, major, year in school, and optionally how you heard about us. This is emailed to the board. It is not stored in our database.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>The contact form.</strong> Your name, email address, a subject and your message. Also emailed rather than stored.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Information the site creates</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>Signing in.</strong> Logging in requires a six-digit code emailed to you. If you have added a personal address, the code goes to both. We store a keyed hash of that code, never the code itself, and it is deleted the moment it is used or expires. If you tick &quot;remember this device&quot;, we store a hash of a random token identifying that browser.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>Sessions.</strong> While you are logged in we keep a session record linking your browser to your account.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px"><strong>Technical information.</strong> Our hosting providers automatically log ordinary request data such as IP addresses and browser type, for security and reliability. We do not use analytics, advertising or tracking software of any kind, and there is none on this site.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Cookies</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">We set two, and both are necessary for the site to work. Neither is used for tracking or advertising.</p><ul style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px;padding-left:22px"><li><strong>connect.sid:</strong> keeps you logged in. If you choose &quot;Keep me signed in&quot; it lasts up to 90 days from when you logged in. Otherwise it ends when you close the browser.</li><li><strong>aee_td:</strong> set only if you tick &quot;remember this device&quot; when entering your login code, so that browser can skip the code next time. Expires after 90 days, and you can clear it at any time under Settings on your Profile page.</li></ul><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">How we use it</h2><ul style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px;padding-left:22px"><li>To run member accounts, including login, two-factor codes and password changes.</li><li>To show members to one another in the portal: the directory, org chart and member cards.</li><li>To run the calendar and task board.</li><li>To send newsletters to people who subscribed.</li><li>To reply to interest and contact form submissions.</li><li>To keep the site secure and working.</li></ul><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">We do not sell your information, we do not share it for advertising, and we do not use it for any purpose beyond running this organization.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Who else handles it</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">We use a small number of outside services to run the site. They process data on our behalf and are not permitted to use it for their own purposes.</p><ul style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px;padding-left:22px"><li><strong>Render:</strong> hosts our server and database, so everything described above is stored there.</li><li><strong>GitHub Pages:</strong> serves the website itself.</li><li><strong>Resend:</strong> delivers our email: newsletters, login codes, and form submissions.</li><li><strong>YouTube (Google):</strong> some team pages show a video. Your browser loads its preview image from YouTube, and the player itself (from youtube-nocookie.com) only when you press play.</li><li><strong>Instagram (Meta):</strong> the homepage shows our latest Instagram posts. Our server fetches them, and your browser loads the pictures from Instagram&#x27;s servers.</li><li><strong>Anthropic:</strong> if a board member uses the &quot;draft with AI&quot; tool in our newsletter builder, the description they type is sent to Anthropic&#x27;s API to generate a draft. It is used only to produce that draft.</li></ul><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">How long we keep it</h2><ul style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px;padding-left:22px"><li><strong>Login codes:</strong> 10 minutes, or until used.</li><li><strong>Remembered devices:</strong> 90 days, and cleared immediately if you change your password or clear them yourself.</li><li><strong>Sessions:</strong> up to 90 days, and ended when you log out or change your password.</li><li><strong>Accounts and profiles:</strong> for as long as the account exists.</li><li><strong>Newsletter subscriptions:</strong> until you unsubscribe, at which point the record is deleted rather than flagged.</li><li><strong>Form submissions:</strong> these live in the board&#x27;s email, not in our database, and are kept as long as that inbox keeps them.</li></ul><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Your choices</h2><ul style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px;padding-left:22px"><li>Edit or clear most of your profile yourself, at any time, in the portal.</li><li>Unsubscribe from the newsletter using the link in any email, or under Settings on your Profile page.</li><li>Clear every remembered device under Settings on your Profile page.</li><li>Ask us for a copy of what we hold about you, or ask us to correct or delete it, by emailing the address below. We will do our best to respond within 30 days.</li></ul><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Security</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">Passwords are stored using bcrypt, a one-way hash. We cannot see or recover your password, only check it at login. Every account requires a second factor: a code emailed to you. Login codes and remembered-device tokens are stored hashed, never in the clear. The site is served over HTTPS and session cookies are marked so browser JavaScript cannot read them. No system is perfectly secure, but this is the standard we hold ourselves to.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Children</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">This site is intended for USC students and people interested in joining AEE at USC. It is not directed at children under 13, and we do not knowingly collect information from them.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Changes to this policy</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">We will update this page when what we collect changes. The &quot;last updated&quot; date above always reflects the most recent revision.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Contact</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">Questions about this policy, or about the information we hold on you, can go to<!-- --> <a href="mailto:aeeusc@gmail.com" style="color:#FFFFFF;text-decoration:underline">aeeusc@gmail.com</a>.</p></div></div></div><!--/$--></div>
+  </body>
+</html>

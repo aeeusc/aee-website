@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Favicons. Rebuilt 2026-08-29 because Google was showing the grey
+         globe placeholder next to aeeusc.com instead of the logo, and
+         there were three independent reasons for it:
+
+         1. The path was wrong. It read href="public/logo.svg", but Vite
+            copies the CONTENTS of public/ to the site root, so the file
+            is served at /logo.svg. It was also relative, so from
+            /teams/charged the browser asked for
+            /teams/public/logo.svg. It 404'd from every URL on the site.
+
+         2. The format. Google Search does not use SVG favicons at all:
+            it supports BMP, GIF, ICO, PNG, JPEG, PPM and TIFF. A correct
+            path to an SVG would still have shown the globe.
+
+         3. The artwork. logo.svg is a WHITE mark on transparency inside
+            an A4 portrait page. Google requires a square, and a white
+            mark on transparency is invisible against the white search
+            result row anyway.
+
+         So these are square PNGs and an ICO, generated from that same
+         logo on the brand blue the guide calls "the mark's own field",
+         with the mark inset to two thirds so it survives being cropped
+         to a circle. Paths are absolute, which matters on a site with
+         nested routes.
+
+         Google reads the favicon from the HOME PAGE only, and re-crawls
+         on its own schedule: expect days to weeks, not minutes. -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO — added 2026-08-08. This is a client-rendered SPA (no
+         server-side rendering), so per-page <title>/meta tags set from
+         inside React Router routes are invisible to most crawlers and to
+         link-preview bots (they don't run JavaScript before reading
+         <head>). That means THIS static file is what actually shows up
+         in Google results and when the site's link is shared on
+         iMessage/Slack/Discord/etc. — one shared title/description for
+         the whole site is the correct trade-off here, not a compromise,
+         short of adding a server-rendering step later. -->
+    <title>Terms | AEE at USC</title>
+    <meta
+      name="description"
+      content="Terms of use for aeeusc.com."
+    />
+    <link rel="canonical" href="https://aeeusc.com/terms" />
+
+    <!-- Open Graph — controls how the link looks when shared on
+         iMessage, Slack, Discord, LinkedIn, Facebook, etc. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AEE at USC" />
+    <meta property="og:title" content="Terms | AEE at USC" />
+    <meta
+      property="og:description"
+      content="Terms of use for aeeusc.com."
+    />
+    <meta property="og:url" content="https://aeeusc.com/terms" />
+
+    <!-- og:image and twitter:image pointed at /logo.svg until 2026-08-29.
+         The path was right, unlike the favicon's, but essentially no
+         link-preview service renders SVG: Facebook, LinkedIn, Slack,
+         Discord and iMessage all want PNG or JPEG. They also want a card
+         around 1.91:1, and logo.svg is a portrait A4 page holding a
+         white mark on transparency. So shared links showed no image at
+         all. og-card.png is 1200x630, built from the same logo and the
+         site's own two fonts. -->
+    <meta property="og:image" content="https://aeeusc.com/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AEE at USC, the Association of Energy Engineers" />
+
+    <!-- Twitter/X card — falls back to the Open Graph tags above on most
+         platforms, but Twitter/X specifically wants its own tag names. -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Terms | AEE at USC" />
+    <meta
+      name="twitter:description"
+      content="Terms of use for aeeusc.com."
+    />
+    <meta name="twitter:image" content="https://aeeusc.com/og-card.png" />
+
+    <!-- Brand typefaces are self-hosted via @fontsource and imported in
+         src/main.jsx, so there is deliberately no Google Fonts link here:
+         the faces cannot fail to a system sans, and the browser never
+         contacts a third party to render the page. -->
+    <script>
+      // GitHub Pages SPA-routing fix, part 2 of 2 (see public/404.html
+      // for part 1). Reverses the redirect 404.html performs, turning
+      // https://aeeusc.com/?/login back into a normal browser history
+      // entry at aeeusc.com/login BEFORE React Router reads the URL.
+      // Must run before src/main.jsx. This part didn't need to change
+      // when 404.html's pathSegmentsToKeep was fixed for root hosting —
+      // l.pathname.slice(0, -1) on the root path "/" already correctly
+      // produces an empty string either way.
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(
+            null,
+            null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+
+    <!-- Organization markup, added 2026-08-29. Separate from the
+         favicon above and worth having for the same reason: the favicon
+         is the small icon beside the search result, while `logo` here is
+         what Google can use for a knowledge panel, and `alternateName`
+         is how it learns that "AEE" and the full name are the same
+         organization. Structured data is a signal, not a guarantee. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Association of Energy Engineers at USC",
+        "alternateName": ["AEE at USC", "AEE USC", "AEE"],
+        "url": "https://aeeusc.com/",
+        "logo": "https://aeeusc.com/icon-512.png",
+        "image": "https://aeeusc.com/og-card.png",
+        "description": "A student organization at the University of Southern California designing real renewable energy systems through nationally competing design teams and industry partnerships.",
+        "foundingDate": "2024",
+        "sameAs": [
+          "https://www.instagram.com/aeeusc",
+          "https://www.linkedin.com/company/association-of-energy-engineers-usc/"
+        ],
+        "parentOrganization": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Southern California",
+          "url": "https://www.usc.edu/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index--x5htGxL.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BT5pUmVA.css">
+  </head>
+  <body>
+    <div id="root"><!--$--><div style="position:relative"><a style="position:absolute;top:32px;left:40px;color:rgba(255,255,255,.85);text-decoration:none;font-size:15px;font-weight:500;font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif" href="/" data-discover="true">← Back to home</a><div style="min-height:100vh;background:#182032;padding:96px 24px 80px;display:flex;justify-content:center"><div style="width:100%;max-width:720px"><div style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;font-size:12px;font-weight:600;letter-spacing:.12em;color:rgba(198,228,255,.70);margin-bottom:12px">LEGAL</div><h1 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:34px;letter-spacing:-.02em;margin-bottom:8px">Terms &amp; Conditions</h1><div style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;font-size:13px;color:rgba(198,228,255,.70);margin-bottom:40px">Last updated 25 August 2026</div><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">These terms govern your use of aeeusc.com and the member portal, both run by AEE at USC (&quot;we,&quot; &quot;us,&quot; &quot;our&quot;). By using the site you agree to them.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">AEE at USC is an independent student organization and not a department of the University of Southern California. Nothing on this site is published by or on behalf of USC.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Using the site</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">The public pages are here to describe what we do and to let people get in touch. Use them lawfully, and do not attempt to disrupt, damage, overload or gain unauthorised access to the site or anything behind it. Do not use our forms to send unsolicited commercial messages or anything abusive.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Member accounts</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">Accounts are created by a board member. There is no public signup. Every login requires both your password and a code emailed to you.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">Keep your credentials to yourself. You are responsible for what happens under your account, so tell us straight away if you think someone else has access to it. Changing your password ends every other session and clears every remembered device.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">Board members can deactivate an account, for instance when someone leaves the organization. That immediately ends their access to the portal.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">What you post</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">You keep ownership of what you add: your profile, photo, calendar events and tasks. By adding it you allow us to display it to other logged-in members inside the portal, which is the whole point of it being there.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">Only upload things you have the right to use, and keep it appropriate for a university organization. We may remove content that is unlawful, abusive, or plainly not what these tools are for. Content attached to an account may be removed when that account is deleted.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Newsletter</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">Subscribing means you agree to receive occasional emails about our events, competitions and opportunities. Every email carries an unsubscribe link, and unsubscribing takes effect immediately.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Our content and other people&#x27;s</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">The text, design and images on this site belong to AEE at USC or are used with permission. Partner and sponsor names and logos belong to those organizations, and appear here to show who we work with, not to claim any endorsement by them of this site.</p><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">We link to other sites. We do not control them and are not responsible for what they contain.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">No warranty</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">The site is provided &quot;as is&quot;, without warranties of any kind, express or implied. We do not guarantee it will be uninterrupted, error-free, or available at all times. It is run by students alongside their degrees.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Limitation of liability</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">To the fullest extent permitted by law, AEE at USC and its members are not liable for any indirect, incidental or consequential damages arising from your use of this site.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Governing law</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">These terms are governed by the laws of the State of California, and any dispute arising from them belongs in the state or federal courts of Los Angeles County, California.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Changes to these terms</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">We may update these terms. Continuing to use the site after a change means you accept the revised version, and the &quot;last updated&quot; date above tells you when that was.</p><h2 style="font-family:&#x27;League Spartan&#x27;, &#x27;Libre Franklin&#x27;, system-ui, sans-serif;font-weight:700;color:#FFFFFF;font-size:18px;margin-top:36px;margin-bottom:10px">Contact</h2><p style="font-family:&#x27;Libre Franklin&#x27;, -apple-system, sans-serif;color:rgba(198,228,255,.92);font-size:15px;line-height:1.7;margin-bottom:14px">Questions about these terms can go to<!-- --> <a href="mailto:aeeusc@gmail.com" style="color:#FFFFFF;text-decoration:underline">aeeusc@gmail.com</a>.</p></div></div></div><!--/$--></div>
+  </body>
+</html>
