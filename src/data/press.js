@@ -40,7 +40,7 @@ export const PRESS = [
     title: 'Student teams begin plans to repurpose and recycle energy technologies',
     href: 'https://www.nlr.gov/news/detail/program/2026/student-teams-begin-plans-to-repurpose-and-recycle-energy-technologies',
     team: 'trex',
-    img: '/images/trex-cover.webp', // placeholder render, not a photo from the article
+    img: '/press/nlr-trex-competition.webp', // NLR's own T-ReX competition graphic, supplied by Kev 2026-12-23
   },
   {
     date: '2026-07-17',
