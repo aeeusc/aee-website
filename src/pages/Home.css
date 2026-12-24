@@ -257,8 +257,7 @@
    photo (Kev, 2026-12-23, after Apple's gallery). It is the slideshow's
    timer, so it must run even with reduced motion on. */
 .hero-dot.is-active { width: 48px; background: rgba(255,255,255,.35); }
-.hero-dot-fill { position: absolute; inset: 0; border-radius: inherit; background: #fff; transform: translateX(-100%); animation: hero-dot-fill 6s linear forwards; }
-@keyframes hero-dot-fill { to { transform: none; } }
+.hero-dot .timer-bar { position: absolute; inset: 0; height: auto; background: none; } /* fill: SlideTimer.jsx, picks.css */
 .hero-dot:focus-visible, .hero-pause:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .hero-pause {
   width: 22px; height: 22px; margin-left: 4px; padding: 5px; border: 0; border-radius: 50%;

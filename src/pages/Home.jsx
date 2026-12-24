@@ -27,6 +27,8 @@ import { subscribeToNewsletter, getCurrentUser, wakeBackend } from "../lib/api";
 // that anymore.
 import "./Home.css";
 import WhyJoin from "../components/WhyJoin";
+import SectionOpen from "../components/SectionOpen";
+import { PauseButton, TimerBar, useSlideTimer } from "../components/SlideTimer";
 import { Welcome, PolicyConsortium, Press, InstagramFeed, LatestStrip } from "./HomeSections";
 
 // vite.config.js sets `base: '/aee-website/'` (needed so GitHub Pages,
@@ -108,20 +110,27 @@ const PARTNERS = [
 // in the middle on purpose. NLR left the partner marquee above when it moved
 // here, so it is not shown twice. The NLR mark sits on a white disc because
 // its navy peak disappears against the dark section.
+//
+// `line` (2026-12-23): one sentence shown on hover or focus, always shown on
+// touch screens. Public facts only; EACH SPONSOR SHOULD APPROVE ITS LINE
+// before the live site.
 const SPONSORS = [
   {
     name: ["The Metropolitan Water District", "of Southern California"],
     seal: asset("/logos/mwd-seal.webp"),
+    line: "Delivers water to about 19 million people in Southern California.",
     href: "https://www.mwdh2o.com/",
   },
   {
     name: ["U.S. Department", "of Energy"],
     seal: asset("/logos/doe-seal.webp"),
+    line: "Runs the national competitions our marine energy and hydropower teams enter.",
     href: "https://www.energy.gov/",
   },
   {
     name: ["National Laboratory", "of the Rockies"],
     seal: asset("/logos/nlr-seal.png"),
+    line: "Helps run the marine energy, hydropower and turbine recycling competitions.",
     href: "https://www.nlr.gov/",
   },
 ];
@@ -502,7 +511,8 @@ function HeroBackground() {
   // while the other fades in dipped to dark halfway through.
   const [{ active, prev }, setSlides] = useState({ active: 0, prev: -1 });
   const go = (next) => setSlides((s) => (next === s.active ? s : { active: next, prev: s.active }));
-  const [paused, setPaused] = useState(false);
+  // Also stops while the hero is off screen, so nothing runs behind the reader.
+  const { ref, paused, setPaused, running } = useSlideTimer({ still: false });
   // Reduced motion (2026-12-17): it used to stop the slideshow outright,
   // which on Windows with "Animation effects" off meant no slideshow at
   // all. Now it still advances, but switches without the fade, and the
@@ -534,7 +544,7 @@ function HeroBackground() {
 
   return (
     <>
-      <div className="hero-bg" aria-hidden="true">
+      <div className="hero-bg" aria-hidden="true" ref={ref}>
         {HERO_SLIDES.map((slide, i) => (
           <img
             key={slide.src}
@@ -558,27 +568,10 @@ function HeroBackground() {
               aria-current={i === active ? "true" : undefined}
               onClick={() => go(i)}
             >
-              {i === active && (
-                <span
-                  className="hero-dot-fill"
-                  style={{ animationDuration: `${HERO_INTERVAL_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
-                  onAnimationEnd={advance}
-                />
-              )}
+              {i === active && <TimerBar ms={HERO_INTERVAL_MS} running={running} onDone={advance} />}
             </button>
           ))}
-          <button
-            type="button"
-            className="hero-pause"
-            onClick={() => setPaused((v) => !v)}
-            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-          >
-            {paused ? (
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor" /></svg>
-            ) : (
-              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor" /></svg>
-            )}
-          </button>
+          <PauseButton className="hero-pause" paused={paused} onToggle={() => setPaused((v) => !v)} />
         </div>
       )}
     </>
@@ -637,7 +630,7 @@ function Connections() {
 
   return (
     <section className="connections">
-      <div className="label">OUR STUDENTS WORK WITH</div>
+      <SectionOpen small title="Our students work with">Engineering, energy and robotics companies.</SectionOpen>
       <div className="marquee">
         <div className="track">
           {items.map(({ name, logo, mono, href, solid }, i) => (
@@ -648,23 +641,24 @@ function Connections() {
         </div>
       </div>
       <div className="sponsors">
-        <div className="label">SPONSORED BY</div>
+        <SectionOpen small title="Sponsored by">The organizations that support AEE.</SectionOpen>
         <div className="sponsor-row">
-          {SPONSORS.map(({ name, seal, href }) => (
+          {SPONSORS.map(({ name, seal, href, line }) => (
             <a
               key={href}
               className="sponsor-card"
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${name.join(" ")} (opens in a new tab)`}
+              aria-label={`${name.join(" ")}. ${line} (opens in a new tab)`}
             >
               {/* alt is empty on purpose: the name sits right beside the
                   seal in text, and a screen reader would say it twice. */}
               <img className="sponsor-seal" src={seal} alt="" width="80" height="80" loading="lazy" decoding="async" />
               <span className="sponsor-name">
-                {name.map((line) => <span key={line}>{line} </span>)}
+                {name.map((part) => <span key={part}>{part} </span>)}
               </span>
+              <span className="sponsor-line">{line}</span>
               <span className="sponsor-go" aria-hidden="true"><ArrowOutIcon /></span>
             </a>
           ))}
@@ -739,7 +733,7 @@ export function TeamCards({ exclude = null, compact = false }) {
               className={`dt-card${isOpen ? " open" : ""}${team.cardLight ? " dt-light" : ""}`}
               onClick={() => toggle(team.key)}
             >
-              <img className="bg" src={team.art} alt="" />
+              <img className="bg" src={team.art} alt="" loading="lazy" decoding="async" />
               {team.photo !== team.art && (
                 <img className="bg bg-photo" src={team.photo} alt="" loading="lazy" style={team.cardPos ? { '--pos': team.cardPos, '--pos-phone': team.cardPosPhone || team.cardPos } : undefined} />
               )}
@@ -756,21 +750,21 @@ export function TeamCards({ exclude = null, compact = false }) {
                   <span className="honor-sub">{team.honor ? team.honor.sub : team.badgeSub}</span>
                 </span>
               </span>
-              {/* Two labels, one shown at a time (see .tt-short in
-                  Home.css): seven cards in a row leave a closed card too
-                  narrow for words like COMPETITION below ~1366px, so
-                  there it shows the short name (MECC, CWC+, ShadeLA). */}
+              {/* Closed: the short name, then on hover or focus one line on
+                  what they build (2026-12-23). Always shown on phones. */}
               <div className="tt">
-                <span className="tt-full">{team.title}</span>
-                <span className="tt-short" aria-hidden="true">{team.short}</span>
+                <span className="tt-name">{team.short}</span>
+                <div className="tt-more"><div>
+                  <p>{team.builds}</p>
+                  {!team.honor && team.best && <p className="tt-best">{team.best}</p>}
+                </div></div>
               </div>
-              <div
-                className="dt-close"
-                onClick={(e) => { e.stopPropagation(); setOpenKey(null); }}
-              >
-                ✕
-              </div>
-              <div className="exp">
+              {isOpen ? (
+                <button type="button" className="dt-close" aria-label={`Close ${team.short}`} onClick={(e) => { e.stopPropagation(); setOpenKey(null); }}>✕</button>
+              ) : (
+                <button type="button" className="dt-hit" aria-label={`${team.title}: ${team.builds} Open card`} onClick={(e) => { e.stopPropagation(); toggle(team.key); }} />
+              )}
+              <div className="exp" inert={!isOpen}>
                 <h3>{team.title}</h3>
                 <div className="meta">{team.meta}</div>
                 {/* `blurb` is a short, verbatim excerpt for this card;
@@ -810,10 +804,7 @@ export function TeamCards({ exclude = null, compact = false }) {
 function DesignTeams() {
   return (
     <section className="teams" id="teams">
-      <div className="sec-open">
-        <h2>Design teams</h2>
-        <p>Pick a card to see who they are and what they are building.</p>
-      </div>
+      <SectionOpen title="Design teams">Pick a card to see who they are and what they are building.</SectionOpen>
       <TeamCards />
     </section>
   );
@@ -1260,7 +1251,7 @@ function Board() {
 
   return (
     <section className="board" id="board">
-      <div className="label">BOARD</div>
+      <SectionOpen title="Board">The students and advisors who run AEE.</SectionOpen>
       <div className="cf-stage" ref={stageRef}>
         {/* Defines the center "hitzone" that the wheel listener (see the
             comment above, attached to the whole stage) checks the cursor

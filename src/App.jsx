@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import {
   BrowserRouter,
+  HashRouter,
   MemoryRouter,
   Routes,
   Route,
@@ -203,6 +204,8 @@ function DemoGate({ children }) {
 
 function App() {
   if (DEMO) return <MemoryRouter><DemoGate><AppRoutes /></DemoGate></MemoryRouter>
+  // aeeusc.com/preview routes on the # (see scripts/build-preview.mjs).
+  if (import.meta.env.VITE_PREVIEW === '1') return <HashRouter><AppRoutes /></HashRouter>
   return (
     <BrowserRouter basename={basename}>
       <AppRoutes />

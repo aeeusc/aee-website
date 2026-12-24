@@ -8,6 +8,7 @@ import { TEAMS } from '../data/teams';
 import { PRESS, pressNewestFirst, pressTeams, formatPressDate } from '../data/press';
 import { POLICY_DIRECTOR, POLICY_INTRO, POLICY_NAME, POLICY_PHOTOS, POLICY_SITE, POLICY_TEAMS, SPEAKERS } from '../data/policy';
 import { getInstagramPosts } from '../lib/api';
+import SectionOpen from '../components/SectionOpen';
 import PressCard from '../components/PressCard';
 import InstagramPost from '../components/InstagramPost';
 import Lightbox from '../components/Lightbox';
@@ -51,7 +52,6 @@ export function PolicyConsortium({ teams = POLICY_TEAMS }) {
     <section className="policy-band" id="policy" aria-labelledby="policy-title">
       <div className="policy-inner">
         <div className="policy-head">
-          <div className="label">POLICY</div>
           <h2 className="policy-title" id="policy-title">{POLICY_NAME}</h2>
           <p className="policy-intro">{POLICY_INTRO}</p>
           <a className="pill policy-cta" href={POLICY_SITE} target="_blank" rel="noopener noreferrer">
@@ -138,7 +138,7 @@ export function LatestStrip({ items = PRESS, count = 3 }) {
     <section className="latest" aria-label="Latest news">
       <div className="hs-inner">
         <div className="latest-head">
-          <div className="label">LATEST</div>
+          <h2 className="latest-h">Latest</h2>
           <a className="latest-all" href="#news">All news →</a>
         </div>
         <div className="latest-row">
@@ -190,7 +190,7 @@ export function Press({ items = PRESS }) {
   return (
     <section className="hs-section press" id="news">
       <div className="hs-inner">
-        <div className="sec-open"><h2>News</h2><p>Results, videos and stories about AEE teams.</p></div>
+        <SectionOpen title="News">Results, videos and stories about AEE teams.</SectionOpen>
         <div className="press-layout">
           <PressCard item={lead} fallbackImg={fallbackFor(lead)} large />
           <div className="press-side">
@@ -213,13 +213,13 @@ export function Press({ items = PRESS }) {
 const A = (p) => `${import.meta.env.BASE_URL}${p}`;
 const SAMPLE_POSTS = [
   { id: 's1', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-15T18:00:00Z', caption: 'Sample carousel post. Use the arrows (or swipe on a phone): slide 2 is a video.',
-    media: [{ type: 'image', src: A('images/hydro.jpg') }, { type: 'video', src: A('igtest/clip.mp4'), poster: A('images/marine.jpg') }, { type: 'image', src: A('images/solar.jpg') }] },
+    media: [{ type: 'image', src: A('images/hydro.webp') }, { type: 'video', src: A('igtest/clip.mp4'), poster: A('images/marine.webp') }, { type: 'image', src: A('images/solar.jpg') }] },
   { id: 's2', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-12T18:00:00Z', caption: 'Sample video post. It plays muted; press the speaker for sound.',
-    media: [{ type: 'video', src: A('igtest/clip.mp4'), poster: A('images/marine.jpg') }] },
+    media: [{ type: 'video', src: A('igtest/clip.mp4'), poster: A('images/marine.webp') }] },
   { id: 's3', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-10T18:00:00Z', caption: 'Sample photo post. The caption shows two lines, then the date and a link.', media: [{ type: 'image', src: A('images/wind.webp') }] },
   { id: 's4', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-08T18:00:00Z', caption: 'Sample photo post.', media: [{ type: 'image', src: A('images/solar.jpg') }] },
-  { id: 's5', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-05T18:00:00Z', caption: 'Sample photo post.', media: [{ type: 'image', src: A('images/marine.jpg') }] },
-  { id: 's6', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-02T18:00:00Z', caption: 'Sample photo post.', media: [{ type: 'image', src: A('images/hydro.jpg') }] },
+  { id: 's5', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-05T18:00:00Z', caption: 'Sample photo post.', media: [{ type: 'image', src: A('images/marine.webp') }] },
+  { id: 's6', permalink: 'https://www.instagram.com/aeeusc/', timestamp: '2026-12-02T18:00:00Z', caption: 'Sample photo post.', media: [{ type: 'image', src: A('images/hydro.webp') }] },
 ];
 
 // ─── Instagram ──────────────────────────────────────────────────────────────
@@ -251,7 +251,7 @@ export function InstagramFeed() {
     <section className="hs-section insta" id="instagram">
       <div className="hs-inner">
         <div className="insta-head">
-          <div className="label">INSTAGRAM</div>
+          <h2 className="latest-h">Instagram</h2>
           <a className="insta-follow" href="https://www.instagram.com/aeeusc" target="_blank" rel="noopener noreferrer">@aeeusc</a>
         </div>
         {shown === SAMPLE_POSTS && (

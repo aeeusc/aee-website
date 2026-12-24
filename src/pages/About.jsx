@@ -31,6 +31,7 @@ import {
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const numberWord = (n) => WORDS[n] ?? String(n);
 const Numberword = (n) => { const w = numberWord(n); return w[0].toUpperCase() + w.slice(1); };
+import NumberTabs from "../components/NumberTabs";
 import "./Home.css";
 
 // Same helper as Home.jsx — see the comment there for why this can't just
@@ -64,10 +65,12 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 // competition. The lead paragraph in the results section says which is
 // which, so the claim gets stronger by being specific rather than weaker
 // by being smaller.
+// Each number now opens the photo behind it (NumberTabs, 2026-12-23).
 const STATS = [
-  { count: 175, suffix: "+", label: "Active Members" },
-  { count: NATIONAL_TEAM_COUNT, suffix: "", label: <>Nationally Competing Design&nbsp;Teams</> },
-  { count: NATIONAL_AWARD_COUNT, suffix: "", label: "National Awards Won" },
+  { value: "175+", label: "Active members", img: "/photos/schneider-group.webp", pos: "50% 60%", caption: "AEE members with Claudine Schneider, October 2026." },
+  { value: String(NATIONAL_TEAM_COUNT), label: "Teams competing nationally", img: "/teams/wind/1.webp", pos: "50% 40%", caption: "The wind team with their turbine and poster at the Collegiate Wind Competition." },
+  { value: String(NATIONAL_AWARD_COUNT), label: "National awards won", img: "/photos/mecc-champions-team.webp", pos: "50% 45%", caption: "The marine energy team, 2026 national champions." },
+  { value: "350+", label: "Students at Olympic Week", img: "/photos/games-week-group.webp", pos: "50% 80%", caption: "The first USC Olympic Week, five days of LA28 panels and a hackathon." },
 ];
 
 // Headline changed 2026-08-23. The founding vision — "build the Hub for
@@ -229,15 +232,10 @@ export default function About() {
     <div className="home-page">
       <Nav />
       <section className="about">
-        <div className="label">ABOUT</div>
         <StatementReveal text={STATEMENT} />
         <p className="about-body">Student-led. Open to every major.</p>
 
-        <div className="stats">
-          {STATS.map((s, i) => (
-            <StatCounter key={i} count={s.count} suffix={s.suffix} label={s.label} />
-          ))}
-        </div>
+        <NumberTabs items={STATS} />
 
         <div className="orb-wrap">
           <div className="atom-canvas">
@@ -255,7 +253,6 @@ export default function About() {
           see. */}
       <section className="about-origin">
         <div className="about-inner">
-          <div className="label">ORIGIN</div>
           <h2 className="about-h2">Founded in 2024.</h2>
 
           {/* Cut 2026-12-17 from two paragraphs and a pull quote that
@@ -266,7 +263,7 @@ export default function About() {
               Engineering, technology and policy, open to every major. Part of USC Viterbi's Sonny
               Astani Department of Civil and Environmental Engineering.
             </p>
-            <img className="about-photo" src={asset("/photos/general-meeting-group.jpg")} alt="AEE members at a general meeting" loading="lazy" />
+            <img className="about-photo" src={asset("/photos/general-meeting-group.webp")} alt="AEE members at a general meeting" loading="lazy" />
           </div>
         </div>
       </section>
@@ -275,7 +272,7 @@ export default function About() {
           The "values" half of the brief. Four cards, one promise each. */}
       <section className="about-offer">
         <div className="about-inner">
-          <div className="label">WHAT WE OFFER</div>
+          <h2 className="about-h2">What we offer</h2>
 
           <div className="about-offer-grid">
             {OFFERINGS.map((o) => (
@@ -296,14 +293,13 @@ export default function About() {
           a paragraph of setup. */}
       <section className="about-success">
         <div className="about-inner">
-          <div className="label">SUCCESSES</div>
           <h2 className="about-h2">The first USC Olympic Week.</h2>
           <p className="about-lead">
             Five days of LA28 panels and a hackathon on the real challenges of the 2028 Games.
           </p>
           <div className="about-photo-row">
-            <img className="about-photo" src={asset("/photos/games-week-panel.jpg")} alt="Panelists and organizers at a Games Week panel" loading="lazy" />
-            <img className="about-photo" src={asset("/photos/games-week-pitch.jpg")} alt="A team pitching at the Games Week hackathon" loading="lazy" />
+            <img className="about-photo" src={asset("/photos/games-week-panel.webp")} alt="Panelists and organizers at a Games Week panel" loading="lazy" />
+            <img className="about-photo" src={asset("/photos/games-week-pitch.webp")} alt="A team pitching at the Games Week hackathon" loading="lazy" />
           </div>
 
           <div className="stats about-success-stats">
@@ -334,7 +330,6 @@ export default function About() {
           description alongside these results. */}
       <section className="about-results">
         <div className="about-inner">
-          <div className="label">ON THE ROAD</div>
           <h2 className="about-h2">Where our teams placed.</h2>
           <p className="about-lead">
             {NATIONAL_AWARD_COUNT} national awards last season, including a national championship.

@@ -53,6 +53,6 @@ export const POLICY_TEAMS = [];
 // Shown under the Policy band until POLICY_TEAMS has entries (2026-12-22),
 // so the section has real photos instead of placeholder team cards.
 export const POLICY_PHOTOS = [
-  { src: '/photos/policy-panel.jpg', caption: 'AEE policy panel', pos: '50% 45%' },
-  { src: '/photos/steyer-fireside.jpg', caption: 'Fireside chat with Tom Steyer', pos: '50% 72%' },
+  { src: '/photos/policy-panel.webp', caption: 'AEE policy panel', pos: '50% 45%' },
+  { src: '/photos/steyer-fireside.webp', caption: 'Fireside chat with Tom Steyer', pos: '50% 72%' },
 ];

@@ -35,6 +35,9 @@
 //                shipped: it is in the sitemap and in links people have
 //                shared. The wind team is still /teams/wind after the
 //                CWC+ rename for exactly that reason.
+//   builds       one line on what the team makes, for the closed card (2026-12-23).
+//                Written from the team's own text; EACH TEAM SHOULD APPROVE ITS LINE.
+//   best         best result or stage, shown there when there is no `honor` badge
 //   short        how the team is referred to in a list or a badge
 //   title        the full name, used as a page heading
 //   meta         the small all-caps line under the title
@@ -98,19 +101,20 @@ export const TEAMS = [
   {
     key: 'marine',
     slug: 'marine-energy',
+    builds: 'Wave power built into port breakwaters.',
     photos: [
       // d1-d3 from the AEE Drive (2026-12-22). 1.jpg (the announcement
       // reaction) was dropped: mid-cheer faces read badly up close.
-      { src: '/teams/marine-energy/d1.jpg', alt: 'The MECC team with their national champion bouquets' },
+      { src: '/teams/marine-energy/d1.webp', alt: 'The MECC team with their national champion bouquets' },
       { src: '/teams/marine-energy/2.jpg', alt: 'The MECC team at nationals' },
-      { src: '/teams/marine-energy/d3.jpg', alt: 'The MECC team presenting their prototype iterations at nationals' },
-      { src: '/teams/marine-energy/3.jpg', alt: 'The Marine Energy design team at the Fall 2025 design showcase' },
+      { src: '/teams/marine-energy/d3.webp', alt: 'The MECC team presenting their prototype iterations at nationals' },
+      { src: '/teams/marine-energy/3.webp', alt: 'The Marine Energy design team at the Fall 2025 design showcase' },
     ],
     short: 'MECC',
     title: 'Marine Energy Collegiate Competition Team',
     meta: 'U.S. DEPT. OF ENERGY · NATIONAL COMPETITION',
-    img: '/images/marine.jpg',
-    cardImg: '/teams/marine-energy/d1.jpg', cardPos: '50% 35%', // people on the card (2026-12-22)
+    img: '/images/marine.webp',
+    cardImg: '/teams/marine-energy/d1.webp', cardPos: '50% 35%', // people on the card (2026-12-22)
     blurb: 'We’re designing a modular Oscillating Water Column (OWC) that retrofits onto breakwater structures to provide clean, reliable electricity to ports for cold-ironing ships and reducing diesel emissions.',
     desc: 'Upon recognising that many marine energy solutions are based offshore, often require costly repairs, and take many years to be built, we’re prioritising accessibility, simplicity, and scalability in our solution. In the near future, we want to establish a strong product-market fit, design detailed CAD models and COMSOL simulations, and build and test different prototypes of our product. We’re operating as a start up, and our end goal is to take our idea to market. One day, we see our modular retrofittable OWCs powering ports and other near-shore and remote applications.',
     working: 'We’re designing a modular Oscillating Water Column (OWC) that retrofits onto breakwater structures to provide clean, reliable electricity to ports for cold-ironing ships and reducing diesel emissions. Currently, we’re targeting the Port of LA and Port of Long Beach, but we’re exploring different markets and applications for our modular, retrofittable OWC solution.',
@@ -139,9 +143,10 @@ export const TEAMS = [
   {
     key: 'wind',
     slug: 'wind',
+    builds: 'A small wind turbine, designed, built and tested by students.',
     photos: [
-      { src: '/teams/wind/1.jpg', alt: 'Trojan Wind with their turbine and poster at the Collegiate Wind Competition' },
-      { src: '/teams/wind/d1.jpg', alt: 'The wind team presenting their site selection work at the Fall 2025 design showcase' },
+      { src: '/teams/wind/1.webp', alt: 'Trojan Wind with their turbine and poster at the Collegiate Wind Competition' },
+      { src: '/teams/wind/d1.webp', alt: 'The wind team presenting their site selection work at the Fall 2025 design showcase' },
     ],
     short: 'CWC+',
     // Renamed from "Collegiate Wind Competition Team" 2026-11-02, using
@@ -150,7 +155,7 @@ export const TEAMS = [
     title: 'Clean Energy Workforce Competition Team',
     meta: 'REPOWERING SCHOOLS · CLEAN ENERGY WORKFORCE COMPETITION',
     img: '/images/wind.webp',
-    cardImg: '/teams/wind/1.jpg', cardPos: '78% 50%',
+    cardImg: '/teams/wind/1.webp', cardPos: '78% 50%',
     blurb: 'Our goal is to design, build, and test a small-scale wind turbine prototype that demonstrates our skills in mechanical design, power electronics, and system controls. We will also apply project development principles to design a power system for a grid-edge data center.',
     desc: 'Through our participation in the Clean Energy Workforce Competition (CWC+), we aim to gain practical experience in clean energy technology, project development, finance, and community outreach while preparing for careers in the clean energy workforce. Our goal is to design, build, and test a small-scale wind turbine prototype that demonstrates our skills in mechanical design, power electronics, and system controls. We will also apply project development principles to design a power system for a grid-edge data center. By presenting our year-long work at a May 2027 competition event, we aim to demonstrate our technical knowledge, strengthen our teamwork, and develop practical solutions to clean energy challenges.',
     working: 'We are currently working on recruiting members from every major that has an interest in wind energy. We are in the preliminary planning stages of the competition.',
@@ -180,16 +185,17 @@ export const TEAMS = [
   {
     key: 'shade',
     slug: 'shade-zones',
+    builds: 'Solar-powered shade along the LA River.',
     photos: [
-      { src: '/teams/shade-zones/1.jpg', alt: 'ShadeLA team members with their Shade Zones Awards' },
-      { src: '/teams/shade-zones/d1.jpg', alt: 'The ShadeLA team' },
+      { src: '/teams/shade-zones/1.webp', alt: 'ShadeLA team members with their Shade Zones Awards' },
+      { src: '/teams/shade-zones/d1.webp', alt: 'The ShadeLA team' },
     ],
     short: 'ShadeLA',
     title: 'Shade Zones Design Competition',
     tagline: 'Solar-powered shade on the LA River',
     meta: 'SHADELA \u00b7 LOS ANGELES \u00b7 DESIGN COMPETITION',
-    img: '/images/shadela.jpg',
-    cardImg: '/teams/shade-zones/1.jpg', cardPos: '50% 35%',
+    img: '/images/shadela.webp',
+    cardImg: '/teams/shade-zones/1.webp', cardPos: '50% 35%',
     // The team's own words, from the form (replacing a description that
     // had been written from ShadeLA's site because none existed).
     desc: 'We are developing two shade structures along the LA River to provide quality shade to users of the trails along the riverfront. This project will provide equitable access to recreational and green space to the communities along the river.',
@@ -248,21 +254,22 @@ export const TEAMS = [
   {
     key: 'hydro',
     slug: 'hydropower',
+    builds: 'Hydropower that eases the load from data centers.', best: 'Best Poster and Best Quick Pitch, 2026',
     badgeSub: 'DOE Hydropower Competition', // second line of the card badge
     nlr: true,
     photos: [
       // From the AEE Drive, HCC 25-26 (2026-12-22).
-      { src: '/teams/hydropower/d1.jpg', alt: 'The hydropower team with their awards at the Hydropower Collegiate Competition' },
-      { src: '/teams/hydropower/d2.jpg', alt: 'The Resilien-SC team with their poster at the Hydropower Collegiate Competition' },
-      { src: '/teams/hydropower/d3.jpg', alt: 'Inside a hydropower plant on the competition site tour' },
-      { src: '/teams/hydropower/d4.jpg', alt: 'Team members in hard hats on the dam during the site tour' },
-      { src: '/teams/hydropower/d5.jpg', alt: 'The team presenting Resilien-SC' },
+      { src: '/teams/hydropower/d1.webp', alt: 'The hydropower team with their awards at the Hydropower Collegiate Competition' },
+      { src: '/teams/hydropower/d2.webp', alt: 'The Resilien-SC team with their poster at the Hydropower Collegiate Competition' },
+      { src: '/teams/hydropower/d3.webp', alt: 'Inside a hydropower plant on the competition site tour' },
+      { src: '/teams/hydropower/d4.webp', alt: 'Team members in hard hats on the dam during the site tour' },
+      { src: '/teams/hydropower/d5.webp', alt: 'The team presenting Resilien-SC' },
     ],
     short: 'HCC',
     title: 'Hydropower Collegiate Competition Team',
     meta: 'U.S. DEPT. OF ENERGY · NATIONAL COMPETITION',
-    img: '/images/hydro.jpg',
-    cardImg: '/teams/hydropower/d1.jpg', cardPos: '45% 40%',
+    img: '/images/hydro.webp',
+    cardImg: '/teams/hydropower/d1.webp', cardPos: '45% 40%',
     blurb: 'As data centers become more commonplace and infrastructure struggles to keep up with the new demand, we found that working on a solution to aid the grid and its supply to these large data centers is our best course of action.',
     desc: 'We are aiming to create infrastructure that can be applied to a variety of small to medium sized data centers to ease power and water requirements from these data centers, allowing us to generate power that would otherwise be wasted. We will be using municipal water and/or existing reservoirs to supply water which we will generate power from as well as hold water from in an attempt to maintain an ecosystem friendly temperature while still using water for cooling.',
     detail: [
@@ -285,9 +292,10 @@ export const TEAMS = [
   {
     key: 'solar',
     slug: 'charged',
+    builds: 'Solar charging tables for the USC campus.', best: 'Audience Choice Award, Das incubator',
     badgeSub: 'Solar tables for USC', badgeIcon: 'sun',
     photos: [
-      { src: '/teams/charged/d1.jpg', alt: 'The CHARGED team on stage with the judges at the Das Family Startup Incubator pitch' },
+      { src: '/teams/charged/d1.webp', alt: 'The CHARGED team on stage with the judges at the Das Family Startup Incubator pitch' },
     ],
     short: 'CHARGED',
     title: 'CHARGED',
@@ -301,7 +309,7 @@ export const TEAMS = [
     // spending a sentence on it.
     meta: 'SOLAR TABLES · CAMPUS INITIATIVE · INDUSTRY-MENTORED',
     img: '/images/solar.jpg',
-    cardImg: '/images/charged-card.jpg', // the team at the Das pitch, 2026-12-22
+    cardImg: '/images/charged-card.webp', // the team at the Das pitch, 2026-12-22
     desc: 'CHARGED is working hard to bring 100% student designed outdoor tables with solar-powered charging capabilities to the USC community. We are designing our tables from the ground up with industry and manufacturer mentorship.',
     competition: 'USC campus · Installing 2026-27',
     onHomepage: true,
@@ -330,10 +338,11 @@ export const TEAMS = [
   {
     key: 'step',
     slug: 'step',
+    builds: 'A heat battery for the power grid.', best: 'Phase 1 submitted, October 2026',
     badgeSub: 'DOE Storage Design Prize',
     photos: [
-      { src: '/teams/step/symposium.jpg', alt: 'Presenting the STEP team\'s Calcarion poster at the Fall 2026 AEE Symposium' },
-      { src: '/teams/step/2.jpg', alt: 'AEE graphic: a STEP overview, calcium looping design', fit: 'contain' },
+      { src: '/teams/step/symposium.webp', alt: 'Presenting the STEP team\'s Calcarion poster at the Fall 2026 AEE Symposium' },
+      { src: '/teams/step/2.webp', alt: 'AEE graphic: a STEP overview, calcium looping design', fit: 'contain' },
     ],
     short: 'STEP',
     title: 'STEP Energy Storage Team',
@@ -346,10 +355,10 @@ export const TEAMS = [
     // Placeholder art in the brand palette (a storage unit charging up) so
     // the homepage card can exist before the team has a photo. Kev's call,
     // 2026-11-02. Replace: set `img`, delete this line and the file.
-    cardArt: '/images/step-placeholder.jpg',
+    cardArt: '/images/step-placeholder.webp',
     // The team presenting Calcarion at the Fall 2026 Symposium (Drive
     // IMG_0876), replacing a close-up of limestone (Kev, 2026-12-23).
-    cardImg: '/teams/step/symposium-card.jpg', cardPos: '45% 0%', cardPosPhone: '14% 0%',
+    cardImg: '/teams/step/symposium-card.webp', cardPos: '45% 0%', cardPosPhone: '14% 0%',
     // Two sentences lifted from `working`, verbatim, because `desc` at
     // 68 words overflows an open card on a phone.
     blurb: 'Our team is currently developing a grid-integrable thermal battery storage unit called Calcarion. Calcarion utilizes calcium looping to store energy during periods of excess electricity production while relieving the grid during periods of high use.',
@@ -372,10 +381,11 @@ export const TEAMS = [
   {
     key: 'trex',
     slug: 't-rex',
+    builds: 'New uses for retired wind turbine blades.', best: 'First season',
     badgeSub: 'DOE Recycling Competition',
     nlr: true,
     photos: [
-      { src: '/teams/t-rex/1.jpg', alt: 'AEE T-ReX info session graphic', fit: 'contain' },
+      { src: '/teams/t-rex/1.webp', alt: 'AEE T-ReX info session graphic', fit: 'contain' },
     ],
     short: 'T-ReX',
     title: 'Technology Recycling and Repurposing Competition Team',
@@ -386,7 +396,7 @@ export const TEAMS = [
     img: null,
     // Placeholder art (a three-blade rotor) for the homepage card; see the
     // note on STEP above. Replace: set `img`, delete this line and the file.
-    cardArt: '/images/trex-placeholder.jpg',
+    cardArt: '/images/trex-placeholder.webp',
     // No cardImg: the six-headshot collage was pulled (Kev, 2026-12-23), so
     // the open card keeps this art until Bart sends a real team photo.
     // Two sentences lifted from `working`, verbatim; `desc` is 103 words.

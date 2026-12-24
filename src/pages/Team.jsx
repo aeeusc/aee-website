@@ -34,6 +34,8 @@ import { pressForTeam } from '../data/press';
 import PressCard from '../components/PressCard';
 import Placeholder, { SHOW_PLACEHOLDERS } from '../components/Placeholder';
 import TeamTabs from '../components/TeamTabs';
+import SectionOpen from '../components/SectionOpen';
+import WaveExplainer from '../components/WaveExplainer';
 import StorageSwitch from '../components/StorageSwitch';
 import PhotoStage from '../components/PhotoStage';
 import Lightbox from '../components/Lightbox';
@@ -181,6 +183,7 @@ export default function Team() {
       <TeamTabs key={team.key} team={team} />
 
       {team.key === 'step' && <StorageSwitch />}
+      {team.key === 'marine' && <WaveExplainer />}
 
       {/* Numbers, for a team that has some (CHARGED). */}
       {team.facts && (
@@ -232,7 +235,7 @@ export default function Team() {
       {SHOW_PLACEHOLDERS && press.length === 0 && (
         <section className="team-section team-press-section">
           <div className="team-wide">
-            <div className="label">IN THE NEWS</div>
+            <SectionOpen small title="In the news" />
             <div className="team-press-grid">
               <Placeholder label="Article or video about this team (added in src/data/press.js)" />
             </div>
@@ -243,7 +246,7 @@ export default function Team() {
       {press.length > 0 && (
         <section className="team-section team-press-section">
           <div className="team-wide">
-            <div className="label">IN THE NEWS</div>
+            <SectionOpen small title="In the news" />
             <div className="team-press-grid">
               {press.map((p) => (
                 <PressCard key={p.href || p.title} item={p} />
@@ -269,7 +272,7 @@ export default function Team() {
             <Link className="ghost" to="/interest">Join this team</Link>
           </div>
 
-          <div className="label team-others-label">THE OTHER TEAMS</div>
+          <div className="team-others-label"><SectionOpen small title="The other teams" /></div>
         </div>
         <TeamCards key={team.key} exclude={team.key} compact />
       </section>
