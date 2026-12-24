@@ -14,7 +14,7 @@
 //   img      optional: a photo for the card, in public/press/. Without
 //            one, the card uses the team's own photo, if it has one.
 //   youtube  optional: a YouTube video id. Makes it a video: the card
-//            shows the thumbnail and plays in place when clicked.
+//            shows `img`, or YouTube's thumbnail, and plays when clicked.
 
 export const PRESS = [
   // Restored 2026-12-22 at Kev's request (it was held back 2026-12-17).
@@ -24,6 +24,7 @@ export const PRESS = [
     title: 'Calcarion: STEP Prize Phase 1 introduction',
     href: 'https://www.youtube.com/watch?v=RqNzIfIsV9Y',
     youtube: 'RqNzIfIsV9Y',
+    img: '/images/step-cover.webp', // shown instead of YouTube's thumbnail
     team: 'step',
   },
   {
@@ -39,7 +40,7 @@ export const PRESS = [
     title: 'Student teams begin plans to repurpose and recycle energy technologies',
     href: 'https://www.nlr.gov/news/detail/program/2026/student-teams-begin-plans-to-repurpose-and-recycle-energy-technologies',
     team: 'trex',
-    img: '/images/trex-placeholder.jpg', // turbine art, not the team headshots
+    img: '/images/trex-cover.webp', // placeholder render, not a photo from the article
   },
   {
     date: '2026-07-17',

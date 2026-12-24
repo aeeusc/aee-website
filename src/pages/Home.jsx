@@ -810,9 +810,8 @@ export function TeamCards({ exclude = null, compact = false }) {
 function DesignTeams() {
   return (
     <section className="teams" id="teams">
-      <div className="sec-open">
+      <div className="sec-open is-centered">
         <h2>Design teams</h2>
-        <p>Pick a card to see who they are and what they are building.</p>
       </div>
       <TeamCards />
     </section>

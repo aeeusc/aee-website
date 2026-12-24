@@ -343,10 +343,10 @@ export const TEAMS = [
     meta: 'U.S. DEPT. OF ENERGY · STORAGE DESIGN STEP PRIZE',
     // No photograph yet; the hero falls back to the typographic treatment.
     img: null,
-    // Placeholder art in the brand palette (a storage unit charging up) so
-    // the homepage card can exist before the team has a photo. Kev's call,
-    // 2026-11-02. Replace: set `img`, delete this line and the file.
-    cardArt: '/images/step-placeholder.jpg',
+    // Placeholder cover, a 3D render of heat storage tanks and limestone made
+    // for this site (Kev, 2026-12-23). It is not a photo of the team's
+    // project. Replace: set `img`, delete this line and the file.
+    cardArt: '/images/step-cover.webp',
     // The team presenting Calcarion at the Fall 2026 Symposium (Drive
     // IMG_0876), replacing a close-up of limestone (Kev, 2026-12-23).
     cardImg: '/teams/step/symposium-card.jpg', cardPos: '45% 0%', cardPosPhone: '14% 0%',
@@ -384,9 +384,9 @@ export const TEAMS = [
     // Laboratory of the Rockies, in two phases across the school year.
     meta: 'U.S. DEPT. OF ENERGY · COLLEGIATE COMPETITION · FIRST SEASON',
     img: null,
-    // Placeholder art (a three-blade rotor) for the homepage card; see the
+    // Placeholder cover, a 3D render of retired turbine blades; see the
     // note on STEP above. Replace: set `img`, delete this line and the file.
-    cardArt: '/images/trex-placeholder.jpg',
+    cardArt: '/images/trex-cover.webp',
     // No cardImg: the six-headshot collage was pulled (Kev, 2026-12-23), so
     // the open card keeps this art until Bart sends a real team photo.
     // Two sentences lifted from `working`, verbatim; `desc` is 103 words.

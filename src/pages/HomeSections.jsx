@@ -143,7 +143,7 @@ export function LatestStrip({ items = PRESS, count = 3 }) {
         </div>
         <div className="latest-row">
           {latest.map((p) => {
-            const img = p.youtube
+            const img = p.youtube && !p.img
               ? `https://i.ytimg.com/vi/${encodeURIComponent(p.youtube)}/mqdefault.jpg`
               : (p.img ? asset(p.img) : fallbackFor(p));
             const Tag = p.href ? 'a' : 'div';
@@ -190,7 +190,7 @@ export function Press({ items = PRESS }) {
   return (
     <section className="hs-section press" id="news">
       <div className="hs-inner">
-        <div className="sec-open"><h2>News</h2><p>Results, videos and stories about AEE teams.</p></div>
+        <div className="sec-open"><h2>News</h2></div>
         <div className="press-layout">
           <PressCard item={lead} fallbackImg={fallbackFor(lead)} large />
           <div className="press-side">

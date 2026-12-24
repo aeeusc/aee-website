@@ -1,6 +1,7 @@
 // "Why join AEE": the points sit right beside a photo that proves the one
 // you are reading (Kev, 2026-12-23, after Base Power's "Better power starts
-// with Core"). MarkLine is Base Power's hand-drawn underline; use it on one
+// with Core"). Only the open box shows its text, and every box has a plus,
+// so it is clear they are buttons. MarkLine is Base Power's hand-drawn underline; use it on one
 // result per page, not more.
 import { useState } from 'react';
 import { TEAMS, NATIONAL_TEAM_COUNT } from '../data/teams';
@@ -24,7 +25,7 @@ const POINTS = [
   },
   {
     title: 'Win on a national stage',
-    text: <>Our marine energy team are the 2026 <MarkLine>national champions</MarkLine>.</>,
+    text: <>Our marine energy team are the 2026 <MarkLine>national champions.</MarkLine></>,
     img: '/photos/mecc-champions-team.webp', pos: '50% 55%', alt: 'The marine energy team at nationals',
   },
   {
@@ -53,9 +54,12 @@ export default function WhyJoin() {
           </div>
           <div className="why-list">
             {POINTS.map((p, i) => (
-              <button type="button" key={p.title} aria-pressed={i === at} onClick={() => setAt(i)}>
-                <strong>{p.title}</strong><span>{p.text}</span>
-              </button>
+              <div key={p.title} className={`why-item${i === at ? ' on' : ''}`}>
+                <button type="button" aria-expanded={i === at} aria-controls={`why-${i}`} onClick={() => setAt(i)}>
+                  {p.title}<span className="tt-plus" aria-hidden="true" />
+                </button>
+                <div className="why-fold" id={`why-${i}`} inert={i !== at}><div><p>{p.text}</p></div></div>
+              </div>
             ))}
           </div>
         </div>

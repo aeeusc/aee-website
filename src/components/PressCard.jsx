@@ -45,7 +45,7 @@ export default function PressCard({ item, fallbackImg, large = false }) {
             />
           ) : (
             <button type="button" className="press-play" onClick={() => setPlaying(true)} aria-label={`Play video: ${item.title}`}>
-              <img src={`https://i.ytimg.com/vi/${encodeURIComponent(item.youtube)}/hqdefault.jpg`} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
+              <img src={item.img ? asset(item.img) : `https://i.ytimg.com/vi/${encodeURIComponent(item.youtube)}/hqdefault.jpg`} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />
               <span className="press-play-icon" aria-hidden="true" />
             </button>
           )}
