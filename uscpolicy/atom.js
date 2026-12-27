@@ -182,10 +182,10 @@ float edge=smoothstep(-.026-w,-.026,e)*(1.-far*.6)*(1.-f.w*.3);gl_FragColor=vec4
       const e = calm ? 1 : ease((begun - WAIT - p.d) / FLY);
       const tw = card.value.x, th = card.value.y; p.pos.copy(p.at); p.size[0] = tw; p.size[1] = th; p.on = e;
       if (e < 1) { p.pos.lerpVectors(p.wall, p.at, e); p.pos.z += Math.sin(e * Math.PI) * p.arc; p.size[0] = mix(p.ww[0], tw, e); p.size[1] = mix(p.ww[1], th, e) }
-      const to = i === hot || i === opening ? 1 : 0; p.h = clamp((p.h || 0) + (to ? dt / .55 : -dt / .65), 0, 1); if (calm) p.h = to; p.lift = tween(p.h); if (p.h !== to) draw = true;
+      const to = i === hot || i === opening ? 1 : 0; p.h = clamp((p.h || 0) + (to ? dt / 1 : -dt / .9), 0, 1); if (calm) p.h = to; p.lift = tween(p.h); if (p.h !== to) draw = true;
       p.a = Math.min(1, begun / .5) * mix(.55, 1, e); p.dim = 0;
     }
-    const lit = hot >= 0 || opening >= 0; dimT = clamp(dimT + (lit ? dt / .6 : -dt / .75), 0, 1); dimK = tween(dimT); if (dimT !== +lit) draw = true;
+    const lit = hot >= 0 || opening >= 0; dimT = clamp(dimT + (lit ? dt / 1 : -dt / .9), 0, 1); dimK = tween(dimT); if (dimT !== +lit) draw = true;
     // The ring nudge keeps the same photo on top while two pass each other.
     const depth = p => p.pos.z + (p.on > .99 ? NUDGE[p.ring] : 0);
     order.sort((a, b) => depth(a) - depth(b));
@@ -197,7 +197,7 @@ float edge=smoothstep(-.026-w,-.026,e)*(1.-far*.6)*(1.-f.w*.3);gl_FragColor=vec4
     split.forEach((g, i) => { g.instanceCount = count[i]; for (const k of ['p', 'size', 'tape', 'turn', 'fx']) g.attributes[k].needsUpdate = true });
     gl.render(scene, cam);
   }
-  let dimK = 0, dimT = 0, sway = 0; const tween = x => x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2; const NUDGE = [0, -.7, .7];
+  let dimK = 0, dimT = 0, sway = 0; const tween = x => x * x * x * (x * (6 * x - 15) + 10); const NUDGE = [0, -.7, .7];
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; draw = true }).observe(hero);
   new ResizeObserver(() => { if (cv.clientWidth !== W || cv.clientHeight !== H) size() }).observe(cv);
   dlg.addEventListener('close', () => { draw = true });
