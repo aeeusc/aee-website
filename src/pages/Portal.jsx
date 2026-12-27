@@ -44,8 +44,8 @@
 // Profile tab.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { getCurrentUser } from '../lib/api';
+import { Link, useNavigate } from 'react-router-dom';
+import { getCurrentUser, logout } from '../lib/api';
 import { Footer } from './Home';
 import './Portal.css';
 
@@ -95,6 +95,20 @@ const SECTIONS = [
 export default function Portal() {
   const [authCheck, setAuthCheck] = useState('checking'); // checking | ok | denied
   const [user, setUser] = useState(null);
+  const [signOut, setSignOut] = useState('idle'); // idle | busy | error
+  const navigate = useNavigate();
+
+  async function handleSignOut() {
+    setSignOut('busy');
+    try {
+      await logout();
+      navigate('/');
+    } catch {
+      // Never leave the page as if it worked: on a shared computer the
+      // person would walk away still signed in.
+      setSignOut('error');
+    }
+  }
 
   useEffect(() => {
     getCurrentUser()
@@ -130,6 +144,16 @@ export default function Portal() {
     ...(user?.is_admin ? [{ key: 'admin', title: 'Admin', items: SECTIONS.filter((s) => s.adminOnly) }] : []),
   ];
 
+  // In the rail on desktop, under the tiles on phones (the rail is hidden there).
+  const signOutButton = (
+    <div className="portal-signout-wrap">
+      <button type="button" className="portal-signout" onClick={handleSignOut} disabled={signOut === 'busy'}>
+        <SignOutIcon />{signOut === 'busy' ? 'Signing out…' : 'Sign out'}
+      </button>
+      {signOut === 'error' && <p className="portal-error portal-error-sm" role="alert">That didn’t work. Please try again.</p>}
+    </div>
+  );
+
   return (
     <div className="portal-page">
       <header className="portal-header">
@@ -151,6 +175,7 @@ export default function Portal() {
               ))}
             </div>
           ))}
+          {signOutButton}
         </nav>
 
         <div className="portal-main">
@@ -167,6 +192,7 @@ export default function Portal() {
               </div>
             </section>
           ))}
+          {signOutButton}
         </div>
       </div>
 
@@ -183,6 +209,14 @@ export default function Portal() {
 // states recolor them for free without a second icon variant).
 // CalendarIcon added 2026-08-11 for the Calendar/Tasks rework, matching
 // the same style as everything else here.
+
+function SignOutIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <path d="M9 3H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14.5 15.5L19 11l-4.5-4.5M19 11H8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function MembersIcon() {
   return (
