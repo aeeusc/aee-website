@@ -50,6 +50,7 @@ function isUscEmail(value) {
 
 // Who to email directly, shown under the form. Edit here when roles change.
 const DIRECT_CONTACTS = [
+  { name: 'Sam Gold', role: 'Director of Membership', email: 'samgold@usc.edu' },
   { name: 'Alex Bartolomei', role: 'President', email: 'ajbartol@usc.edu' },
   { name: 'AEE at USC', role: 'General inbox', email: 'aeeusc@gmail.com' },
 ];
