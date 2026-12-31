@@ -244,7 +244,6 @@ export const BOARD = [
   { n: "Jordyn Wetherbee", r: "Executive Project Director", img: asset("/eboard/jordynwetherbee.webp"), li: "https://www.linkedin.com/in/jordyn-wetherbee/", ig: "https://www.instagram.com/wetherbee.09/" },
    { n: "Aryan Gopalakrishnan", r: "Treasurer", img: asset("/eboard/AryanGopalakrishnam.webp"), li: "https://www.linkedin.com/in/aryangopalakrishnan/", ig: "https://www.instagram.com/aryangopala/" },
   { n: "Jainam Jain", r: "Director of Outreach", img: asset("/eboard/jainamjain.webp"), li: "https://www.linkedin.com/in/jainam-jain-937a13214/", ig: "https://www.instagram.com/jainamtjain/" },
-  { n: "Sam Gold", r: "Director of Membership", img: asset("/eboard/samgold.webp"), li: "https://www.linkedin.com/in/sam-j-gold/", ig: "https://www.instagram.com/s.am.gold/" },
   { n: "Ellis Fertig", r: "Policy Consortium Director", img: asset("/eboard/ellisfertig.webp"), li: "https://www.linkedin.com/in/ellis-fertig-4512b232b/", ig: "https://www.instagram.com/elllisperl/" },
   { n: "Connor Warren", r: "Events and Logistics Director", img: asset("/eboard/ConnorWarren.webp"), li: "https://www.linkedin.com/in/connor-warren-ba79983a3/", ig: "https://www.instagram.com/connor_b_warren06/" },
   { n: "Daniela Lopez Escalante", r: "Director of Brand", img: asset("/eboard/daniela.webp"), li: "https://www.linkedin.com/in/daniela-lopez-escalante-839a4038a/", ig: "https://www.instagram.com/monkeezlol/" },

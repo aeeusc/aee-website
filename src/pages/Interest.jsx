@@ -50,7 +50,6 @@ function isUscEmail(value) {
 
 // Who to email directly, shown under the form. Edit here when roles change.
 const DIRECT_CONTACTS = [
-  { name: 'Sam Gold', role: 'Director of Membership', email: 'samgold@usc.edu' },
   { name: 'Alex Bartolomei', role: 'President', email: 'ajbartol@usc.edu' },
   { name: 'AEE at USC', role: 'General inbox', email: 'aeeusc@gmail.com' },
 ];
@@ -260,8 +259,7 @@ export default function Interest() {
           </form>
         )}
 
-        {/* Direct contacts (2026-12-17). Sam Gold is also copied on every
-            form submission (FORM_CC_EMAILS on the backend). */}
+        {/* Direct contacts (2026-12-17). */}
         <div className="pf-direct">
           <p className="pf-direct-title">Or email someone directly</p>
           <ul className="pf-direct-list">
